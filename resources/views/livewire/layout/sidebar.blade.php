@@ -1,16 +1,34 @@
-<aside class="w-64 bg-slate-950 text-slate-300 flex flex-col shrink-0 h-screen sticky top-0 border-r border-slate-900 select-none z-30 overflow-hidden">
-    <!-- Brand Header -->
-    <div class="px-4 py-3.5 flex items-center gap-3 border-b border-white/5 shrink-0">
-        <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-500 flex items-center justify-center text-white shadow-sm shrink-0">
-            <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-            </svg>
+<div>
+    <!-- Mobile Backdrop -->
+    <div x-show="mobileSidebarOpen"
+         x-cloak
+         @click="mobileSidebarOpen = false"
+         class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-40 lg:hidden"></div>
+
+    <aside :class="mobileSidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'"
+           class="fixed inset-y-0 left-0 z-50 lg:static w-64 bg-slate-950 text-slate-300 flex flex-col shrink-0 h-screen border-r border-slate-900 select-none overflow-hidden transition-transform duration-200 ease-out">
+        <!-- Brand Header -->
+        <div class="px-4 py-3.5 flex items-center justify-between gap-3 border-b border-white/5 shrink-0">
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-500 flex items-center justify-center text-white shadow-sm shrink-0">
+                    <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                    </svg>
+                </div>
+                <div class="leading-tight">
+                    <span class="text-base font-bold tracking-tight text-white">PS2 <span class="text-emerald-400">UAD</span></span>
+                    <span class="block text-[10px] text-slate-500 font-medium">Zero Waste Campus</span>
+                </div>
+            </div>
+            <button type="button"
+                    @click="mobileSidebarOpen = false"
+                    aria-label="Tutup menu navigasi"
+                    class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
         </div>
-        <div class="leading-tight">
-            <span class="text-base font-bold tracking-tight text-white">PS2 <span class="text-emerald-400">UAD</span></span>
-            <span class="block text-[10px] text-slate-500 font-medium">Zero Waste Campus</span>
-        </div>
-    </div>
 
     <!-- Active Campus Selector (Interactive Dropdown for Super Admin & Auditor) -->
     <div class="mx-3 my-2 relative shrink-0" x-data="{ open: false }">
@@ -302,4 +320,5 @@
             </svg>
         </button>
     </div>
-</aside>
+    </aside>
+</div>

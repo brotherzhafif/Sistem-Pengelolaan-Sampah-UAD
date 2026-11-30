@@ -97,7 +97,7 @@
                 </div>
             @endif
 
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
                 <label class="text-xs font-medium text-slate-500">Rentang:</label>
                 <input type="date" wire:model.live="filterDateFrom" class="text-xs border-slate-200 rounded-lg px-2.5 py-1.5 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
                 <span class="text-xs text-slate-400">s/d</span>
@@ -106,10 +106,10 @@
         </div>
 
         @if ($canCreate)
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-2 w-full md:w-auto">
                 <button @click="showModal = true; $wire.openCreateModal()"
                         type="button"
-                        class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm shadow-emerald-600/20 transition active:scale-95 cursor-pointer">
+                        class="w-full md:w-auto inline-flex items-center justify-center gap-2 px-4 py-2 min-h-[40px] rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm shadow-emerald-600/20 transition active:scale-95 cursor-pointer">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
                     </svg>
@@ -153,7 +153,46 @@
             </div>
         </div>
 
-        <div class="overflow-x-auto overflow-y-auto max-h-[540px] sidebar-scroll">
+        <!-- Mobile Card List (Smartphone) -->
+        <div class="md:hidden divide-y divide-slate-100">
+            @forelse ($sessions as $session)
+                <div class="p-4 space-y-2.5">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="min-w-0">
+                            <span class="inline-block px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-100 text-slate-700 mb-1">
+                                {{ $session->campus->name }}
+                            </span>
+                            <div class="text-xs font-bold text-slate-900">{{ $session->wasteSource?->name ?? 'Titik Kampus Umum' }}</div>
+                            <div class="text-[11px] text-slate-400 mt-0.5">
+                                {{ $session->weigh_date->translatedFormat('d M Y') }} &bull; {{ $session->created_at->format('H:i') }} WIB
+                            </div>
+                        </div>
+                        <div class="text-right shrink-0">
+                            <div class="font-mono font-bold text-sm text-slate-900">{{ number_format($session->total_weight, 1) }} kg</div>
+                            <span class="inline-flex items-center gap-1 px-2 py-0.5 mt-1 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                {{ $session->items->count() }} Jenis
+                            </span>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between pt-1.5 border-t border-slate-100">
+                        <span class="text-[11px] text-slate-500 truncate">Petugas: {{ $session->creator?->name ?? 'Sistem' }}</span>
+                        <div class="flex items-center gap-1">
+                            <button wire:click="viewSession({{ $session->id }})" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100">Detail</button>
+                            @if ($canCreate)
+                                <button wire:click="openEditModal({{ $session->id }})" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-amber-700 bg-amber-50 hover:bg-amber-100">Edit</button>
+                                <button @click="deleteModal = true; $wire.confirmDelete({{ $session->id }})" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100">Hapus</button>
+                            @endif
+                        </div>
+                    </div>
+                </div>
+            @empty
+                <div class="py-8 px-4 text-center text-xs text-slate-400">
+                    Belum ada data penimbangan untuk filter yang dipilih.
+                </div>
+            @endforelse
+        </div>
+
+        <div class="hidden md:block overflow-x-auto overflow-y-auto max-h-[540px] sidebar-scroll">
             <table class="w-full text-left border-collapse text-xs table-fixed">
                 <thead class="sticky top-0 z-10 bg-slate-50/95 backdrop-blur-[2px] shadow-xs border-b border-slate-200">
                     <tr class="text-slate-500 font-semibold uppercase tracking-wider text-[11px]">
@@ -315,16 +354,16 @@
                                 @enderror
 
                                 <div class="border border-slate-200 rounded-xl overflow-hidden divide-y divide-slate-100">
-                                    <div class="grid grid-cols-12 gap-2 bg-slate-50 px-3 py-2 text-[11px] font-bold text-slate-600 uppercase tracking-wider">
+                                    <div class="hidden sm:grid sm:grid-cols-12 gap-2 bg-slate-50 px-3 py-2 text-[11px] font-bold text-slate-600 uppercase tracking-wider">
                                         <div class="col-span-6">Jenis Sampah</div>
                                         <div class="col-span-3 text-right">Berat (kg) <span class="text-rose-500">*</span></div>
                                         <div class="col-span-3 text-right">Volume (m³)</div>
                                     </div>
 
                                     @foreach ($formItems as $index => $item)
-                                        <div class="grid grid-cols-12 gap-2 px-3 py-2.5 items-center hover:bg-slate-50/50 transition">
-                                            <div class="col-span-6 flex items-center gap-2">
-                                                <span class="w-2 h-2 rounded-full 
+                                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 px-3 py-2.5 items-center hover:bg-slate-50/50 transition">
+                                            <div class="sm:col-span-6 flex items-center gap-2">
+                                                <span class="w-2 h-2 rounded-full shrink-0
                                                     {{ $item['category'] === 'Organik' ? 'bg-emerald-500' : '' }}
                                                     {{ $item['category'] === 'Anorganik' ? 'bg-sky-500' : '' }}
                                                     {{ $item['category'] === 'Residu' ? 'bg-amber-500' : '' }}">
@@ -341,17 +380,21 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div class="col-span-3">
-                                                <input type="number" step="0.01" min="0" max="10000" 
-                                                       wire:model="formItems.{{ $index }}.weight_kg" 
-                                                       placeholder="0.0" 
-                                                       class="w-full text-right font-mono text-xs rounded-lg border-slate-300 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500 py-1.5">
-                                            </div>
-                                            <div class="col-span-3">
-                                                <input type="number" step="0.001" min="0" max="1000" 
-                                                       wire:model="formItems.{{ $index }}.volume_m3" 
-                                                       placeholder="opsional" 
-                                                       class="w-full text-right font-mono text-xs rounded-lg border-slate-300 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500 py-1.5">
+                                            <div class="grid grid-cols-2 gap-2 sm:contents">
+                                                <div class="sm:col-span-3">
+                                                    <label class="sm:hidden block text-[10px] font-semibold text-slate-500 mb-0.5">Berat (kg)</label>
+                                                    <input type="number" step="0.01" min="0" max="10000" 
+                                                           wire:model="formItems.{{ $index }}.weight_kg" 
+                                                           placeholder="0.0" 
+                                                           class="w-full text-right font-mono text-xs rounded-lg border-slate-300 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500 py-1.5">
+                                                </div>
+                                                <div class="sm:col-span-3">
+                                                    <label class="sm:hidden block text-[10px] font-semibold text-slate-500 mb-0.5">Volume (m³)</label>
+                                                    <input type="number" step="0.001" min="0" max="1000" 
+                                                           wire:model="formItems.{{ $index }}.volume_m3" 
+                                                           placeholder="opsional" 
+                                                           class="w-full text-right font-mono text-xs rounded-lg border-slate-300 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500 py-1.5">
+                                                </div>
                                             </div>
                                         </div>
                                     @endforeach
@@ -476,9 +519,9 @@
                                     </div>
 
                                     @foreach ($editItems as $index => $item)
-                                        <div class="grid grid-cols-12 gap-2 px-3 py-2.5 items-center hover:bg-slate-50/50 transition">
-                                            <div class="col-span-6 flex items-center gap-2">
-                                                <span class="w-2 h-2 rounded-full 
+                                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 px-3 py-2.5 items-center hover:bg-slate-50/50 transition">
+                                            <div class="sm:col-span-6 flex items-center gap-2">
+                                                <span class="w-2 h-2 rounded-full shrink-0
                                                     {{ $item['category'] === 'Organik' ? 'bg-emerald-500' : '' }}
                                                     {{ $item['category'] === 'Anorganik' ? 'bg-sky-500' : '' }}
                                                     {{ $item['category'] === 'Residu' ? 'bg-amber-500' : '' }}">
@@ -495,17 +538,21 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div class="col-span-3">
-                                                <input type="number" step="0.01" min="0" max="10000" 
-                                                       wire:model="editItems.{{ $index }}.weight_kg" 
-                                                       placeholder="0.0" 
-                                                       class="w-full text-right font-mono text-xs rounded-lg border-slate-300 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500 py-1.5">
-                                            </div>
-                                            <div class="col-span-3">
-                                                <input type="number" step="0.001" min="0" max="1000" 
-                                                       wire:model="editItems.{{ $index }}.volume_m3" 
-                                                       placeholder="opsional" 
-                                                       class="w-full text-right font-mono text-xs rounded-lg border-slate-300 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500 py-1.5">
+                                            <div class="grid grid-cols-2 gap-2 sm:contents">
+                                                <div class="sm:col-span-3">
+                                                    <label class="sm:hidden block text-[10px] font-semibold text-slate-500 mb-0.5">Berat (kg)</label>
+                                                    <input type="number" step="0.01" min="0" max="10000" 
+                                                           wire:model="editItems.{{ $index }}.weight_kg" 
+                                                           placeholder="0.0" 
+                                                           class="w-full text-right font-mono text-xs rounded-lg border-slate-300 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500 py-1.5">
+                                                </div>
+                                                <div class="sm:col-span-3">
+                                                    <label class="sm:hidden block text-[10px] font-semibold text-slate-500 mb-0.5">Volume (m³)</label>
+                                                    <input type="number" step="0.001" min="0" max="1000" 
+                                                           wire:model="editItems.{{ $index }}.volume_m3" 
+                                                           placeholder="opsional" 
+                                                           class="w-full text-right font-mono text-xs rounded-lg border-slate-300 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500 py-1.5">
+                                                </div>
                                             </div>
                                         </div>
                                     @endforeach

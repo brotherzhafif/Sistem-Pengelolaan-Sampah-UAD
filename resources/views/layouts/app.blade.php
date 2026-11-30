@@ -17,8 +17,8 @@
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body class="font-sans antialiased bg-[#f5f7fa] text-slate-900 h-screen overflow-hidden">
-        <div class="flex h-screen overflow-hidden">
-            <!-- Left Sidebar Navigation -->
+        <div class="flex h-screen overflow-hidden" x-data="{ mobileSidebarOpen: false }" @keydown.escape.window="mobileSidebarOpen = false">
+            <!-- Left Sidebar Navigation (Drawer on mobile, fixed on lg+) -->
             <livewire:layout.sidebar />
 
             <!-- Main Content Area -->
@@ -26,10 +26,32 @@
                 <!-- Page Top Header (If Provided) -->
                 @if (isset($header))
                     <header class="bg-white border-b border-slate-200 shrink-0 sticky top-0 z-20">
-                        <div class="max-w-7xl mx-auto py-4 px-4 sm:px-6 lg:px-8">
-                            {{ $header }}
+                        <div class="max-w-7xl mx-auto py-3.5 sm:py-4 px-4 sm:px-6 lg:px-8 flex items-start gap-3">
+                            <button type="button"
+                                    @click="mobileSidebarOpen = true"
+                                    aria-label="Buka menu navigasi"
+                                    class="lg:hidden mt-0.5 p-2 rounded-lg border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                                </svg>
+                            </button>
+                            <div class="flex-1 min-w-0">
+                                {{ $header }}
+                            </div>
                         </div>
                     </header>
+                @else
+                    <div class="lg:hidden bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-between sticky top-0 z-20">
+                        <button type="button"
+                                @click="mobileSidebarOpen = true"
+                                aria-label="Buka menu navigasi"
+                                class="p-2 rounded-lg border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                            </svg>
+                        </button>
+                        <span class="text-sm font-bold text-slate-900">PS2 <span class="text-emerald-600">UAD</span></span>
+                    </div>
                 @endif
 
                 <!-- Page Main Body -->

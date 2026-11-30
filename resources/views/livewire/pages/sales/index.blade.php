@@ -94,7 +94,7 @@
                         </div>
                     @endif
 
-                    <div class="flex items-center gap-2">
+                    <div class="flex flex-wrap items-center gap-2">
                         <label class="text-xs font-medium text-slate-500">Rentang:</label>
                         <input type="date" wire:model.live="filterDateFrom" class="text-xs border-slate-200 rounded-lg px-2.5 py-1.5 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
                         <span class="text-xs text-slate-400">s/d</span>
@@ -103,10 +103,10 @@
                 </div>
 
                 @if ($canCreate)
-                    <div class="flex items-center gap-2">
+                    <div class="flex items-center gap-2 w-full md:w-auto">
                         <button wire:click="openCreateModal"
                                 type="button"
-                                class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm shadow-emerald-600/20 transition active:scale-95 cursor-pointer">
+                                class="w-full md:w-auto inline-flex items-center justify-center gap-2 px-4 py-2 min-h-[40px] rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm shadow-emerald-600/20 transition active:scale-95 cursor-pointer">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
                             </svg>
@@ -145,7 +145,44 @@
                     </div>
                 </div>
 
-                <div class="overflow-x-auto overflow-y-auto max-h-[540px] sidebar-scroll">
+                <!-- Mobile Card List (Smartphone) -->
+                <div class="md:hidden divide-y divide-slate-100">
+                    @forelse ($sales as $sale)
+                        <div class="p-4 space-y-2.5">
+                            <div class="flex items-start justify-between gap-2">
+                                <div class="min-w-0">
+                                    <span class="inline-block px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-100 text-slate-700 mb-1">
+                                        {{ $sale->campus->name }}
+                                    </span>
+                                    <div class="text-xs font-bold text-slate-900">{{ $sale->buyer->name }}</div>
+                                    <div class="text-[11px] text-slate-400 mt-0.5">
+                                        {{ $sale->sale_date->translatedFormat('d M Y') }} &bull; {{ $sale->items->count() }} Jenis
+                                    </div>
+                                </div>
+                                <div class="text-right shrink-0">
+                                    <div class="font-mono font-bold text-sm text-emerald-600">Rp {{ number_format($sale->total_amount, 0, ',', '.') }}</div>
+                                    <div class="font-mono text-xs font-semibold text-slate-700 mt-0.5">{{ number_format($sale->total_weight, 1) }} kg</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between pt-1.5 border-t border-slate-100">
+                                <span class="text-[11px] text-slate-500 truncate">Petugas: {{ $sale->creator?->name ?? 'Sistem' }}</span>
+                                <div class="flex items-center gap-1">
+                                    <button wire:click="viewSale({{ $sale->id }})" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100">Detail</button>
+                                    @if ($canCreate)
+                                        <button @click="showEditModal = true; $wire.openEditModal({{ $sale->id }})" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-amber-700 bg-amber-50 hover:bg-amber-100">Edit</button>
+                                        <button @click="deleteModal = true; $wire.confirmDelete({{ $sale->id }})" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100">Hapus</button>
+                                    @endif
+                                </div>
+                            </div>
+                        </div>
+                    @empty
+                        <div class="py-8 px-4 text-center text-xs text-slate-400">
+                            Belum ada transaksi penjualan untuk filter yang dipilih.
+                        </div>
+                    @endforelse
+                </div>
+
+                <div class="hidden md:block overflow-x-auto overflow-y-auto max-h-[540px] sidebar-scroll">
                     <table class="w-full text-left border-collapse text-xs table-fixed">
                         <thead class="sticky top-0 z-10 bg-slate-50/95 backdrop-blur-[2px] shadow-xs border-b border-slate-200">
                             <tr class="text-slate-500 font-semibold uppercase tracking-wider text-[11px]">
@@ -326,7 +363,7 @@
                                     </div>
                                 @else
                                     <div class="border border-slate-200 rounded-xl overflow-hidden divide-y divide-slate-100">
-                                        <div class="grid grid-cols-12 gap-2 bg-slate-50 px-3 py-2 text-[11px] font-bold text-slate-600 uppercase tracking-wider">
+                                        <div class="hidden sm:grid sm:grid-cols-12 gap-2 bg-slate-50 px-3 py-2 text-[11px] font-bold text-slate-600 uppercase tracking-wider">
                                             <div class="col-span-4">Jenis Sampah</div>
                                             <div class="col-span-3 text-right">Berat Terjual (kg)</div>
                                             <div class="col-span-2 text-right">Harga / kg (Rp)</div>
@@ -334,45 +371,50 @@
                                         </div>
 
                                         @foreach ($saleItems as $index => $item)
-                                            <div class="grid grid-cols-12 gap-2 px-3 py-2.5 items-center hover:bg-slate-50/50 transition">
-                                                <div class="col-span-4">
+                                            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 px-3 py-2.5 items-center hover:bg-slate-50/50 transition">
+                                                <div class="sm:col-span-4">
                                                     <div class="text-xs font-semibold text-slate-800">{{ $item['waste_name'] }}</div>
                                                     <div class="inline-flex items-center gap-1 px-1.5 py-0.5 mt-1 rounded bg-emerald-50 text-[10px] font-semibold text-emerald-800 border border-emerald-200/60">
                                                         <span>Stok:</span>
                                                         <span class="font-mono">{{ number_format($item['available_stock_kg'], 1, ',', '.') }} kg</span>
                                                     </div>
                                                 </div>
-                                                <div class="col-span-3">
-                                                    <input type="number" step="0.01" min="0" max="{{ $item['available_stock_kg'] }}"
-                                                           wire:model="saleItems.{{ $index }}.weight_kg" 
-                                                           wire:input="updateSubtotal({{ $index }})"
-                                                           x-on:input="
-                                                               let maxVal = {{ (float) $item['available_stock_kg'] }};
-                                                               let val = parseFloat($el.value);
-                                                               if (!isNaN(val) && val > maxVal) {
-                                                                   $el.value = maxVal;
-                                                                   $wire.set('saleItems.{{ $index }}.weight_kg', maxVal);
-                                                                   $wire.updateSubtotal({{ $index }});
-                                                                   window.dispatchEvent(new CustomEvent('top-alert', {
-                                                                       detail: { message: 'Bobot ' + @js($item['waste_name']) + ' disesuaikan ke maksimal stok (' + maxVal.toLocaleString('id-ID') + ' kg)', type: 'warning' }
-                                                                   }));
-                                                               }
-                                                           "
-                                                           placeholder="0.0" 
-                                                           class="w-full text-right font-mono text-xs rounded-lg border-slate-300 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500 py-1.5">
+                                                <div class="grid grid-cols-3 gap-2 items-end sm:contents">
+                                                    <div class="sm:col-span-3">
+                                                        <label class="sm:hidden block text-[10px] font-semibold text-slate-500 mb-0.5">Berat (kg)</label>
+                                                        <input type="number" step="0.01" min="0" max="{{ $item['available_stock_kg'] }}"
+                                                               wire:model="saleItems.{{ $index }}.weight_kg" 
+                                                               wire:input="updateSubtotal({{ $index }})"
+                                                               x-on:input="
+                                                                   let maxVal = {{ (float) $item['available_stock_kg'] }};
+                                                                   let val = parseFloat($el.value);
+                                                                   if (!isNaN(val) && val > maxVal) {
+                                                                       $el.value = maxVal;
+                                                                       $wire.set('saleItems.{{ $index }}.weight_kg', maxVal);
+                                                                       $wire.updateSubtotal({{ $index }});
+                                                                       window.dispatchEvent(new CustomEvent('top-alert', {
+                                                                           detail: { message: 'Bobot ' + @js($item['waste_name']) + ' disesuaikan ke maksimal stok (' + maxVal.toLocaleString('id-ID') + ' kg)', type: 'warning' }
+                                                                       }));
+                                                                   }
+                                                               "
+                                                               placeholder="0.0" 
+                                                               class="w-full text-right font-mono text-xs rounded-lg border-slate-300 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500 py-1.5">
 
-                                                    @error("saleItems.{$index}.weight_kg")
-                                                        <span class="block text-rose-500 text-[10px] mt-0.5">{{ $message }}</span>
-                                                    @enderror
-                                                </div>
-                                                <div class="col-span-2">
-                                                    <input type="number" step="any" min="0" 
-                                                           wire:model="saleItems.{{ $index }}.price_per_kg" 
-                                                           wire:input="updateSubtotal({{ $index }})"
-                                                           class="w-full text-right font-mono text-xs rounded-lg border-slate-300 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500 py-1.5">
-                                                </div>
-                                                <div class="col-span-3 text-right font-mono font-bold text-xs text-slate-800">
-                                                    Rp {{ number_format($item['subtotal'] ?? 0, 0, ',', '.') }}
+                                                        @error("saleItems.{$index}.weight_kg")
+                                                            <span class="block text-rose-500 text-[10px] mt-0.5">{{ $message }}</span>
+                                                        @enderror
+                                                    </div>
+                                                    <div class="sm:col-span-2">
+                                                        <label class="sm:hidden block text-[10px] font-semibold text-slate-500 mb-0.5">Harga/kg</label>
+                                                        <input type="number" step="any" min="0" 
+                                                               wire:model="saleItems.{{ $index }}.price_per_kg" 
+                                                               wire:input="updateSubtotal({{ $index }})"
+                                                               class="w-full text-right font-mono text-xs rounded-lg border-slate-300 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500 py-1.5">
+                                                    </div>
+                                                    <div class="sm:col-span-3 text-right font-mono font-bold text-xs text-slate-800 pb-1.5 sm:pb-0">
+                                                        <span class="sm:hidden block text-[10px] font-sans font-semibold text-slate-500 mb-0.5">Subtotal</span>
+                                                        Rp {{ number_format($item['subtotal'] ?? 0, 0, ',', '.') }}
+                                                    </div>
                                                 </div>
                                             </div>
                                         @endforeach
@@ -502,7 +544,7 @@
                                     </div>
                                 @else
                                     <div class="border border-slate-200 rounded-xl overflow-hidden divide-y divide-slate-100">
-                                        <div class="grid grid-cols-12 gap-2 bg-slate-50 px-3 py-2 text-[11px] font-bold text-slate-600 uppercase tracking-wider">
+                                        <div class="hidden sm:grid sm:grid-cols-12 gap-2 bg-slate-50 px-3 py-2 text-[11px] font-bold text-slate-600 uppercase tracking-wider">
                                             <div class="col-span-4">Jenis Sampah</div>
                                             <div class="col-span-3 text-right">Berat Terjual (kg)</div>
                                             <div class="col-span-2 text-right">Harga / kg (Rp)</div>
