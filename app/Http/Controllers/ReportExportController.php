@@ -5,8 +5,10 @@ namespace App\Http\Controllers;
 use App\Models\Campus;
 use App\Models\KapSurvey;
 use App\Models\Keuangan;
+use App\Models\OrganicProcessing;
 use App\Models\Pickup;
 use App\Models\Sale;
+use App\Models\SaleItem;
 use App\Models\WeighingSession;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
@@ -262,74 +264,135 @@ class ReportExportController extends Controller
                 ];
                 break;
 
+            case 'processing':
+                $data['title'] = 'LAPORAN PENGOLAHAN SAMPAH ORGANIK MANDIRI';
+                $query = OrganicProcessing::with(['campus', 'creator', 'outputCategory', 'items.wasteType'])
+                    ->when($campusId, fn ($q) => $q->where('campus_id', $campusId))
+                    ->when($dateFrom, fn ($q) => $q->whereDate('process_date', '>=', $dateFrom))
+                    ->when($dateTo, fn ($q) => $q->whereDate('process_date', '<=', $dateTo))
+                    ->orderBy('process_date', 'desc')
+                    ->orderBy('id', 'desc');
+
+                $records = $query->get();
+                $totalInputKg = 0.0;
+                $totalOutputKg = 0.0;
+                $rows = [];
+
+                foreach ($records as $rec) {
+                    $inKg = (float) $rec->input_weight_kg;
+                    $outKg = (float) $rec->output_weight_kg;
+                    $totalInputKg += $inKg;
+                    $totalOutputKg += $outKg;
+
+                    $itemSummaries = $rec->items->map(function ($it) {
+                        return ($it->wasteType?->name ?? 'Organik') . ': ' . number_format($it->weight_kg, 1, ',', '.') . ' kg';
+                    })->implode(', ');
+
+                    $rows[] = [
+                        'date' => Carbon::parse($rec->process_date)->format('d/m/Y'),
+                        'campus' => $rec->campus?->name ?? '-',
+                        'items' => $itemSummaries ?: '-',
+                        'input_kg' => $inKg,
+                        'output_category' => $rec->outputCategory?->name ?? '-',
+                        'output_kg' => $outKg,
+                        'creator' => $rec->creator?->name ?? '-',
+                    ];
+                }
+
+                $data['rows'] = $rows;
+                $data['metrics'] = [
+                    'Total Pencatatan' => $records->count() . ' batch',
+                    'Organik Diolah Mandiri' => number_format($totalInputKg, 1, ',', '.') . ' kg',
+                    'Total Hasil Olah' => number_format($totalOutputKg, 1, ',', '.') . ' kg',
+                ];
+                break;
+
             case 'persen':
-                $data['title'] = 'LAPORAN ANALISIS PERSENTASE & KOMPOSISI SAMPAH KAMPUS UAD';
+                $data['title'] = 'LAPORAN ANALISIS PERSENTASE & PENGELOLAAN SAMPAH KAMPUS UAD';
                 $campusesList = Campus::where('is_active', true)->orderBy('id')->get();
                 $rows = [];
-                $univKg = 0;
-                $univResiduKg = 0;
-                $univTerjualKg = 0;
-                $univOrganikKg = 0;
-                $univSaldo = 0;
+                $univKg = 0.0;
+                $univSoldKg = 0.0;
+                $univProcessedKg = 0.0;
+                $univUnmanagedKg = 0.0;
+                $univSaldo = 0.0;
 
                 foreach ($campusesList as $c) {
-                    $cWeightQuery = WeighingSession::with('items.wasteType')
+                    $cWeightQuery = WeighingSession::with('items')
                         ->where('campus_id', $c->id)
                         ->when($dateFrom, fn($q) => $q->whereDate('weigh_date', '>=', $dateFrom))
                         ->when($dateTo, fn($q) => $q->whereDate('weigh_date', '<=', $dateTo))
                         ->get();
 
-                    $cTotalKg = 0;
-                    $cResiduKg = 0;
-                    $cTerjualKg = 0;
-                    $cOrganikKg = 0;
-
+                    $cTotalKg = 0.0;
                     foreach ($cWeightQuery as $sess) {
-                        foreach ($sess->items as $item) {
-                            $w = (float) $item->weight_kg;
-                            $cTotalKg += $w;
-                            $name = strtolower($item->wasteType?->name ?? '');
-                            if (str_contains($name, 'residu')) {
-                                $cResiduKg += $w;
-                            } elseif (str_contains($name, 'organik') || str_contains($name, 'taman') || str_contains($name, 'makanan')) {
-                                $cOrganikKg += $w;
-                            } else {
-                                $cTerjualKg += $w;
-                            }
-                        }
+                        $cTotalKg += (float) $sess->items->sum('weight_kg');
                     }
+
+                    $cSoldKg = (float) SaleItem::query()
+                        ->join('sales', 'sale_items.sale_id', '=', 'sales.id')
+                        ->where('sales.campus_id', $c->id)
+                        ->when($dateFrom, fn ($q) => $q->whereDate('sales.sale_date', '>=', $dateFrom))
+                        ->when($dateTo, fn ($q) => $q->whereDate('sales.sale_date', '<=', $dateTo))
+                        ->sum('sale_items.weight_kg');
+
+                    $cProcessedKg = (float) OrganicProcessing::where('campus_id', $c->id)
+                        ->when($dateFrom, fn ($q) => $q->whereDate('process_date', '>=', $dateFrom))
+                        ->when($dateTo, fn ($q) => $q->whereDate('process_date', '<=', $dateTo))
+                        ->sum('input_weight_kg');
+
+                    $cUnmanagedKg = (float) Pickup::where('campus_id', $c->id)
+                        ->when($dateFrom, fn ($q) => $q->whereDate('pickup_date', '>=', $dateFrom))
+                        ->when($dateTo, fn ($q) => $q->whereDate('pickup_date', '<=', $dateTo))
+                        ->sum('volume_kg');
+
+                    $cManagedKg = round($cSoldKg + $cProcessedKg, 2);
+                    $cHandledKg = round($cManagedKg + $cUnmanagedKg, 2);
+                    $cPctTerkelola = $cHandledKg > 0 ? round(($cManagedKg / $cHandledKg) * 100, 1) : 0.0;
+                    $cPctTidakTerkelola = $cHandledKg > 0 ? round(max(0.0, 100.0 - $cPctTerkelola), 1) : 0.0;
 
                     $cSaldo = (float) Keuangan::where('campus_id', $c->id)->where('jenis', 'K')->sum('nominal') - (float) Keuangan::where('campus_id', $c->id)->where('jenis', 'D')->sum('nominal');
 
                     $univKg += $cTotalKg;
-                    $univResiduKg += $cResiduKg;
-                    $univTerjualKg += $cTerjualKg;
-                    $univOrganikKg += $cOrganikKg;
+                    $univSoldKg += $cSoldKg;
+                    $univProcessedKg += $cProcessedKg;
+                    $univUnmanagedKg += $cUnmanagedKg;
                     $univSaldo += $cSaldo;
 
                     $rows[] = [
                         'campus' => $c->name,
                         'total_kg' => $cTotalKg,
-                        'pct_residu' => $cTotalKg > 0 ? round(($cResiduKg / $cTotalKg) * 100, 1) : 0,
-                        'pct_terjual' => $cTotalKg > 0 ? round(($cTerjualKg / $cTotalKg) * 100, 1) : 0,
-                        'pct_organik' => $cTotalKg > 0 ? round(($cOrganikKg / $cTotalKg) * 100, 1) : 0,
+                        'sold_kg' => $cSoldKg,
+                        'processed_kg' => $cProcessedKg,
+                        'managed_kg' => $cManagedKg,
+                        'unmanaged_kg' => $cUnmanagedKg,
+                        'pct_terkelola' => $cPctTerkelola,
+                        'pct_tidak_terkelola' => $cPctTidakTerkelola,
                         'saldo' => $cSaldo,
                     ];
                 }
 
+                $univManagedKg = round($univSoldKg + $univProcessedKg, 2);
+                $univHandledKg = round($univManagedKg + $univUnmanagedKg, 2);
+                $univPctTerkelola = $univHandledKg > 0 ? round(($univManagedKg / $univHandledKg) * 100, 1) : 0.0;
+                $univPctTidakTerkelola = $univHandledKg > 0 ? round(max(0.0, 100.0 - $univPctTerkelola), 1) : 0.0;
+
                 $data['rows'] = $rows;
                 $data['univSummary'] = [
                     'total_kg' => $univKg,
-                    'pct_residu' => $univKg > 0 ? round(($univResiduKg / $univKg) * 100, 1) : 0,
-                    'pct_terjual' => $univKg > 0 ? round(($univTerjualKg / $univKg) * 100, 1) : 0,
-                    'pct_organik' => $univKg > 0 ? round(($univOrganikKg / $univKg) * 100, 1) : 0,
+                    'sold_kg' => $univSoldKg,
+                    'processed_kg' => $univProcessedKg,
+                    'managed_kg' => $univManagedKg,
+                    'unmanaged_kg' => $univUnmanagedKg,
+                    'pct_terkelola' => $univPctTerkelola,
+                    'pct_tidak_terkelola' => $univPctTidakTerkelola,
                     'saldo' => $univSaldo,
                 ];
                 $data['metrics'] = [
-                    '% Rerata Residu' => ($univKg > 0 ? round(($univResiduKg / $univKg) * 100, 1) : 0) . '%',
-                    '% Rerata Terjual' => ($univKg > 0 ? round(($univTerjualKg / $univKg) * 100, 1) : 0) . '%',
-                    '% Rerata Organik' => ($univKg > 0 ? round(($univOrganikKg / $univKg) * 100, 1) : 0) . '%',
-                    'Total Residu Masuk' => number_format($univResiduKg, 1, ',', '.') . ' kg',
+                    'Total Terkelola (Dijual + Diolah)' => number_format($univManagedKg, 1, ',', '.') . ' kg (' . $univPctTerkelola . '%)',
+                    'Terjual (Bank Sampah)' => number_format($univSoldKg, 1, ',', '.') . ' kg',
+                    'Diolah Mandiri (Organik)' => number_format($univProcessedKg, 1, ',', '.') . ' kg',
+                    'Tidak Terkelola (Diangkut TPA)' => number_format($univUnmanagedKg, 1, ',', '.') . ' kg (' . $univPctTidakTerkelola . '%)',
                 ];
                 break;
         }
@@ -564,74 +627,134 @@ class ReportExportController extends Controller
                     }
                     break;
 
-                case 'persen':
-                    fputcsv($handle, ['LAPORAN ANALISIS PERSENTASE & KOMPOSISI SAMPAH KAMPUS UAD']);
+                case 'processing':
+                    fputcsv($handle, ['LAPORAN PENGOLAHAN SAMPAH ORGANIK MANDIRI PS2 UAD']);
                     fputcsv($handle, ['Waktu Ekspor', Carbon::now()->format('d/m/Y H:i:s')]);
                     fputcsv($handle, []);
-                    fputcsv($handle, ['No', 'Unit Kampus', 'Total Masuk (kg)', '% Residu', '% Terjual', '% Organik', 'Saldo Kas (Rp)']);
+                    fputcsv($handle, ['No', 'Tanggal', 'Kampus', 'Bahan Organik Diolah', 'Berat Awal (kg)', 'Diolah Jadi', 'Berat Hasil (kg)', 'Petugas']);
+
+                    $records = OrganicProcessing::with(['campus', 'creator', 'outputCategory', 'items.wasteType'])
+                        ->when($campusId, fn ($q) => $q->where('campus_id', $campusId))
+                        ->when($dateFrom, fn ($q) => $q->whereDate('process_date', '>=', $dateFrom))
+                        ->when($dateTo, fn ($q) => $q->whereDate('process_date', '<=', $dateTo))
+                        ->orderBy('process_date', 'desc')
+                        ->orderBy('id', 'desc')
+                        ->get();
+
+                    $no = 1;
+                    $totalInputKg = 0.0;
+                    $totalOutputKg = 0.0;
+                    foreach ($records as $rec) {
+                        $inKg = (float) $rec->input_weight_kg;
+                        $outKg = (float) $rec->output_weight_kg;
+                        $totalInputKg += $inKg;
+                        $totalOutputKg += $outKg;
+
+                        $itemSummaries = $rec->items->map(function ($it) {
+                            return ($it->wasteType?->name ?? 'Organik') . ': ' . $it->weight_kg . ' kg';
+                        })->implode('; ');
+
+                        fputcsv($handle, [
+                            $no++,
+                            Carbon::parse($rec->process_date)->format('d/m/Y'),
+                            $rec->campus?->name ?? '-',
+                            $itemSummaries ?: '-',
+                            $inKg,
+                            $rec->outputCategory?->name ?? '-',
+                            $outKg,
+                            $rec->creator?->name ?? '-',
+                        ]);
+                    }
+                    fputcsv($handle, []);
+                    fputcsv($handle, ['TOTAL PENGOLAHAN ORGANIK', '', '', '', $totalInputKg, '', $totalOutputKg, '']);
+                    break;
+
+                case 'persen':
+                    fputcsv($handle, ['LAPORAN ANALISIS PERSENTASE & PENGELOLAAN SAMPAH KAMPUS UAD']);
+                    fputcsv($handle, ['Waktu Ekspor', Carbon::now()->format('d/m/Y H:i:s')]);
+                    fputcsv($handle, []);
+                    fputcsv($handle, ['No', 'Unit Kampus', 'Timbang Masuk (kg)', 'Dijual (kg)', 'Diolah Mandiri (kg)', 'Total Terkelola (kg)', '% Terkelola', 'Diangkut TPA (kg)', '% Tidak Terkelola', 'Saldo Kas (Rp)']);
 
                     $campusesList = Campus::where('is_active', true)->orderBy('id')->get();
                     $no = 1;
-                    $univKg = 0;
-                    $univResiduKg = 0;
-                    $univTerjualKg = 0;
-                    $univOrganikKg = 0;
-                    $univSaldo = 0;
+                    $univKg = 0.0;
+                    $univSoldKg = 0.0;
+                    $univProcessedKg = 0.0;
+                    $univUnmanagedKg = 0.0;
+                    $univSaldo = 0.0;
 
                     foreach ($campusesList as $c) {
-                        $cWeightQuery = WeighingSession::with('items.wasteType')
+                        $cWeightQuery = WeighingSession::with('items')
                             ->where('campus_id', $c->id)
                             ->when($dateFrom, fn($q) => $q->whereDate('weigh_date', '>=', $dateFrom))
                             ->when($dateTo, fn($q) => $q->whereDate('weigh_date', '<=', $dateTo))
                             ->get();
 
-                        $cTotalKg = 0;
-                        $cResiduKg = 0;
-                        $cTerjualKg = 0;
-                        $cOrganikKg = 0;
-
+                        $cTotalKg = 0.0;
                         foreach ($cWeightQuery as $sess) {
-                            foreach ($sess->items as $item) {
-                                $w = (float) $item->weight_kg;
-                                $cTotalKg += $w;
-                                $name = strtolower($item->wasteType?->name ?? '');
-                                if (str_contains($name, 'residu')) {
-                                    $cResiduKg += $w;
-                                } elseif (str_contains($name, 'organik') || str_contains($name, 'taman') || str_contains($name, 'makanan')) {
-                                    $cOrganikKg += $w;
-                                } else {
-                                    $cTerjualKg += $w;
-                                }
-                            }
+                            $cTotalKg += (float) $sess->items->sum('weight_kg');
                         }
+
+                        $cSoldKg = (float) SaleItem::query()
+                            ->join('sales', 'sale_items.sale_id', '=', 'sales.id')
+                            ->where('sales.campus_id', $c->id)
+                            ->when($dateFrom, fn ($q) => $q->whereDate('sales.sale_date', '>=', $dateFrom))
+                            ->when($dateTo, fn ($q) => $q->whereDate('sales.sale_date', '<=', $dateTo))
+                            ->sum('sale_items.weight_kg');
+
+                        $cProcessedKg = (float) OrganicProcessing::where('campus_id', $c->id)
+                            ->when($dateFrom, fn ($q) => $q->whereDate('process_date', '>=', $dateFrom))
+                            ->when($dateTo, fn ($q) => $q->whereDate('process_date', '<=', $dateTo))
+                            ->sum('input_weight_kg');
+
+                        $cUnmanagedKg = (float) Pickup::where('campus_id', $c->id)
+                            ->when($dateFrom, fn ($q) => $q->whereDate('pickup_date', '>=', $dateFrom))
+                            ->when($dateTo, fn ($q) => $q->whereDate('pickup_date', '<=', $dateTo))
+                            ->sum('volume_kg');
+
+                        $cManagedKg = round($cSoldKg + $cProcessedKg, 2);
+                        $cHandledKg = round($cManagedKg + $cUnmanagedKg, 2);
+                        $cPctTerkelola = $cHandledKg > 0 ? round(($cManagedKg / $cHandledKg) * 100, 1) : 0.0;
+                        $cPctTidakTerkelola = $cHandledKg > 0 ? round(max(0.0, 100.0 - $cPctTerkelola), 1) : 0.0;
 
                         $cSaldo = (float) Keuangan::where('campus_id', $c->id)->where('jenis', 'K')->sum('nominal') - (float) Keuangan::where('campus_id', $c->id)->where('jenis', 'D')->sum('nominal');
 
                         $univKg += $cTotalKg;
-                        $univResiduKg += $cResiduKg;
-                        $univTerjualKg += $cTerjualKg;
-                        $univOrganikKg += $cOrganikKg;
+                        $univSoldKg += $cSoldKg;
+                        $univProcessedKg += $cProcessedKg;
+                        $univUnmanagedKg += $cUnmanagedKg;
                         $univSaldo += $cSaldo;
 
                         fputcsv($handle, [
                             $no++,
                             $c->name,
                             $cTotalKg,
-                            ($cTotalKg > 0 ? round(($cResiduKg / $cTotalKg) * 100, 1) : 0) . '%',
-                            ($cTotalKg > 0 ? round(($cTerjualKg / $cTotalKg) * 100, 1) : 0) . '%',
-                            ($cTotalKg > 0 ? round(($cOrganikKg / $cTotalKg) * 100, 1) : 0) . '%',
+                            $cSoldKg,
+                            $cProcessedKg,
+                            $cManagedKg,
+                            $cPctTerkelola . '%',
+                            $cUnmanagedKg,
+                            $cPctTidakTerkelola . '%',
                             $cSaldo,
                         ]);
                     }
+
+                    $univManagedKg = round($univSoldKg + $univProcessedKg, 2);
+                    $univHandledKg = round($univManagedKg + $univUnmanagedKg, 2);
+                    $univPctTerkelola = $univHandledKg > 0 ? round(($univManagedKg / $univHandledKg) * 100, 1) : 0.0;
+                    $univPctTidakTerkelola = $univHandledKg > 0 ? round(max(0.0, 100.0 - $univPctTerkelola), 1) : 0.0;
 
                     fputcsv($handle, []);
                     fputcsv($handle, [
                         'TOTAL UNIVERSITAS (AGREGAT)',
                         '',
                         $univKg,
-                        ($univKg > 0 ? round(($univResiduKg / $univKg) * 100, 1) : 0) . '%',
-                        ($univKg > 0 ? round(($univTerjualKg / $univKg) * 100, 1) : 0) . '%',
-                        ($univKg > 0 ? round(($univOrganikKg / $univKg) * 100, 1) : 0) . '%',
+                        $univSoldKg,
+                        $univProcessedKg,
+                        $univManagedKg,
+                        $univPctTerkelola . '%',
+                        $univUnmanagedKg,
+                        $univPctTidakTerkelola . '%',
                         $univSaldo,
                     ]);
                     break;

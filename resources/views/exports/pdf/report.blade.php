@@ -385,16 +385,49 @@
                 @endforelse
             </tbody>
 
+        @elseif($type === 'processing')
+            <thead>
+                <tr>
+                    <th style="width: 5%;" class="text-center">No</th>
+                    <th style="width: 11%;">Tanggal</th>
+                    <th style="width: 16%;">Kampus</th>
+                    <th style="width: 28%;">Bahan Organik Diolah</th>
+                    <th style="width: 11%;" class="text-right">Awal (kg)</th>
+                    <th style="width: 12%;">Diolah Jadi</th>
+                    <th style="width: 11%;" class="text-right">Hasil (kg)</th>
+                    <th style="width: 6%;">Petugas</th>
+                </tr>
+            </thead>
+            <tbody>
+                @forelse($rows as $idx => $r)
+                    <tr>
+                        <td class="text-center">{{ $idx + 1 }}</td>
+                        <td>{{ $r['date'] }}</td>
+                        <td>{{ $r['campus'] }}</td>
+                        <td style="font-size: 7.5pt;">{{ $r['items'] }}</td>
+                        <td class="text-right font-mono">{{ number_format($r['input_kg'], 1, ',', '.') }}</td>
+                        <td>{{ $r['output_category'] }}</td>
+                        <td class="text-right font-mono font-bold">{{ number_format($r['output_kg'], 1, ',', '.') }}</td>
+                        <td style="font-size: 7.5pt;">{{ $r['creator'] }}</td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="8" class="text-center" style="padding: 15px; color: #94a3b8;">Tidak ada data pengolahan organik pada periode ini.</td>
+                    </tr>
+                @endforelse
+            </tbody>
+
         @elseif($type === 'persen')
             <thead>
                 <tr>
-                    <th style="width: 6%;" class="text-center">No</th>
-                    <th style="width: 26%;">Unit Kampus</th>
-                    <th style="width: 16%;" class="text-right">Total Masuk (kg)</th>
-                    <th style="width: 13%;" class="text-center">% Residu</th>
-                    <th style="width: 13%;" class="text-center">% Terjual</th>
-                    <th style="width: 13%;" class="text-center">% Organik</th>
-                    <th style="width: 13%;" class="text-right">Saldo Kas (Rp)</th>
+                    <th style="width: 5%;" class="text-center">No</th>
+                    <th style="width: 21%;">Unit Kampus</th>
+                    <th style="width: 12%;" class="text-right">Timbang (kg)</th>
+                    <th style="width: 11%;" class="text-right">Dijual (kg)</th>
+                    <th style="width: 11%;" class="text-right">Diolah (kg)</th>
+                    <th style="width: 14%;" class="text-right">Terkelola</th>
+                    <th style="width: 14%;" class="text-right">Diangkut TPA</th>
+                    <th style="width: 12%;" class="text-right">Saldo Kas (Rp)</th>
                 </tr>
             </thead>
             <tbody>
@@ -403,23 +436,29 @@
                         <td class="text-center">{{ $idx + 1 }}</td>
                         <td style="font-weight: bold;">{{ $r['campus'] }}</td>
                         <td class="text-right font-mono">{{ number_format($r['total_kg'], 1, ',', '.') }}</td>
-                        <td class="text-center font-mono" style="color: #ef4444; font-weight: bold;">{{ number_format($r['pct_residu'], 1) }}%</td>
-                        <td class="text-center font-mono" style="color: #059669; font-weight: bold;">{{ number_format($r['pct_terjual'], 1) }}%</td>
-                        <td class="text-center font-mono" style="color: #d97706; font-weight: bold;">{{ number_format($r['pct_organik'], 1) }}%</td>
+                        <td class="text-right font-mono">{{ number_format($r['sold_kg'] ?? 0, 1, ',', '.') }}</td>
+                        <td class="text-right font-mono">{{ number_format($r['processed_kg'] ?? 0, 1, ',', '.') }}</td>
+                        <td class="text-right font-mono" style="color: #0f766e; font-weight: bold;">
+                            {{ number_format($r['managed_kg'] ?? 0, 1, ',', '.') }} ({{ number_format($r['pct_terkelola'] ?? 0, 1) }}%)
+                        </td>
+                        <td class="text-right font-mono" style="color: #d97706; font-weight: bold;">
+                            {{ number_format($r['unmanaged_kg'] ?? 0, 1, ',', '.') }} ({{ number_format($r['pct_tidak_terkelola'] ?? 0, 1) }}%)
+                        </td>
                         <td class="text-right font-mono">{{ number_format($r['saldo'], 0, ',', '.') }}</td>
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="7" class="text-center" style="padding: 15px; color: #94a3b8;">Tidak ada data persentase pada periode ini.</td>
+                        <td colspan="8" class="text-center" style="padding: 15px; color: #94a3b8;">Tidak ada data persentase pada periode ini.</td>
                     </tr>
                 @endforelse
                 @if(isset($univSummary))
                     <tr style="background-color: #f1f5f9; font-weight: bold;">
                         <td colspan="2" class="text-center">TOTAL UNIVERSITAS (AGREGAT)</td>
                         <td class="text-right font-mono">{{ number_format($univSummary['total_kg'], 1, ',', '.') }}</td>
-                        <td class="text-center font-mono">{{ number_format($univSummary['pct_residu'], 1) }}%</td>
-                        <td class="text-center font-mono">{{ number_format($univSummary['pct_terjual'], 1) }}%</td>
-                        <td class="text-center font-mono">{{ number_format($univSummary['pct_organik'], 1) }}%</td>
+                        <td class="text-right font-mono">{{ number_format($univSummary['sold_kg'] ?? 0, 1, ',', '.') }}</td>
+                        <td class="text-right font-mono">{{ number_format($univSummary['processed_kg'] ?? 0, 1, ',', '.') }}</td>
+                        <td class="text-right font-mono">{{ number_format($univSummary['managed_kg'] ?? 0, 1, ',', '.') }} ({{ number_format($univSummary['pct_terkelola'] ?? 0, 1) }}%)</td>
+                        <td class="text-right font-mono">{{ number_format($univSummary['unmanaged_kg'] ?? 0, 1, ',', '.') }} ({{ number_format($univSummary['pct_tidak_terkelola'] ?? 0, 1) }}%)</td>
                         <td class="text-right font-mono">{{ number_format($univSummary['saldo'], 0, ',', '.') }}</td>
                     </tr>
                 @endif

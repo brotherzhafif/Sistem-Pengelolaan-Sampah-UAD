@@ -6,6 +6,7 @@ use App\Models\BukuBesar;
 use App\Models\Campus;
 use App\Models\KapSurvey;
 use App\Models\Keuangan;
+use App\Models\OrganicProcessing;
 use App\Models\Pickup;
 use App\Models\Sale;
 use App\Models\Vendor;
@@ -45,7 +46,7 @@ class Index extends Component
         }
 
         $requestedTab = request()->query('tab');
-        if ($requestedTab && in_array($requestedTab, ['weighing', 'sales', 'pickups', 'finance', 'persen', 'kap'])) {
+        if ($requestedTab && in_array($requestedTab, ['weighing', 'sales', 'processing', 'pickups', 'finance', 'persen', 'kap'])) {
             $this->activeTab = $requestedTab;
         }
 
@@ -467,16 +468,45 @@ class Index extends Component
             ];
 
         // ══════════════════════════════════════════════════════════════
+        // TAB 4B: PENGOLAHAN ORGANIK (processing)
+        // ══════════════════════════════════════════════════════════════
+        } elseif ($this->activeTab === 'processing') {
+            $baseQuery = OrganicProcessing::with(['campus', 'creator', 'outputCategory', 'items.wasteType'])
+                ->when($campusId, fn ($q) => $q->where('campus_id', $campusId))
+                ->when($this->filterDateFrom, fn ($q) => $q->whereDate('process_date', '>=', $this->filterDateFrom))
+                ->when($this->filterDateTo, fn ($q) => $q->whereDate('process_date', '<=', $this->filterDateTo));
+
+            $pagedData = (clone $baseQuery)
+                ->orderBy('process_date', 'desc')
+                ->orderBy('id', 'desc')
+                ->paginate(10);
+
+            $totals = OrganicProcessing::getTotals(
+                $campusId,
+                $this->filterDateFrom ?: null,
+                $this->filterDateTo ?: null
+            );
+
+            $tabData = [
+                'total_batches' => (clone $baseQuery)->count(),
+                'total_input_kg' => $totals['total_input_kg'] ?? 0.0,
+                'total_output_kg' => $totals['total_output_kg'] ?? 0.0,
+                'by_category' => $totals['by_category'] ?? [],
+            ];
+
+        // ══════════════════════════════════════════════════════════════
         // TAB 5: PERSENTASE (persen)
         // ══════════════════════════════════════════════════════════════
         } elseif ($this->activeTab === 'persen') {
             $allCampusesList = Campus::where('is_active', true)->orderBy('id')->get();
             $campusRows = [];
-            $univTotalKg = 0;
-            $univResiduKg = 0;
-            $univTerjualKg = 0;
-            $univOrganikKg = 0;
-            $univSaldoTotal = 0;
+            $univTotalKg = 0.0;
+            $univResiduKg = 0.0;
+            $univTerjualKg = 0.0;
+            $univDiolahKg = 0.0;
+            $univOutputOlahanKg = 0.0;
+            $univDiangkutKg = 0.0;
+            $univSaldoTotal = 0.0;
 
             foreach ($allCampusesList as $c) {
                 $cWeightQuery = WeighingSession::with('items.wasteType')
@@ -485,10 +515,8 @@ class Index extends Component
                     ->when($this->filterDateTo, fn($q) => $q->whereDate('weigh_date', '<=', $this->filterDateTo))
                     ->get();
 
-                $cTotalKg = 0;
-                $cResiduKg = 0;
-                $cTerjualKg = 0;
-                $cOrganikKg = 0;
+                $cTotalKg = 0.0;
+                $cResiduKg = 0.0;
 
                 foreach ($cWeightQuery as $sess) {
                     foreach ($sess->items as $item) {
@@ -497,46 +525,100 @@ class Index extends Component
                         $name = strtolower($item->wasteType?->name ?? '');
                         if (str_contains($name, 'residu')) {
                             $cResiduKg += $w;
-                        } elseif (str_contains($name, 'organik') || str_contains($name, 'taman') || str_contains($name, 'makanan')) {
-                            $cOrganikKg += $w;
-                        } else {
-                            $cTerjualKg += $w;
                         }
                     }
                 }
+
+                $cSoldKg = (float) DB::table('sale_items')
+                    ->join('sales', 'sale_items.sale_id', '=', 'sales.id')
+                    ->where('sales.campus_id', $c->id)
+                    ->when($this->filterDateFrom, fn ($q) => $q->whereDate('sales.sale_date', '>=', $this->filterDateFrom))
+                    ->when($this->filterDateTo, fn ($q) => $q->whereDate('sales.sale_date', '<=', $this->filterDateTo))
+                    ->sum('sale_items.weight_kg');
+
+                $cProcessedKg = (float) OrganicProcessing::where('campus_id', $c->id)
+                    ->when($this->filterDateFrom, fn ($q) => $q->whereDate('process_date', '>=', $this->filterDateFrom))
+                    ->when($this->filterDateTo, fn ($q) => $q->whereDate('process_date', '<=', $this->filterDateTo))
+                    ->sum('input_weight_kg');
+
+                $cOutputOlahanKg = (float) OrganicProcessing::where('campus_id', $c->id)
+                    ->when($this->filterDateFrom, fn ($q) => $q->whereDate('process_date', '>=', $this->filterDateFrom))
+                    ->when($this->filterDateTo, fn ($q) => $q->whereDate('process_date', '<=', $this->filterDateTo))
+                    ->sum('output_weight_kg');
+
+                $cPickedUpKg = (float) Pickup::where('campus_id', $c->id)
+                    ->when($this->filterDateFrom, fn ($q) => $q->whereDate('pickup_date', '>=', $this->filterDateFrom))
+                    ->when($this->filterDateTo, fn ($q) => $q->whereDate('pickup_date', '<=', $this->filterDateTo))
+                    ->sum('volume_kg');
+
+                $cManagedKg = round($cSoldKg + $cProcessedKg, 2);
+                $cUnmanagedKg = round($cPickedUpKg, 2);
+                $cHandledKg = round($cManagedKg + $cUnmanagedKg, 2);
+                $cPctTerkelola = $cHandledKg > 0 ? round(($cManagedKg / $cHandledKg) * 100, 1) : 0.0;
+                $cPctTidakTerkelola = $cHandledKg > 0 ? round(max(0.0, 100.0 - $cPctTerkelola), 1) : 0.0;
 
                 $cSaldo = BukuBesar::getLatestBalance($c->id);
 
                 $univTotalKg += $cTotalKg;
                 $univResiduKg += $cResiduKg;
-                $univTerjualKg += $cTerjualKg;
-                $univOrganikKg += $cOrganikKg;
+                $univTerjualKg += $cSoldKg;
+                $univDiolahKg += $cProcessedKg;
+                $univOutputOlahanKg += $cOutputOlahanKg;
+                $univDiangkutKg += $cPickedUpKg;
                 $univSaldoTotal += $cSaldo;
 
                 $campusRows[] = [
                     'id' => $c->id,
                     'name' => $c->name,
                     'total_kg' => $cTotalKg,
+                    'sold_kg' => $cSoldKg,
+                    'processed_kg' => $cProcessedKg,
+                    'managed_kg' => $cManagedKg,
+                    'unmanaged_kg' => $cUnmanagedKg,
+                    'pct_terkelola' => $cPctTerkelola,
+                    'pct_tidak_terkelola' => $cPctTidakTerkelola,
                     'pct_residu' => $cTotalKg > 0 ? round(($cResiduKg / $cTotalKg) * 100, 1) : 0,
-                    'pct_terjual' => $cTotalKg > 0 ? round(($cTerjualKg / $cTotalKg) * 100, 1) : 0,
-                    'pct_organik' => $cTotalKg > 0 ? round(($cOrganikKg / $cTotalKg) * 100, 1) : 0,
+                    'pct_terjual' => $cTotalKg > 0 ? round(($cSoldKg / $cTotalKg) * 100, 1) : 0,
+                    'pct_organik' => $cTotalKg > 0 ? round(($cProcessedKg / $cTotalKg) * 100, 1) : 0,
                     'saldo' => $cSaldo,
                 ];
             }
 
+            $univManagedKg = round($univTerjualKg + $univDiolahKg, 2);
+            $univUnmanagedKg = round($univDiangkutKg, 2);
+            $univHandledKg = round($univManagedKg + $univUnmanagedKg, 2);
+            $univPctTerkelola = $univHandledKg > 0 ? round(($univManagedKg / $univHandledKg) * 100, 1) : 0.0;
+            $univPctTidakTerkelola = $univHandledKg > 0 ? round(max(0.0, 100.0 - $univPctTerkelola), 1) : 0.0;
+
             $univSummary = [
                 'total_kg' => $univTotalKg,
+                'sold_kg' => $univTerjualKg,
+                'processed_kg' => $univDiolahKg,
+                'managed_kg' => $univManagedKg,
+                'unmanaged_kg' => $univUnmanagedKg,
+                'pct_terkelola' => $univPctTerkelola,
+                'pct_tidak_terkelola' => $univPctTidakTerkelola,
                 'pct_residu' => $univTotalKg > 0 ? round(($univResiduKg / $univTotalKg) * 100, 1) : 0,
                 'pct_terjual' => $univTotalKg > 0 ? round(($univTerjualKg / $univTotalKg) * 100, 1) : 0,
-                'pct_organik' => $univTotalKg > 0 ? round(($univOrganikKg / $univTotalKg) * 100, 1) : 0,
+                'pct_organik' => $univTotalKg > 0 ? round(($univDiolahKg / $univTotalKg) * 100, 1) : 0,
                 'saldo' => $univSaldoTotal,
             ];
 
-            $pickupTotalKg = (float) Pickup::when($campusId, fn($q) => $q->where('campus_id', $campusId))
-                ->when($this->filterDateFrom, fn($q) => $q->whereDate('pickup_date', '>=', $this->filterDateFrom))
-                ->when($this->filterDateTo, fn($q) => $q->whereDate('pickup_date', '<=', $this->filterDateTo))
-                ->sum('volume_kg');
+            $scopedSoldKg = $campusId ? (collect($campusRows)->firstWhere('id', $campusId)['sold_kg'] ?? 0.0) : $univTerjualKg;
+            $scopedProcessedKg = $campusId ? (collect($campusRows)->firstWhere('id', $campusId)['processed_kg'] ?? 0.0) : $univDiolahKg;
+            $scopedManagedKg = round($scopedSoldKg + $scopedProcessedKg, 2);
+            $scopedUnmanagedKg = $campusId ? (collect($campusRows)->firstWhere('id', $campusId)['unmanaged_kg'] ?? 0.0) : $univUnmanagedKg;
+            $scopedHandledKg = round($scopedManagedKg + $scopedUnmanagedKg, 2);
+            $scopedPctTerkelola = $scopedHandledKg > 0 ? round(($scopedManagedKg / $scopedHandledKg) * 100, 1) : 0.0;
+            $scopedPctTidakTerkelola = $scopedHandledKg > 0 ? round(max(0.0, 100.0 - $scopedPctTerkelola), 1) : 0.0;
+            $scopedOutputKg = $campusId
+                ? (float) OrganicProcessing::where('campus_id', $campusId)
+                    ->when($this->filterDateFrom, fn ($q) => $q->whereDate('process_date', '>=', $this->filterDateFrom))
+                    ->when($this->filterDateTo, fn ($q) => $q->whereDate('process_date', '<=', $this->filterDateTo))
+                    ->sum('output_weight_kg')
+                : $univOutputOlahanKg;
 
+            $pickupTotalKg = $scopedUnmanagedKg;
             $pctDiangkut = $univTotalKg > 0 ? round(($pickupTotalKg / $univTotalKg) * 100, 1) : 0;
 
             // Tren Rasio Residu Bulanan (Jan s.d. Okt)
@@ -614,6 +696,13 @@ class Index extends Component
                 'pct_terjual' => $univSummary['pct_terjual'],
                 'pct_organik' => $univSummary['pct_organik'],
                 'pct_diangkut' => $pctDiangkut,
+                'sold_kg' => $scopedSoldKg,
+                'processed_kg' => $scopedProcessedKg,
+                'processed_output_kg' => $scopedOutputKg,
+                'managed_kg' => $scopedManagedKg,
+                'unmanaged_kg' => $scopedUnmanagedKg,
+                'pct_terkelola' => $scopedPctTerkelola,
+                'pct_tidak_terkelola' => $scopedPctTidakTerkelola,
                 'campus_rows' => $campusRows,
                 'univ_summary' => $univSummary,
                 'residu_points' => $residuPoints,

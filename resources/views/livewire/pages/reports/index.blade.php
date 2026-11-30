@@ -106,6 +106,16 @@
                     <span>Pengangkutan</span>
                 </button>
 
+                <!-- Tab 3B: Pengolahan Organik -->
+                <button type="button"
+                        wire:click="setTab('processing')"
+                        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold transition cursor-pointer border whitespace-nowrap {{ $activeTab === 'processing' ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm shadow-emerald-600/25' : 'bg-white text-slate-600 hover:text-slate-900 hover:bg-slate-50 border-slate-200' }}">
+                    <svg class="w-4 h-4 {{ $activeTab === 'processing' ? 'text-white' : 'text-slate-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                    </svg>
+                    <span>Pengolahan Organik</span>
+                </button>
+
                 <!-- Tab 4: Keuangan -->
                 <button type="button"
                         wire:click="setTab('finance')"
@@ -953,45 +963,159 @@
                 </div>
 
             <!-- ══════════════════════════════════════════════════════════════ -->
+            <!-- TAB 4B: PENGOLAHAN ORGANIK (processing)                        -->
+            <!-- ══════════════════════════════════════════════════════════════ -->
+            @elseif ($activeTab === 'processing')
+                <div class="space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm relative overflow-hidden">
+                            <div class="absolute top-0 left-0 right-0 h-1 bg-teal-500"></div>
+                            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Organik Diolah Mandiri</span>
+                            <div class="mt-2 flex items-baseline gap-1.5">
+                                <span class="text-2xl font-bold font-mono text-teal-700">{{ number_format($tabData['total_input_kg'] ?? 0, 1, ',', '.') }}</span>
+                                <span class="text-xs text-slate-500">kg</span>
+                            </div>
+                            <p class="text-[11px] text-slate-400 mt-1">Total bahan organik yang dikelola sendiri</p>
+                        </div>
+
+                        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm relative overflow-hidden">
+                            <div class="absolute top-0 left-0 right-0 h-1 bg-emerald-500"></div>
+                            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Hasil Olah</span>
+                            <div class="mt-2 flex items-baseline gap-1.5">
+                                <span class="text-2xl font-bold font-mono text-emerald-700">{{ number_format($tabData['total_output_kg'] ?? 0, 1, ',', '.') }}</span>
+                                <span class="text-xs text-slate-500">kg</span>
+                            </div>
+                            <p class="text-[11px] text-slate-400 mt-1">Akumulasi pupuk, pakan & produk olah</p>
+                        </div>
+
+                        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm relative overflow-hidden">
+                            <div class="absolute top-0 left-0 right-0 h-1 bg-sky-500"></div>
+                            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Frekuensi Pengolahan</span>
+                            <div class="mt-2 flex items-baseline gap-1.5">
+                                <span class="text-2xl font-bold font-mono text-slate-900">{{ $tabData['total_batches'] ?? 0 }}</span>
+                                <span class="text-xs text-slate-500">pencatatan</span>
+                            </div>
+                            <p class="text-[11px] text-slate-400 mt-1">Batch pengolahan organik tercatat</p>
+                        </div>
+                    </div>
+
+                    @if (!empty($tabData['by_category']))
+                        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+                            <h3 class="text-sm font-bold text-slate-900 mb-3">Rincian Hasil Olah per Kategori Master</h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                @foreach ($tabData['by_category'] as $catRow)
+                                    <div class="p-3.5 rounded-xl bg-teal-50/60 border border-teal-100 flex items-center justify-between">
+                                        <span class="text-xs font-semibold text-teal-900">{{ $catRow['category_name'] }}</span>
+                                        <span class="font-mono text-sm font-bold text-teal-700">{{ number_format($catRow['total_output_kg'], 1, ',', '.') }} kg</span>
+                                    </div>
+                                @endforeach
+                            </div>
+                        </div>
+                    @endif
+
+                    <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+                        <div class="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between">
+                            <h3 class="text-sm font-bold text-slate-900">Riwayat Pengolahan Sampah Organik</h3>
+                            <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">
+                                ({{ $items->total() }} Pencatatan Terdata)
+                            </span>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-xs border-collapse">
+                                <thead class="bg-slate-50/75 border-b border-slate-200 text-slate-500 font-semibold uppercase tracking-wider text-[11px]">
+                                    <tr>
+                                        <th class="py-3 px-4">Tanggal</th>
+                                        <th class="py-3 px-4">Kampus</th>
+                                        <th class="py-3 px-4">Bahan Organik Diolah</th>
+                                        <th class="py-3 px-4 text-right">Berat Awal</th>
+                                        <th class="py-3 px-4">Diolah Jadi</th>
+                                        <th class="py-3 px-4 text-right">Berat Hasil</th>
+                                        <th class="py-3 px-4">Petugas</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100 text-slate-700">
+                                    @forelse ($items as $proc)
+                                        <tr class="hover:bg-slate-50/50 transition">
+                                            <td class="py-2.5 px-4 font-medium text-slate-900 whitespace-nowrap">
+                                                {{ $proc->process_date ? $proc->process_date->translatedFormat('d M Y') : '-' }}
+                                            </td>
+                                            <td class="py-2.5 px-4">{{ $proc->campus?->name ?? '-' }}</td>
+                                            <td class="py-2.5 px-4">
+                                                @foreach ($proc->items as $pItem)
+                                                    <span class="inline-block px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-100 text-[10px] mr-1 mb-0.5">
+                                                        {{ $pItem->wasteType?->name ?? '-' }} ({{ number_format($pItem->weight_kg, 1, ',', '.') }} kg)
+                                                    </span>
+                                                @endforeach
+                                            </td>
+                                            <td class="py-2.5 px-4 text-right font-mono font-semibold text-slate-900 whitespace-nowrap">
+                                                {{ number_format($proc->input_weight_kg, 1, ',', '.') }} kg
+                                            </td>
+                                            <td class="py-2.5 px-4">
+                                                <span class="inline-block px-2 py-0.5 rounded-md bg-teal-50 text-teal-800 border border-teal-200 text-[11px] font-semibold">
+                                                    {{ $proc->outputCategory?->name ?? '-' }}
+                                                </span>
+                                            </td>
+                                            <td class="py-2.5 px-4 text-right font-mono font-bold text-teal-700 whitespace-nowrap">
+                                                {{ number_format($proc->output_weight_kg, 1, ',', '.') }} kg
+                                            </td>
+                                            <td class="py-2.5 px-4 text-slate-500 text-[11px]">{{ $proc->creator?->name ?? '-' }}</td>
+                                        </tr>
+                                    @empty
+                                        <tr><td colspan="7" class="text-center py-6 text-slate-400">Belum ada transaksi pengolahan organik pada periode ini.</td></tr>
+                                    @endforelse
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="px-5 py-3 border-t border-slate-100 bg-slate-50/50">
+                            {{ $items->links(data: ['scrollTo' => false]) }}
+                        </div>
+                    </div>
+                </div>
+
+            <!-- ══════════════════════════════════════════════════════════════ -->
             <!-- TAB 5: PERSENTASE (persen)                                    -->
             <!-- ══════════════════════════════════════════════════════════════ -->
             @elseif ($activeTab === 'persen')
                 <div class="space-y-6">
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                         <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm relative overflow-hidden">
-                            <div class="absolute top-0 left-0 right-0 h-1 bg-rose-500"></div>
-                            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">% Residu ke TPA</span>
+                            <div class="absolute top-0 left-0 right-0 h-1 bg-teal-500"></div>
+                            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Sampah Terkelola</span>
                             <div class="mt-2 flex items-baseline gap-1.5">
-                                <span class="text-2xl font-bold font-mono text-rose-600">{{ number_format($tabData['pct_residu'] ?? 0, 1) }}%</span>
+                                <span class="text-2xl font-bold font-mono text-teal-700">{{ number_format($tabData['pct_terkelola'] ?? 0, 1, ',', '.') }}%</span>
+                                <span class="text-xs font-mono text-slate-500">({{ number_format($tabData['managed_kg'] ?? 0, 1, ',', '.') }} kg)</span>
                             </div>
-                            <p class="text-[11px] text-slate-400 mt-1">Target institusi zero waste: &lt; 10%</p>
+                            <p class="text-[11px] text-slate-400 mt-1">Dijual + Diolah mandiri (dari total ditangani)</p>
                         </div>
 
                         <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm relative overflow-hidden">
                             <div class="absolute top-0 left-0 right-0 h-1 bg-emerald-500"></div>
-                            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">% Terjual (Circular)</span>
+                            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Terjual (Bank Sampah)</span>
                             <div class="mt-2 flex items-baseline gap-1.5">
-                                <span class="text-2xl font-bold font-mono text-emerald-600">{{ number_format($tabData['pct_terjual'] ?? 0, 1) }}%</span>
+                                <span class="text-2xl font-bold font-mono text-emerald-600">{{ number_format($tabData['sold_kg'] ?? 0, 1, ',', '.') }}</span>
+                                <span class="text-xs text-slate-500">kg</span>
                             </div>
-                            <p class="text-[11px] text-slate-400 mt-1">Anorganik terserap industri daur ulang</p>
-                        </div>
-
-                        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm relative overflow-hidden">
-                            <div class="absolute top-0 left-0 right-0 h-1 bg-amber-500"></div>
-                            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">% Organik Terolah</span>
-                            <div class="mt-2 flex items-baseline gap-1.5">
-                                <span class="text-2xl font-bold font-mono text-amber-600">{{ number_format($tabData['pct_organik'] ?? 0, 1) }}%</span>
-                            </div>
-                            <p class="text-[11px] text-slate-400 mt-1">Sisa makanan & biomasa terkompos</p>
+                            <p class="text-[11px] text-slate-400 mt-1">Anorganik terjual ke pengepul mitra</p>
                         </div>
 
                         <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm relative overflow-hidden">
                             <div class="absolute top-0 left-0 right-0 h-1 bg-sky-500"></div>
-                            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">% Diangkut Vendor</span>
+                            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Diolah Mandiri</span>
                             <div class="mt-2 flex items-baseline gap-1.5">
-                                <span class="text-2xl font-bold font-mono text-sky-600">{{ number_format($tabData['pct_diangkut'] ?? 0, 1) }}%</span>
+                                <span class="text-2xl font-bold font-mono text-sky-700">{{ number_format($tabData['processed_kg'] ?? 0, 1, ',', '.') }}</span>
+                                <span class="text-xs text-slate-500">kg</span>
                             </div>
-                            <p class="text-[11px] text-slate-400 mt-1">Rasio ritase terhadap total bobot</p>
+                            <p class="text-[11px] text-slate-400 mt-1">Hasil olah: {{ number_format($tabData['processed_output_kg'] ?? 0, 1, ',', '.') }} kg</p>
+                        </div>
+
+                        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm relative overflow-hidden">
+                            <div class="absolute top-0 left-0 right-0 h-1 bg-amber-500"></div>
+                            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Tidak Terkelola (TPA)</span>
+                            <div class="mt-2 flex items-baseline gap-1.5">
+                                <span class="text-2xl font-bold font-mono text-amber-700">{{ number_format($tabData['pct_tidak_terkelola'] ?? 0, 1, ',', '.') }}%</span>
+                                <span class="text-xs font-mono text-slate-500">({{ number_format($tabData['unmanaged_kg'] ?? 0, 1, ',', '.') }} kg)</span>
+                            </div>
+                            <p class="text-[11px] text-slate-400 mt-1">Total diangkut armada ke TPA</p>
                         </div>
                     </div>
 
@@ -1140,38 +1264,49 @@
                             <span class="text-xs text-slate-400">Kampus 1 s.d. 6 UAD</span>
                         </div>
                         <div class="overflow-x-auto">
-                            <table class="w-full text-left text-xs table-fixed">
+                            <table class="w-full text-left text-xs">
                                 <thead class="bg-slate-50 text-slate-500 font-semibold uppercase tracking-wider text-[11px] border-b border-slate-100">
                                     <tr>
-                                        <th class="py-3 px-3 w-[24%]">Kampus</th>
-                                        <th class="py-3 px-3 text-right w-[16%]">Total Masuk (Kg)</th>
-                                        <th class="py-3 px-3 text-right w-[14%]">% Residu</th>
-                                        <th class="py-3 px-3 text-right w-[14%]">% Terjual</th>
-                                        <th class="py-3 px-3 text-right w-[14%]">% Organik</th>
-                                        <th class="py-3 px-3 text-right w-[18%]">Saldo Kas</th>
+                                        <th class="py-3 px-3">Kampus</th>
+                                        <th class="py-3 px-3 text-right">Timbang (Kg)</th>
+                                        <th class="py-3 px-3 text-right">Dijual (Kg)</th>
+                                        <th class="py-3 px-3 text-right">Diolah (Kg)</th>
+                                        <th class="py-3 px-3 text-right">Terkelola</th>
+                                        <th class="py-3 px-3 text-right">Diangkut TPA</th>
+                                        <th class="py-3 px-3 text-right">Saldo Kas</th>
                                     </tr>
                                 </thead>
                                 <tbody class="divide-y divide-slate-100 text-slate-700">
                                     @foreach($tabData['campus_rows'] ?? [] as $crow)
                                         <tr class="hover:bg-slate-50/50 transition {{ $campusId == $crow['id'] ? 'bg-emerald-50/50 font-semibold' : '' }}">
-                                            <td class="py-3 px-3 font-bold text-slate-900 truncate" title="{{ $crow['name'] }}">{{ $crow['name'] }}</td>
+                                            <td class="py-3 px-3 font-bold text-slate-900 whitespace-nowrap" title="{{ $crow['name'] }}">{{ $crow['name'] }}</td>
                                             <td class="py-3 px-3 text-right font-mono">{{ number_format($crow['total_kg'], 1, ',', '.') }}</td>
-                                            <td class="py-3 px-3 text-right font-mono text-rose-600 font-semibold">{{ number_format($crow['pct_residu'], 1) }}%</td>
-                                            <td class="py-3 px-3 text-right font-mono text-emerald-600 font-semibold">{{ number_format($crow['pct_terjual'], 1) }}%</td>
-                                            <td class="py-3 px-3 text-right font-mono text-amber-600 font-semibold">{{ number_format($crow['pct_organik'], 1) }}%</td>
-                                            <td class="py-3 px-3 text-right font-mono font-bold {{ $crow['saldo'] >= 0 ? 'text-slate-900' : 'text-rose-600' }}">
+                                            <td class="py-3 px-3 text-right font-mono text-emerald-600 font-semibold">{{ number_format($crow['sold_kg'] ?? 0, 1, ',', '.') }}</td>
+                                            <td class="py-3 px-3 text-right font-mono text-sky-600 font-semibold">{{ number_format($crow['processed_kg'] ?? 0, 1, ',', '.') }}</td>
+                                            <td class="py-3 px-3 text-right font-mono text-teal-700 font-semibold">
+                                                {{ number_format($crow['managed_kg'] ?? 0, 1, ',', '.') }} ({{ number_format($crow['pct_terkelola'] ?? 0, 1) }}%)
+                                            </td>
+                                            <td class="py-3 px-3 text-right font-mono text-amber-700 font-semibold">
+                                                {{ number_format($crow['unmanaged_kg'] ?? 0, 1, ',', '.') }} ({{ number_format($crow['pct_tidak_terkelola'] ?? 0, 1) }}%)
+                                            </td>
+                                            <td class="py-3 px-3 text-right font-mono font-bold whitespace-nowrap {{ $crow['saldo'] >= 0 ? 'text-slate-900' : 'text-rose-600' }}">
                                                 Rp {{ number_format($crow['saldo'], 0, ',', '.') }}
                                             </td>
                                         </tr>
                                     @endforeach
                                     @if (!empty($tabData['univ_summary']))
                                         <tr class="bg-slate-50 font-bold border-t-2 border-slate-200 text-slate-900">
-                                            <td class="py-3 px-3 uppercase tracking-wider">Agregat Universitas</td>
+                                            <td class="py-3 px-3 uppercase tracking-wider whitespace-nowrap">Agregat Universitas</td>
                                             <td class="py-3 px-3 text-right font-mono">{{ number_format($tabData['univ_summary']['total_kg'], 1, ',', '.') }}</td>
-                                            <td class="py-3 px-3 text-right font-mono text-rose-600">{{ number_format($tabData['univ_summary']['pct_residu'], 1) }}%</td>
-                                            <td class="py-3 px-3 text-right font-mono text-emerald-600">{{ number_format($tabData['univ_summary']['pct_terjual'], 1) }}%</td>
-                                            <td class="py-3 px-3 text-right font-mono text-amber-600">{{ number_format($tabData['univ_summary']['pct_organik'], 1) }}%</td>
-                                            <td class="py-3 px-3 text-right font-mono text-emerald-700">Rp {{ number_format($tabData['univ_summary']['saldo'], 0, ',', '.') }}</td>
+                                            <td class="py-3 px-3 text-right font-mono text-emerald-600">{{ number_format($tabData['univ_summary']['sold_kg'] ?? 0, 1, ',', '.') }}</td>
+                                            <td class="py-3 px-3 text-right font-mono text-sky-600">{{ number_format($tabData['univ_summary']['processed_kg'] ?? 0, 1, ',', '.') }}</td>
+                                            <td class="py-3 px-3 text-right font-mono text-teal-700">
+                                                {{ number_format($tabData['univ_summary']['managed_kg'] ?? 0, 1, ',', '.') }} ({{ number_format($tabData['univ_summary']['pct_terkelola'] ?? 0, 1) }}%)
+                                            </td>
+                                            <td class="py-3 px-3 text-right font-mono text-amber-700">
+                                                {{ number_format($tabData['univ_summary']['unmanaged_kg'] ?? 0, 1, ',', '.') }} ({{ number_format($tabData['univ_summary']['pct_tidak_terkelola'] ?? 0, 1) }}%)
+                                            </td>
+                                            <td class="py-3 px-3 text-right font-mono text-emerald-700 whitespace-nowrap">Rp {{ number_format($tabData['univ_summary']['saldo'], 0, ',', '.') }}</td>
                                         </tr>
                                     @endif
                                 </tbody>
