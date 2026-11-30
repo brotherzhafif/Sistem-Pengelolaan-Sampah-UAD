@@ -81,6 +81,19 @@ class OrganicProcessing extends Model
     }
 
     /**
+     * Mengambil riwayat pengolahan organik terbaru untuk dashboard.
+     */
+    public static function getRecentProcessings(?int $campusId, int $limit = 5)
+    {
+        return static::with(['campus', 'creator', 'outputCategory', 'items.wasteType'])
+            ->forCampus($campusId)
+            ->orderBy('process_date', 'desc')
+            ->orderBy('id', 'desc')
+            ->take($limit)
+            ->get();
+    }
+
+    /**
      * Mengambil akumulasi total input organik dan hasil olah per kategori Master Data.
      */
     public static function getTotals(?int $campusId, ?string $dateFrom = null, ?string $dateTo = null): array
