@@ -5,8 +5,10 @@ namespace App\Http\Controllers;
 use App\Models\Campus;
 use App\Models\OrganicProcessing;
 use App\Models\WasteStockSummary;
+use App\Models\WeighingSession;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 class PublicLandingController extends Controller
@@ -58,6 +60,40 @@ class PublicLandingController extends Controller
             ? (int) $requestedCampusId
             : null;
 
+        $sourceBreakdownByCampus = [];
+        if (
+            $activeCampusId === null
+            && Schema::hasTable('waste_sources')
+            && Schema::hasTable('weighing_sessions')
+            && Schema::hasTable('weighing_items')
+        ) {
+            $sourceRows = WeighingSession::query()
+                ->join('waste_sources', 'weighing_sessions.waste_source_id', '=', 'waste_sources.id')
+                ->join('weighing_items', 'weighing_sessions.id', '=', 'weighing_items.weighing_session_id')
+                ->select(
+                    'weighing_sessions.campus_id',
+                    'waste_sources.id as source_id',
+                    'waste_sources.name as source_name',
+                    DB::raw('SUM(weighing_items.weight_kg) as total_kg')
+                )
+                ->groupBy('weighing_sessions.campus_id', 'waste_sources.id', 'waste_sources.name')
+                ->orderByDesc('total_kg')
+                ->get();
+
+            foreach ($sourceRows as $srcRow) {
+                $cId = (int) $srcRow->campus_id;
+                $kg = round((float) $srcRow->total_kg, 2);
+                if ($kg <= 0) {
+                    continue;
+                }
+                $sourceBreakdownByCampus[$cId][] = [
+                    'id' => (int) $srcRow->source_id,
+                    'name' => $srcRow->source_name,
+                    'total_kg' => $kg,
+                ];
+            }
+        }
+
         $campusBreakdown = [];
         foreach ($campuses as $campus) {
             $summary = $summaries->get($campus->id);
@@ -77,6 +113,16 @@ class PublicLandingController extends Controller
             $managedPct = $handledKg > 0 ? round(($managedKg / $handledKg) * 100, 1) : 0.0;
             $unmanagedPct = $handledKg > 0 ? round(max(0.0, 100.0 - $managedPct), 1) : 0.0;
 
+            $campusSources = $sourceBreakdownByCampus[$campus->id] ?? [];
+            $campusSourceTotalKg = array_sum(array_column($campusSources, 'total_kg'));
+            $campusSources = array_map(function (array $src) use ($campusSourceTotalKg) {
+                $src['pct'] = $campusSourceTotalKg > 0
+                    ? round(($src['total_kg'] / $campusSourceTotalKg) * 100, 1)
+                    : 0.0;
+
+                return $src;
+            }, $campusSources);
+
             $campusBreakdown[] = [
                 'id' => $campus->id,
                 'name' => $campus->name,
@@ -91,6 +137,7 @@ class PublicLandingController extends Controller
                 'managed_pct' => $managedPct,
                 'unmanaged_pct' => $unmanagedPct,
                 'remaining_stock_kg' => $currentStockKg,
+                'sources' => $campusSources,
             ];
         }
 

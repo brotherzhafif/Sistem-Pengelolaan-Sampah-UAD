@@ -37,6 +37,9 @@ class PublicInfographicTest extends TestCase
             ->assertOk()
             ->assertSee('Infografik Sampah Terkelola vs Tidak Terkelola')
             ->assertSee('Belum Ada Data Penanganan Keluar yang Tercatat')
+            ->assertSee('Grafik Perbandingan Jumlah Sampah per Kampus')
+            ->assertDontSee('Wujudkan Kampus Hijau')
+            ->assertDontSee('Fitur Unggulan Sistem PS2')
             ->assertDontSee('Rp ');
     }
 
@@ -118,11 +121,14 @@ class PublicInfographicTest extends TestCase
             ->assertOk()
             ->assertSee('Sampah Terkelola')
             ->assertSee('Sampah Tidak Terkelola')
+            ->assertSee('Grafik Perbandingan Jumlah Sampah per Kampus')
+            ->assertSee($source1->name)
             ->assertSee('60,0')
             ->assertSee('75,0%')
             ->assertSee('20,0')
             ->assertSee('25,0%')
             ->assertSee('Pupuk 14,0 kg')
+            ->assertDontSee('Wujudkan Kampus Hijau')
             ->assertDontSee('54.000')
             ->assertDontSee('Rp ');
 
@@ -131,7 +137,8 @@ class PublicInfographicTest extends TestCase
             $publicCampus2
                 ->assertOk()
                 ->assertSee($campus2->name)
-                ->assertSee('Belum Ada Data Penanganan Keluar yang Tercatat');
+                ->assertSee('Belum Ada Data Penanganan Keluar yang Tercatat')
+                ->assertDontSee('Grafik Perbandingan Jumlah Sampah per Kampus');
         }
     }
 }

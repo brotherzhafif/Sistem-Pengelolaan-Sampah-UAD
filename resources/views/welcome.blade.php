@@ -14,7 +14,7 @@
         <!-- Styles & Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="font-sans bg-base-100 text-base-content antialiased selection:bg-primary selection:text-white">
+    <body class="min-h-screen flex flex-col font-sans bg-base-100 text-base-content antialiased selection:bg-primary selection:text-white">
         <!-- Background Glows -->
         <div class="fixed top-0 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-3xl pointer-events-none -z-10"></div>
         <div class="fixed bottom-0 right-1/4 w-96 h-96 bg-secondary/10 rounded-full blur-3xl pointer-events-none -z-10"></div>
@@ -42,74 +42,15 @@
             </div>
         </header>
 
-        <!-- Hero Section -->
-        <section class="relative pt-12 pb-20 md:pt-20 md:pb-32 overflow-hidden">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center max-w-3xl mx-auto">
-                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-neutral leading-tight">
-                        Wujudkan Kampus Hijau & <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-emerald-600">Zero-Waste</span> Berkelanjutan
-                    </h1>
-                    
-                    <p class="mt-6 text-base sm:text-lg text-base-content/70 leading-relaxed max-w-2xl mx-auto">
-                        Sistem digital terpadu untuk pencatatan penimbangan sampah, monitoring logistik armada, integrasi bank sampah, dan survei KAP (Knowledge, Attitude, Practice) di seluruh Kampus UAD.
-                    </p>
-
-                    <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
-                        @auth
-                            <a href="{{ url('/dashboard') }}" class="btn btn-primary btn-lg text-white font-bold shadow-xl shadow-primary/25 hover:shadow-primary/40 px-8">
-                                Buka Dashboard
-                                <svg class="w-5 h-5 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                                </svg>
-                            </a>
-                        @else
-                            <a href="{{ route('login') }}" class="btn btn-primary btn-lg text-white font-bold shadow-xl shadow-primary/25 hover:shadow-primary/40 px-8">
-                                Masuk ke Sistem
-                            </a>
-                            <a href="{{ route('kap.survey') }}" class="btn btn-outline btn-lg font-bold px-8">
-                                Isi Survei KAP
-                            </a>
-                        @endauth
-                    </div>
-                </div>
-
-                <!-- Stats Highlight (DaisyUI stats) -->
-                <div class="mt-16 max-w-4xl mx-auto">
-                    <div class="stats stats-vertical lg:stats-horizontal shadow-xl bg-base-100 border border-base-200 w-full rounded-2xl">
-                        <div class="stat place-items-center">
-                            <div class="stat-title text-xs uppercase font-bold text-base-content/60">Cakupan Lokasi</div>
-                            <div class="stat-value text-primary font-black">6 Kampus</div>
-                            <div class="stat-desc font-medium text-base-content/60">Kampus 1 hingga Kampus 6 UAD</div>
-                        </div>
-                        
-                        <div class="stat place-items-center">
-                            <div class="stat-title text-xs uppercase font-bold text-base-content/60">Alur Sirkular</div>
-                            <div class="stat-value text-secondary font-black">Real-time</div>
-                            <div class="stat-desc font-medium text-base-content/60">Timbang, Angkut & Jual ke Pengepul</div>
-                        </div>
-                        
-                        <div class="stat place-items-center">
-                            <div class="stat-title text-xs uppercase font-bold text-base-content/60">Riset Perilaku</div>
-                            <div class="stat-value text-accent font-black">KAP Survey</div>
-                            <div class="stat-desc font-medium text-base-content/60">Evaluasi Knowledge, Attitude & Practice</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
         <!-- Public Infographic Report: Sampah Terkelola vs Tidak Terkelola -->
-        <section id="infografik-sampah" class="py-14 bg-base-200/70 border-y border-base-200">
+        <section id="infografik-sampah" class="flex-1 py-10 sm:py-14 bg-base-200/70 border-b border-base-200">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
                 <!-- Header & Scope Filter -->
                 <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
                     <div class="max-w-2xl">
-                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-bold uppercase tracking-wider text-[#047857]">
-                            Laporan Transparansi Publik
-                        </span>
-                        <h2 class="mt-3 text-2xl sm:text-3xl font-black text-[#111a2e] tracking-tight">
+                        <h1 class="mt-3 text-2xl sm:text-3xl font-black text-[#111a2e] tracking-tight">
                             Infografik Sampah Terkelola vs Tidak Terkelola
-                        </h2>
+                        </h1>
                         <p class="mt-2 text-sm text-slate-600 leading-relaxed">
                             Pemantauan terbuka aliran akhir sampah kampus. <strong class="text-[#047857]">Terkelola</strong> mencakup sampah anorganik yang dijual ke mitra dan sampah organik yang diolah mandiri. <strong class="text-[#c2410c]">Tidak Terkelola</strong> adalah residu yang diangkut menuju TPA.
                         </p>
@@ -358,8 +299,132 @@
                     </div>
                 </div>
 
-                <!-- Per-Campus Breakdown Strip (When viewing all campuses) -->
+                <!-- Per-Campus Bar Chart & Breakdown (ONLY when viewing all campuses) -->
                 @if ($activeCampusId === null && count($campusBreakdown) > 0)
+                    @php
+                        $maxCampusKg = max(array_column($campusBreakdown, 'total_handled_kg') ?: [0]);
+                        $hasCampusChartData = $maxCampusKg > 0;
+                        $yScaleMax = $hasCampusChartData
+                            ? ($maxCampusKg >= 10 ? ceil($maxCampusKg * 1.15) : round($maxCampusKg * 1.15, 1))
+                            : 10;
+                        $svgW = 840;
+                        $svgH = 310;
+                        $padLeft = 64;
+                        $padRight = 24;
+                        $padTop = 32;
+                        $padBottom = 56;
+                        $plotW = $svgW - $padLeft - $padRight;
+                        $plotH = $svgH - $padTop - $padBottom;
+                        $baseY = $padTop + $plotH;
+                        $barCount = count($campusBreakdown);
+                        $slotW = $plotW / max(1, $barCount);
+                        $barW = min(68, max(28, $slotW * 0.52));
+                        $gridSteps = 4;
+                    @endphp
+
+                    <!-- Bar Chart: Perbandingan Jumlah Sampah per Kampus -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+                            <div>
+                                <h2 class="text-base font-bold text-[#111a2e]">Grafik Perbandingan Jumlah Sampah per Kampus</h2>
+                                <p class="text-xs text-slate-600 mt-0.5">Perbandingan berat sampah tertangani (Terkelola vs Tidak Terkelola) antar kampus. Klik batang kampus untuk memfilter.</p>
+                            </div>
+                            <div class="flex items-center gap-4 text-xs font-semibold shrink-0">
+                                <span class="inline-flex items-center gap-1.5 text-[#047857]">
+                                    <span class="w-2.5 h-2.5 rounded-sm" style="background-color: #3a9d6e;"></span>
+                                    Terkelola
+                                </span>
+                                <span class="inline-flex items-center gap-1.5 text-[#c2410c]">
+                                    <span class="w-2.5 h-2.5 rounded-sm" style="background-color: #ef6b4a;"></span>
+                                    Tidak Terkelola
+                                </span>
+                            </div>
+                        </div>
+
+                        @if ($hasCampusChartData)
+                            <div class="w-full overflow-x-auto">
+                                <svg viewBox="0 0 {{ $svgW }} {{ $svgH }}" class="w-full min-w-[540px] h-auto" role="img" aria-label="Grafik batang perbandingan jumlah sampah antar kampus UAD">
+                                    <!-- Horizontal Grid Lines & Y-Axis Labels -->
+                                    @for ($step = 0; $step <= $gridSteps; $step++)
+                                        @php
+                                            $gridVal = ($yScaleMax / $gridSteps) * $step;
+                                            $gridY = $baseY - (($step / $gridSteps) * $plotH);
+                                        @endphp
+                                        <line x1="{{ $padLeft }}" y1="{{ $gridY }}" x2="{{ $svgW - $padRight }}" y2="{{ $gridY }}"
+                                              stroke="{{ $step === 0 ? '#cbd5e1' : '#e2e8f0' }}"
+                                              stroke-width="{{ $step === 0 ? '1.5' : '1' }}"
+                                              @if ($step > 0) stroke-dasharray="4 4" @endif />
+                                        <text x="{{ $padLeft - 10 }}" y="{{ $gridY + 4 }}" text-anchor="end"
+                                              fill="#64748b" font-size="11" font-family="JetBrains Mono, monospace">
+                                            {{ number_format($gridVal, $yScaleMax < 10 ? 1 : 0, ',', '.') }}
+                                        </text>
+                                    @endfor
+
+                                    <!-- Y-Axis Unit -->
+                                    <text x="{{ $padLeft - 10 }}" y="{{ $padTop - 14 }}" text-anchor="end"
+                                          fill="#94a3b8" font-size="10" font-weight="600">kg</text>
+
+                                    <!-- Campus Stacked Bars -->
+                                    @foreach ($campusBreakdown as $idx => $row)
+                                        @php
+                                            $centerX = $padLeft + ($idx + 0.5) * $slotW;
+                                            $barX = $centerX - ($barW / 2);
+                                            $totalH = ($row['total_handled_kg'] / $yScaleMax) * $plotH;
+                                            $managedH = ($row['managed_kg'] / $yScaleMax) * $plotH;
+                                            $unmanagedH = ($row['unmanaged_kg'] / $yScaleMax) * $plotH;
+                                            $managedY = $baseY - $managedH;
+                                            $unmanagedY = $managedY - $unmanagedH;
+                                            $topY = $baseY - $totalH;
+                                            $shortName = trim((string) preg_replace('/\s+UAD.*$/i', '', $row['name']));
+                                            if ($shortName === '') {
+                                                $shortName = $row['name'];
+                                            }
+                                        @endphp
+                                        <a href="{{ route('welcome', ['campus_id' => $row['id']]) }}#infografik-sampah" class="group cursor-pointer">
+                                            <title>{{ $row['name'] }} — Total Tertangani: {{ number_format($row['total_handled_kg'], 1, ',', '.') }} kg (Terkelola: {{ number_format($row['managed_kg'], 1, ',', '.') }} kg, Tidak Terkelola: {{ number_format($row['unmanaged_kg'], 1, ',', '.') }} kg | Timbang Masuk: {{ number_format($row['weighed_kg'], 1, ',', '.') }} kg)</title>
+
+                                            <!-- Subtle Hover Column Highlight -->
+                                            <rect x="{{ $barX - 8 }}" y="{{ $padTop }}" width="{{ $barW + 16 }}" height="{{ $plotH }}"
+                                                  rx="8" fill="#f8fafc" class="opacity-0 group-hover:opacity-100 transition-opacity" />
+
+                                            @if ($managedH > 0)
+                                                <rect x="{{ $barX }}" y="{{ $managedY }}" width="{{ $barW }}" height="{{ $managedH }}"
+                                                      rx="{{ $unmanagedH > 0 ? 0 : 6 }}" fill="#3a9d6e" class="transition-opacity group-hover:opacity-90" />
+                                            @endif
+                                            @if ($unmanagedH > 0)
+                                                <rect x="{{ $barX }}" y="{{ $unmanagedY }}" width="{{ $barW }}" height="{{ $unmanagedH }}"
+                                                      rx="6" fill="#ef6b4a" class="transition-opacity group-hover:opacity-90" />
+                                            @endif
+
+                                            <!-- Value Label Above Bar -->
+                                            <text x="{{ $centerX }}" y="{{ max($padTop - 8, $topY - 8) }}" text-anchor="middle"
+                                                  fill="#111a2e" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">
+                                                {{ number_format($row['total_handled_kg'], 1, ',', '.') }} kg
+                                            </text>
+
+                                            <!-- Campus Label Below X-Axis -->
+                                            <text x="{{ $centerX }}" y="{{ $baseY + 20 }}" text-anchor="middle"
+                                                  fill="#111a2e" font-size="12" font-weight="700">
+                                                {{ $shortName }}
+                                            </text>
+                                            <text x="{{ $centerX }}" y="{{ $baseY + 36 }}" text-anchor="middle"
+                                                  fill="{{ $row['total_handled_kg'] > 0 ? '#047857' : '#94a3b8' }}" font-size="10" font-family="JetBrains Mono, monospace">
+                                                {{ $row['total_handled_kg'] > 0 ? number_format($row['managed_pct'], 0, ',', '.') . '% terkelola' : '0%' }}
+                                            </text>
+                                        </a>
+                                    @endforeach
+                                </svg>
+                            </div>
+                        @else
+                            <div class="py-10 px-6 rounded-xl bg-slate-50 border border-dashed border-slate-300 text-center">
+                                <p class="text-sm font-bold text-[#111a2e]">Belum Ada Data Perbandingan Antar Kampus</p>
+                                <p class="text-xs text-slate-600 mt-1 max-w-md mx-auto leading-relaxed">
+                                    Grafik batang perbandingan jumlah sampah tiap kampus akan tampil otomatis setelah data penanganan sampah tercatat.
+                                </p>
+                            </div>
+                        @endif
+                    </div>
+
                     <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
                             <div>
@@ -402,62 +467,30 @@
                                         <span>Terkelola: <strong class="text-[#111a2e]">{{ number_format($row['managed_kg'], 1, ',', '.') }} kg</strong></span>
                                         <span>Diangkut: <strong class="text-[#111a2e]">{{ number_format($row['unmanaged_kg'], 1, ',', '.') }} kg</strong></span>
                                     </div>
+
+                                    @if (!empty($row['sources']))
+                                        <div class="mt-3 pt-3 border-t border-slate-100 space-y-1.5">
+                                            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                                                Breakdown per Bagian (Timbang Masuk)
+                                            </div>
+                                            @foreach ($row['sources'] as $source)
+                                                <div class="space-y-0.5">
+                                                    <div class="flex items-center justify-between gap-2 text-[11px]">
+                                                        <span class="text-slate-700 truncate">{{ $source['name'] }}</span>
+                                                        <span class="font-mono font-semibold text-[#111a2e] shrink-0">{{ number_format($source['total_kg'], 1, ',', '.') }} kg</span>
+                                                    </div>
+                                                    <div class="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden">
+                                                        <div class="h-full rounded-full" style="width: {{ $source['pct'] }}%; background-color: #0d9488;"></div>
+                                                    </div>
+                                                </div>
+                                            @endforeach
+                                        </div>
+                                    @endif
                                 </a>
                             @endforeach
                         </div>
                     </div>
                 @endif
-            </div>
-        </section>
-
-        <!-- Feature Cards (Dribbble styled DaisyUI cards) -->
-        <section class="py-16 bg-base-100">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center max-w-2xl mx-auto mb-12">
-                    <h2 class="text-3xl font-black text-neutral">Fitur Unggulan Sistem PS2</h2>
-                    <p class="text-base text-base-content/70 mt-2">Dukungan operasional zero-waste dari hulu ke hilir untuk civitas akademika</p>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <!-- Card 1 -->
-                    <div class="card bg-base-100 shadow-md hover:shadow-xl transition-all duration-300 border border-base-300">
-                        <div class="card-body">
-                            <div class="w-12 h-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center font-bold mb-3">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3" />
-                                </svg>
-                            </div>
-                            <h3 class="card-title text-neutral font-bold text-lg">Pencatatan & Timbangan</h3>
-                            <p class="text-sm text-base-content/70">Catat pemilahan sampah organik, anorganik terpilah, dan residu secara presisi per sumber titik kampus.</p>
-                        </div>
-                    </div>
-
-                    <!-- Card 2 -->
-                    <div class="card bg-base-100 shadow-md hover:shadow-xl transition-all duration-300 border border-base-300">
-                        <div class="card-body">
-                            <div class="w-12 h-12 rounded-2xl bg-secondary/10 text-secondary flex items-center justify-center font-bold mb-3">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-                                </svg>
-                            </div>
-                            <h3 class="card-title text-neutral font-bold text-lg">Bank Sampah & Keuangan</h3>
-                            <p class="text-sm text-base-content/70">Kelola penjualan sampah terpilah ke pihak ketiga (pengepul), biaya retribusi residu, dan pembukuan transparan.</p>
-                        </div>
-                    </div>
-
-                    <!-- Card 3 -->
-                    <div class="card bg-base-100 shadow-md hover:shadow-xl transition-all duration-300 border border-base-300">
-                        <div class="card-body">
-                            <div class="w-12 h-12 rounded-2xl bg-accent/10 text-amber-600 flex items-center justify-center font-bold mb-3">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                                </svg>
-                            </div>
-                            <h3 class="card-title text-neutral font-bold text-lg">Survei Perilaku (KAP)</h3>
-                            <p class="text-sm text-base-content/70">Pengisian kuesioner otomatis dengan kalkulasi skor Likert dan klasifikasi tingkat kesadaran civitas kampus.</p>
-                        </div>
-                    </div>
-                </div>
             </div>
         </section>
 
