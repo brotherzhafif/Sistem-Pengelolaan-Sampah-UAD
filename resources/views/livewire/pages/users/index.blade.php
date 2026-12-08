@@ -1,6 +1,7 @@
 <div x-data="{
     formModal: @entangle('isFormModalOpen'),
     deleteModal: @entangle('isDeleteModalOpen'),
+    userDetail: null,
 }"
 @open-user-modal.window="formModal = true; $wire.openCreateModal()"
 @close-user-modal.window="formModal = false">
@@ -8,16 +9,16 @@
     <!-- Topbar Header (Single Clean Title & Description) -->
     <x-slot name="header">
         <div>
-            <h2 class="font-bold text-xl text-slate-900 tracking-tight flex items-center gap-2">
-                <span>Manajemen Pengguna & Hak Akses</span>
+            <h2 class="font-bold text-lg sm:text-xl text-slate-900 tracking-tight flex items-center gap-2">
+                <span>Manajemen Pengguna &amp; Hak Akses</span>
             </h2>
-            <p class="text-xs text-slate-500 mt-0.5">
+            <p class="hidden sm:block text-xs text-slate-500 mt-0.5">
                 Kelola akun petugas timbangan, koordinator TPS3R, pengurus bank sampah, keuangan, dan pimpinan kampus UAD.
             </p>
         </div>
     </x-slot>
 
-    <div class="py-6">
+    <div class="py-5 sm:py-6">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
 
             <!-- Filter & Pencarian Bar -->
@@ -73,7 +74,7 @@
                     </div>
                     <button type="button" 
                             @click="formModal = true; $wire.openCreateModal()"
-                            class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition flex items-center justify-center gap-1.5 cursor-pointer active:scale-95">
+                            class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition inline-flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 min-h-[40px]">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
                         </svg>
@@ -84,21 +85,21 @@
 
             <!-- Matriks Hak Akses Pengguna -->
             <div x-data="{ openRbac: false }" class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
-                <button type="button" @click="openRbac = !openRbac" class="w-full px-4 py-3 flex items-center justify-between hover:bg-slate-50/70 transition cursor-pointer text-left">
-                    <div class="flex items-center gap-2.5">
+                <button type="button" @click="openRbac = !openRbac" class="w-full px-4 py-3 flex items-center justify-between gap-3 hover:bg-slate-50/70 transition cursor-pointer text-left">
+                    <div class="flex items-center gap-2.5 min-w-0">
                         <div class="w-6 h-6 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
                             </svg>
                         </div>
-                        <div>
-                            <span class="text-xs font-bold text-slate-900">Matriks Hak Akses & Pembagian Peran</span>
-                            <span class="text-[11px] text-slate-500 block">Panduan modul dan wewenang untuk 6 peran pengguna di lingkungan kampus UAD</span>
+                        <div class="min-w-0">
+                            <span class="text-xs font-bold text-slate-900 block truncate">Matriks Hak Akses &amp; Peran</span>
+                            <span class="hidden sm:block text-[11px] text-slate-500">Panduan modul dan wewenang untuk 6 peran pengguna di lingkungan kampus UAD</span>
                         </div>
                     </div>
-                    <div class="flex items-center gap-1.5 text-xs text-slate-500 font-medium">
+                    <div class="flex items-center gap-1.5 text-xs text-slate-500 font-medium shrink-0 whitespace-nowrap">
                         <span x-text="openRbac ? 'Tutup Matriks' : 'Buka Matriks'"></span>
-                        <svg class="w-4 h-4 transition-transform duration-200" :class="{ 'rotate-180': openRbac }" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-4 h-4 transition-transform duration-200 shrink-0" :class="{ 'rotate-180': openRbac }" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
                         </svg>
                     </div>
@@ -106,7 +107,7 @@
 
                 <div x-show="openRbac" x-cloak class="p-4 border-t border-slate-100 bg-slate-50/40 text-xs">
                     <div class="overflow-x-auto">
-                        <table class="w-full text-left table-fixed border border-slate-200 rounded-xl overflow-hidden bg-white text-[11px]">
+                        <table class="w-full min-w-[640px] text-left table-fixed border border-slate-200 rounded-xl overflow-hidden bg-white text-[11px]">
                             <thead class="bg-slate-100/80 text-slate-700 font-bold border-b border-slate-200">
                                 <tr>
                                     <th class="p-2.5 w-[20%]">Peran Pengguna</th>
@@ -186,8 +187,82 @@
                     </div>
                 </div>
 
-                <div class="overflow-x-auto overflow-y-auto max-h-[540px] sidebar-scroll">
-                    <table class="w-full text-left text-xs table-fixed">
+                {{-- Mobile Simplified List --}}
+                <div class="md:hidden divide-y divide-slate-100">
+                    @forelse($users as $userItem)
+                        @php
+                            $mRoleName = $userItem->roles->first()?->name ?? 'User';
+                            $mRoleLabel = $this->getRoleLabel($mRoleName);
+                            $mBadgeClasses = match($mRoleName) {
+                                'super_admin' => 'bg-purple-50 text-purple-700 border-purple-200',
+                                'admin_kampus', 'koordinator_tps3r' => 'bg-teal-50 text-teal-700 border-teal-200',
+                                'petugas_tps', 'operator_timbangan' => 'bg-amber-50 text-amber-700 border-amber-200',
+                                'petugas_penjualan', 'pengurus_bank_sampah' => 'bg-emerald-50 text-emerald-700 border-emerald-200',
+                                'keuangan' => 'bg-blue-50 text-blue-700 border-blue-200',
+                                'viewer', 'auditor_pimpinan' => 'bg-sky-50 text-sky-700 border-sky-200',
+                                default => 'bg-slate-100 text-slate-700 border-slate-200'
+                            };
+                            $mCurrentUser = auth()->user();
+                            $mIsCurrentSuperAdmin = $mCurrentUser->hasRole(['super_admin', 'Super Admin']);
+                            $mIsTargetSuperAdmin = $userItem->hasRole(['super_admin', 'Super Admin']);
+                            $mIsTargetViewer = $userItem->hasRole(['viewer', 'Viewer', 'auditor_pimpinan', 'Auditor / Pimpinan']);
+                            $mIsSameCampus = $mCurrentUser->campus_id && ($mCurrentUser->campus_id === $userItem->campus_id);
+                            $mIsSelf = $userItem->id === $mCurrentUser->id;
+                            $mCanEdit = $mIsCurrentSuperAdmin || (!$mIsTargetSuperAdmin && !$mIsTargetViewer && $mIsSameCampus) || $mIsSelf;
+                            $mCanReset = $mIsCurrentSuperAdmin || (!$mIsTargetSuperAdmin && !$mIsTargetViewer && $mIsSameCampus && !$mIsSelf);
+                            $mCanDelete = ($mIsCurrentSuperAdmin && !$mIsSelf) || (!$mIsTargetSuperAdmin && !$mIsTargetViewer && !$userItem->hasRole(['admin_kampus', 'koordinator_tps3r']) && $mIsSameCampus && !$mIsSelf);
+                            $mPayload = [
+                                'id' => $userItem->id,
+                                'name' => $userItem->name,
+                                'email' => $userItem->email,
+                                'roleLabel' => $mRoleLabel,
+                                'badgeClasses' => $mBadgeClasses,
+                                'campusName' => $userItem->campus?->name ?? 'Semua Kampus (Pusat)',
+                                'createdAt' => $userItem->created_at ? $userItem->created_at->format('d/m/Y') : '-',
+                                'isSelf' => $mIsSelf,
+                                'canEdit' => $mCanEdit,
+                                'canReset' => $mCanReset,
+                                'canDelete' => $mCanDelete,
+                            ];
+                        @endphp
+                        <div class="px-4 py-3 flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-2.5 min-w-0 flex-1">
+                                <div class="w-9 h-9 rounded-full bg-slate-100 border border-slate-200 text-slate-700 font-bold flex items-center justify-center text-xs shrink-0">
+                                    {{ strtoupper(substr($userItem->name, 0, 1)) }}
+                                </div>
+                                <div class="min-w-0">
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="font-semibold text-sm text-slate-900 truncate">{{ $userItem->name }}</span>
+                                        @if($mIsSelf)
+                                            <span class="px-1.5 py-0.2 rounded bg-emerald-100 text-emerald-800 text-[9px] font-bold shrink-0">Anda</span>
+                                        @endif
+                                    </div>
+                                    <div class="mt-0.5">
+                                        <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold border {{ $mBadgeClasses }}">{{ $mRoleLabel }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button"
+                                    @click="userDetail = {{ json_encode($mPayload) }}"
+                                    title="Lihat Detail Pengguna"
+                                    aria-label="Lihat Detail Pengguna"
+                                    class="w-9 h-9 inline-flex items-center justify-center rounded-xl text-slate-500 hover:text-emerald-700 bg-slate-50 hover:bg-emerald-50 border border-slate-200 transition cursor-pointer shrink-0">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                </svg>
+                            </button>
+                        </div>
+                    @empty
+                        <div class="px-4 py-8 text-center text-xs text-slate-400">
+                            Tidak ada data pengguna yang sesuai kriteria pencarian.
+                        </div>
+                    @endforelse
+                </div>
+
+                {{-- Desktop Table --}}
+                <div class="hidden md:block overflow-x-auto overflow-y-auto max-h-[540px] sidebar-scroll">
+                    <table class="w-full min-w-[740px] text-left text-xs table-fixed">
                         <thead class="sticky top-0 z-10 bg-slate-50/95 backdrop-blur-[2px] shadow-xs border-b border-slate-200 text-slate-600 font-semibold uppercase tracking-wider text-[10px]">
                             <tr>
                                 <th class="py-3 px-3 w-[32%]">Pengguna</th>
@@ -425,13 +500,13 @@
                     @endif
 
                     <!-- Modal Actions Footer -->
-                    <div class="pt-4 border-t border-slate-100 flex items-center justify-end gap-2">
-                        <button type="button" @click="formModal = false; $wire.closeFormModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition">
+                    <div class="pt-4 border-t border-slate-100 flex flex-col-reverse sm:flex-row items-center justify-end gap-2">
+                        <button type="button" @click="formModal = false; $wire.closeFormModal()" class="w-full sm:w-auto inline-flex items-center justify-center px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition cursor-pointer min-h-[40px]">
                             Batal
                         </button>
                         <button type="submit" 
                                 wire:loading.attr="disabled"
-                                class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5 cursor-pointer disabled:opacity-50">
+                                class="w-full sm:w-auto inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition gap-1.5 cursor-pointer disabled:opacity-50 min-h-[40px]">
                             <span wire:loading.remove>Simpan Pengguna</span>
                             <span wire:loading>Menyimpan...</span>
                         </button>
@@ -475,8 +550,8 @@
                         </div>
                     </div>
 
-                    <div class="flex items-center justify-center gap-3 pt-2">
-                        <button type="button" @click="deleteModal = false; $wire.closeDeleteModal()" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-xs font-semibold text-slate-800 transition text-center cursor-pointer">
+                    <div class="flex flex-col-reverse sm:flex-row items-center justify-center gap-2.5 sm:gap-3 pt-2">
+                        <button type="button" @click="deleteModal = false; $wire.closeDeleteModal()" class="w-full inline-flex items-center justify-center py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-xs font-semibold text-slate-800 transition cursor-pointer min-h-[40px]">
                             Tutup
                         </button>
                         @php
@@ -485,7 +560,7 @@
                         @endphp
                         @if($targetUrl)
                             <a href="{{ $targetUrl }}" 
-                               class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm shadow-emerald-600/20 transition active:scale-95 text-center flex items-center justify-center cursor-pointer"
+                               class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm shadow-emerald-600/20 transition active:scale-95 text-center inline-flex items-center justify-center cursor-pointer min-h-[40px]"
                                style="background-color: #059669; color: #ffffff;">
                                 <span>{{ $targetLabel }}</span>
                             </a>
@@ -505,15 +580,81 @@
                         </p>
                     </div>
 
-                    <div class="flex items-center justify-center gap-2 pt-2">
-                        <button type="button" @click="deleteModal = false; $wire.closeDeleteModal()" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-xs font-semibold text-slate-800 transition text-center cursor-pointer">
+                    <div class="flex flex-col-reverse sm:flex-row items-center justify-center gap-2.5 pt-2">
+                        <button type="button" @click="deleteModal = false; $wire.closeDeleteModal()" class="w-full inline-flex items-center justify-center py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-xs font-semibold text-slate-800 transition cursor-pointer min-h-[40px]">
                             Batal
                         </button>
-                        <button type="button" wire:click="deleteUser" class="w-full py-2.5 px-5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm shadow-rose-600/20 transition active:scale-95 cursor-pointer" style="background-color: #e11d48; color: #ffffff;">
+                        <button type="button" wire:click="deleteUser" class="w-full inline-flex items-center justify-center py-2.5 px-5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm shadow-rose-600/20 transition active:scale-95 cursor-pointer min-h-[40px]" style="background-color: #e11d48; color: #ffffff;">
                             Ya, Hapus Akun
                         </button>
                     </div>
                 @endif
+            </div>
+        </div>
+    </template>
+
+    <!-- MODAL DETAIL PENGGUNA MOBILE (TELEPORT BODY) -->
+    <template x-teleport="body">
+        <div x-show="userDetail !== null"
+             x-cloak
+             @click.self="userDetail = null"
+             @keydown.escape.window="userDetail = null"
+             style="display: none;"
+             class="fixed inset-0 z-[9999] bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+            <div class="bg-white rounded-2xl max-w-md w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border border-slate-200">
+                <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50 shrink-0">
+                    <div class="min-w-0">
+                        <h3 class="font-bold text-sm text-slate-900 truncate" x-text="userDetail ? userDetail.name : ''"></h3>
+                        <p class="text-[11px] font-mono text-slate-500 truncate" x-text="userDetail ? userDetail.email : ''"></p>
+                    </div>
+                    <button type="button" @click="userDetail = null" class="p-1.5 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-100 transition cursor-pointer shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
+
+                <div class="p-5 space-y-4 overflow-y-auto flex-1 text-xs">
+                    <div class="rounded-xl border border-slate-200 divide-y divide-slate-100 overflow-hidden">
+                        <div class="px-4 py-2.5 flex justify-between gap-3 bg-slate-50/50">
+                            <span class="text-slate-500 font-medium shrink-0">Peran Akses</span>
+                            <span class="font-bold text-slate-900 text-right" x-text="userDetail ? userDetail.roleLabel : ''"></span>
+                        </div>
+                        <div class="px-4 py-2.5 flex justify-between gap-3">
+                            <span class="text-slate-500 font-medium shrink-0">Unit Kampus</span>
+                            <span class="font-semibold text-slate-800 text-right" x-text="userDetail ? userDetail.campusName : ''"></span>
+                        </div>
+                        <div class="px-4 py-2.5 flex justify-between gap-3 bg-slate-50/50">
+                            <span class="text-slate-500 font-medium shrink-0">Tanggal Dibuat</span>
+                            <span class="font-mono text-slate-700 text-right" x-text="userDetail ? userDetail.createdAt : '-'"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="px-5 py-3.5 border-t border-slate-100 bg-slate-50/50 flex flex-wrap items-center justify-end gap-2 shrink-0">
+                    <template x-if="userDetail && userDetail.canEdit">
+                        <button type="button"
+                                @click="const uid = userDetail.id; userDetail = null; formModal = true; $wire.openEditModal(uid)"
+                                class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-700 text-xs font-semibold cursor-pointer min-h-[40px]">
+                            Ubah
+                        </button>
+                    </template>
+                    <template x-if="userDetail && userDetail.canReset">
+                        <button type="button"
+                                @click="if (confirm('Yakin ingin mereset password pengguna ini ke default (password123)?')) { const uid = userDetail.id; userDetail = null; $wire.resetPasswordDefault(uid); }"
+                                class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl border border-amber-200 bg-amber-50 text-amber-700 text-xs font-semibold cursor-pointer min-h-[40px]">
+                            Reset Sandi
+                        </button>
+                    </template>
+                    <template x-if="userDetail && userDetail.canDelete">
+                        <button type="button"
+                                @click="const uid = userDetail.id; userDetail = null; $wire.confirmDelete(uid)"
+                                class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl border border-rose-200 bg-rose-50 text-rose-700 text-xs font-semibold cursor-pointer min-h-[40px]">
+                            Hapus
+                        </button>
+                    </template>
+                    <button type="button" @click="userDetail = null" class="w-full sm:w-auto inline-flex items-center justify-center py-2 px-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold cursor-pointer min-h-[40px]">
+                        Tutup
+                    </button>
+                </div>
             </div>
         </div>
     </template>

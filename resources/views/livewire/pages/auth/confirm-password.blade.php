@@ -54,7 +54,7 @@ new #[Layout('layouts.guest')] class extends Component
         </div>
 
         <div class="flex justify-end mt-4">
-            <x-primary-button>
+            <x-primary-button class="w-full sm:w-auto justify-center min-h-[44px]">
                 {{ __('Confirm') }}
             </x-primary-button>
         </div>

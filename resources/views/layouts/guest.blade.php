@@ -17,7 +17,7 @@
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body class="font-sans text-base-content bg-base-200 min-h-screen antialiased selection:bg-primary selection:text-white">
-        <div class="min-h-screen flex flex-col justify-center items-center px-4 py-8 relative overflow-hidden">
+        <div class="min-h-screen flex flex-col justify-center items-center px-2.5 sm:px-6 py-6 sm:py-8 relative overflow-hidden">
             <!-- Subtle background decorative blurs -->
             <div class="absolute -top-32 -left-32 w-96 h-96 bg-primary/10 rounded-full blur-3xl pointer-events-none"></div>
             <div class="absolute -bottom-32 -right-32 w-96 h-96 bg-secondary/10 rounded-full blur-3xl pointer-events-none"></div>
@@ -38,7 +38,7 @@
 
             <div class="w-full {{ request()->routeIs('kap.survey') ? 'max-w-4xl' : 'sm:max-w-md' }} z-10">
                 <div class="card bg-base-100 shadow-xl border border-base-300 backdrop-blur-md">
-                    <div class="card-body p-6 sm:p-8">
+                    <div class="card-body p-4 sm:p-8">
                         {{ $slot }}
                     </div>
                 </div>

@@ -2,8 +2,24 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+    button:not(:disabled),
+    a[href],
+    select:not(:disabled) {
+        cursor: pointer;
+    }
+}
+
 [x-cloak] {
     display: none !important;
+}
+
+.scrollbar-none {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+    display: none;
 }
 
 /* Custom subtle scrollbar for dark sidebar */

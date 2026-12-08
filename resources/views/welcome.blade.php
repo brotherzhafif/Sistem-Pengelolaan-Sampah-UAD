@@ -142,7 +142,7 @@
                                 <!-- Horizontal Segmented Bar + Exact Legend -->
                                 <div class="sm:col-span-7 space-y-4">
                                     <div>
-                                        <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+                                        <div class="flex flex-wrap items-center justify-between gap-1 text-xs font-semibold mb-1.5">
                                             <span class="text-[#047857]">Terkelola: {{ number_format($infographic['managed_pct'], 1, ',', '.') }}%</span>
                                             <span class="text-[#c2410c]">Tidak Terkelola: {{ number_format($infographic['unmanaged_pct'], 1, ',', '.') }}%</span>
                                         </div>
@@ -239,9 +239,9 @@
                     </div>
 
                     <!-- Right: Two Dedicated Headline Cards (5 cols) -->
-                    <div class="lg:col-span-5 flex flex-col gap-5 justify-between">
+                    <div class="lg:col-span-5 flex flex-col gap-4 sm:gap-5 justify-between">
                         <!-- Card 1: Sampah Terkelola -->
-                        <div class="flex-1 bg-white rounded-2xl border border-emerald-200 shadow-sm p-6 relative overflow-hidden flex flex-col justify-between">
+                        <div class="flex-1 bg-white rounded-2xl border border-emerald-200 shadow-sm p-4 sm:p-6 relative overflow-hidden flex flex-col justify-between">
                             <div class="absolute top-0 left-0 right-0 h-1.5" style="background-color: #3a9d6e;"></div>
                             <div>
                                 <div class="flex items-start justify-between gap-3">
@@ -249,13 +249,13 @@
                                         <span class="text-xs font-bold uppercase tracking-wider text-[#047857]">Sampah Terkelola</span>
                                         <p class="text-xs text-slate-600 mt-0.5">Dijual ke mitra + Diolah mandiri</p>
                                     </div>
-                                    <span class="px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 font-mono text-sm font-black text-[#047857]">
+                                    <span class="px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 font-mono text-sm font-black text-[#047857] shrink-0">
                                         {{ number_format($infographic['managed_pct'], 1, ',', '.') }}%
                                     </span>
                                 </div>
 
-                                <div class="mt-5 flex items-baseline gap-2">
-                                    <span class="font-mono text-4xl font-black text-[#111a2e]">{{ number_format($infographic['managed_kg'], 1, ',', '.') }}</span>
+                                <div class="mt-4 sm:mt-5 flex items-baseline gap-2">
+                                    <span class="font-mono text-3xl sm:text-4xl font-black text-[#111a2e]">{{ number_format($infographic['managed_kg'], 1, ',', '.') }}</span>
                                     <span class="text-sm font-semibold text-slate-600">kg</span>
                                 </div>
                             </div>
@@ -273,7 +273,7 @@
                         </div>
 
                         <!-- Card 2: Sampah Tidak Terkelola -->
-                        <div class="flex-1 bg-white rounded-2xl border border-orange-200 shadow-sm p-6 relative overflow-hidden flex flex-col justify-between">
+                        <div class="flex-1 bg-white rounded-2xl border border-orange-200 shadow-sm p-4 sm:p-6 relative overflow-hidden flex flex-col justify-between">
                             <div class="absolute top-0 left-0 right-0 h-1.5" style="background-color: #ef6b4a;"></div>
                             <div>
                                 <div class="flex items-start justify-between gap-3">
@@ -281,13 +281,13 @@
                                         <span class="text-xs font-bold uppercase tracking-wider text-[#c2410c]">Sampah Tidak Terkelola</span>
                                         <p class="text-xs text-slate-600 mt-0.5">Residu diangkut ke TPA</p>
                                     </div>
-                                    <span class="px-2.5 py-1 rounded-lg bg-orange-50 border border-orange-200 font-mono text-sm font-black text-[#c2410c]">
+                                    <span class="px-2.5 py-1 rounded-lg bg-orange-50 border border-orange-200 font-mono text-sm font-black text-[#c2410c] shrink-0">
                                         {{ number_format($infographic['unmanaged_pct'], 1, ',', '.') }}%
                                     </span>
                                 </div>
 
-                                <div class="mt-5 flex items-baseline gap-2">
-                                    <span class="font-mono text-4xl font-black text-[#111a2e]">{{ number_format($infographic['unmanaged_kg'], 1, ',', '.') }}</span>
+                                <div class="mt-4 sm:mt-5 flex items-baseline gap-2">
+                                    <span class="font-mono text-3xl sm:text-4xl font-black text-[#111a2e]">{{ number_format($infographic['unmanaged_kg'], 1, ',', '.') }}</span>
                                     <span class="text-sm font-semibold text-slate-600">kg</span>
                                 </div>
                             </div>
@@ -463,7 +463,7 @@
                                             @endif
                                         @endif
                                     </div>
-                                    <div class="flex items-center justify-between text-[11px] font-mono text-slate-600">
+                                    <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-slate-600">
                                         <span>Terkelola: <strong class="text-[#111a2e]">{{ number_format($row['managed_kg'], 1, ',', '.') }} kg</strong></span>
                                         <span>Diangkut: <strong class="text-[#111a2e]">{{ number_format($row['unmanaged_kg'], 1, ',', '.') }} kg</strong></span>
                                     </div>

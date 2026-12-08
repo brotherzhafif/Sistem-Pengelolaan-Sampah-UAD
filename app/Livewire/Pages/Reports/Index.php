@@ -37,6 +37,7 @@ class Index extends Component
     public ?int $viewPickupId = null;
     public ?int $viewSurveyId = null;
     public ?int $viewKeuanganId = null;
+    public ?int $viewProcessingId = null;
 
     public function mount(): void
     {
@@ -129,6 +130,7 @@ class Index extends Component
     public function viewPickup(int $id): void { $this->viewPickupId = $id; }
     public function viewSurvey(int $id): void { $this->viewSurveyId = $id; }
     public function viewKeuangan(int $id): void { $this->viewKeuanganId = $id; }
+    public function viewProcessing(int $id): void { $this->viewProcessingId = $id; }
 
     public function closeViewModal(): void
     {
@@ -137,6 +139,7 @@ class Index extends Component
         $this->viewPickupId = null;
         $this->viewSurveyId = null;
         $this->viewKeuanganId = null;
+        $this->viewProcessingId = null;
     }
 
     public function render()
@@ -184,6 +187,9 @@ class Index extends Component
 
         $selectedKeuangan = $this->viewKeuanganId
             ? Keuangan::with(['campus', 'creator'])->find($this->viewKeuanganId)
+            : null;
+        $selectedProcessing = $this->viewProcessingId
+            ? OrganicProcessing::with(['campus', 'creator', 'outputCategory', 'items.wasteType'])->find($this->viewProcessingId)
             : null;
 
         // ══════════════════════════════════════════════════════════════
@@ -868,6 +874,7 @@ class Index extends Component
             'selectedPickup' => $selectedPickup,
             'selectedSurvey' => $selectedSurvey,
             'selectedKeuangan' => $selectedKeuangan,
+            'selectedProcessing' => $selectedProcessing,
             'viewKeuanganId' => $this->viewKeuanganId,
         ]);
     }

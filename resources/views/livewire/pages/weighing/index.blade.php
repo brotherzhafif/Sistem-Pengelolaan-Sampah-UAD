@@ -6,89 +6,89 @@
 @close-modal.window="showModal = false; showEditModal = false; deleteModal = false"
 @open-weighing-modal.window="showModal = true">
     <x-slot name="header">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-            <div>
-                <h2 class="font-bold text-xl text-slate-900 tracking-tight">Penimbangan Sampah Harian</h2>
-                <p class="text-xs text-slate-500 mt-0.5">Pencatatan volume dan bobot sampah masuk dari titik sumber kampus UAD</p>
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-3">
+            <div class="min-w-0">
+                <h2 class="font-bold text-base sm:text-xl text-slate-900 tracking-tight truncate">Penimbangan Sampah Harian</h2>
+                <p class="hidden sm:block text-xs text-slate-500 mt-0.5">Pencatatan volume dan bobot sampah masuk dari titik sumber kampus UAD</p>
             </div>
         </div>
     </x-slot>
 
-    <div class="py-6">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
-            <!-- Stock Summary Metric Cards (Clean Dribbble style matching dashboard) -->
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+    <div class="py-4 sm:py-6">
+        <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 space-y-4 sm:space-y-5">
+            <!-- Stock Summary Metric Cards -->
+    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-4">
         <!-- Total Masuk -->
-        <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm relative overflow-hidden">
+        <div class="bg-white border border-slate-200 rounded-xl p-3.5 sm:p-5 shadow-sm relative overflow-hidden">
             <div class="absolute top-0 left-0 right-0 h-1 bg-emerald-500"></div>
-            <div class="flex items-center justify-between">
-                <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Total Akumulasi Timbang</span>
-                <div class="w-7 h-7 rounded-md bg-emerald-50 text-emerald-600 flex items-center justify-center">
+            <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-500 truncate">Total Timbang</span>
+                <div class="w-7 h-7 rounded-md bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3" />
                     </svg>
                 </div>
             </div>
-            <div class="mt-3 flex items-baseline gap-1.5">
-                <span class="font-mono text-2xl font-bold text-slate-900">{{ number_format($stockSummary['total_weighed_kg'], 1) }}</span>
-                <span class="text-xs text-slate-500 font-medium">kg</span>
+            <div class="mt-2 sm:mt-3 flex items-baseline gap-1 min-w-0">
+                <span class="font-mono text-lg sm:text-2xl font-bold text-slate-900 whitespace-nowrap">{{ number_format($stockSummary['total_weighed_kg'], 1, ',', '.') }}</span>
+                <span class="text-[11px] sm:text-xs text-slate-500 font-medium">kg</span>
             </div>
-            <p class="text-[11px] text-slate-400 mt-1">Semua jenis sampah terdata</p>
+            <p class="hidden sm:block text-[11px] text-slate-400 mt-1">Semua jenis sampah terdata</p>
         </div>
 
         <!-- Terpilah Siap Jual -->
-        <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm relative overflow-hidden">
+        <div class="bg-white border border-slate-200 rounded-xl p-3.5 sm:p-5 shadow-sm relative overflow-hidden">
             <div class="absolute top-0 left-0 right-0 h-1 bg-sky-500"></div>
-            <div class="flex items-center justify-between">
-                <div>
-                    <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Stok Terpilah (Siap Jual)</span>
-                    <p class="text-[10px] text-slate-400 mt-0.5">Akumulasi sampah bernilai jual belum terjual</p>
+            <div class="flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                    <span class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-500 block truncate">Stok Siap Jual</span>
+                    <p class="hidden sm:block text-[10px] text-slate-400 mt-0.5">Akumulasi sampah bernilai jual belum terjual</p>
                 </div>
-                <div class="w-7 h-7 rounded-md bg-sky-50 text-sky-600 flex items-center justify-center">
+                <div class="w-7 h-7 rounded-md bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
                 </div>
             </div>
-            <div class="mt-3 flex items-baseline gap-1.5">
-                <span class="font-mono text-2xl font-bold text-sky-600">{{ number_format($stockSummary['sellable_stock_kg'], 1) }}</span>
-                <span class="text-xs text-slate-500 font-medium">kg</span>
+            <div class="mt-2 sm:mt-3 flex items-baseline gap-1 min-w-0">
+                <span class="font-mono text-lg sm:text-2xl font-bold text-sky-600 whitespace-nowrap">{{ number_format($stockSummary['sellable_stock_kg'], 1, ',', '.') }}</span>
+                <span class="text-[11px] sm:text-xs text-slate-500 font-medium">kg</span>
             </div>
-            <div class="mt-2 flex items-center justify-between text-[11px] border-t border-slate-100 pt-2">
-                <span class="text-slate-500">Potensi Pendapatan:</span>
-                <span class="font-mono font-semibold text-emerald-600">Rp {{ number_format($stockSummary['potential_revenue'] ?? 0, 0, ',', '.') }}</span>
+            <div class="mt-1.5 sm:mt-2 flex items-center justify-between gap-1 text-[10px] sm:text-[11px] border-t border-slate-100 pt-1.5">
+                <span class="text-slate-500 truncate">Potensi:</span>
+                <span class="font-mono font-semibold text-emerald-600 shrink-0 whitespace-nowrap">Rp {{ number_format($stockSummary['potential_revenue'] ?? 0, 0, ',', '.') }}</span>
             </div>
         </div>
 
         <!-- Residu -->
-        <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm relative overflow-hidden">
+        <div class="col-span-2 sm:col-span-1 bg-white border border-slate-200 rounded-xl p-3.5 sm:p-5 shadow-sm relative overflow-hidden">
             <div class="absolute top-0 left-0 right-0 h-1 bg-amber-500"></div>
-            <div class="flex items-center justify-between">
-                <div>
-                    <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Stok Residu (Perlu Angkut)</span>
-                    <p class="text-[10px] text-slate-400 mt-0.5">Semua sampah yang tidak bisa dijual</p>
+            <div class="flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                    <span class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-500 block truncate">Stok Residu (Perlu Angkut)</span>
+                    <p class="hidden sm:block text-[10px] text-slate-400 mt-0.5">Semua sampah yang tidak bisa dijual</p>
                 </div>
-                <div class="w-7 h-7 rounded-md bg-amber-50 text-amber-600 flex items-center justify-center">
+                <div class="w-7 h-7 rounded-md bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
                     </svg>
                 </div>
             </div>
-            <div class="mt-3 flex items-baseline gap-1.5">
-                <span class="font-mono text-2xl font-bold text-amber-600">{{ number_format($stockSummary['residual_stock_kg'], 1) }}</span>
-                <span class="text-xs text-slate-500 font-medium">kg</span>
+            <div class="mt-2 sm:mt-3 flex items-baseline gap-1 min-w-0">
+                <span class="font-mono text-lg sm:text-2xl font-bold text-amber-600 whitespace-nowrap">{{ number_format($stockSummary['residual_stock_kg'], 1, ',', '.') }}</span>
+                <span class="text-[11px] sm:text-xs text-slate-500 font-medium">kg</span>
             </div>
-            <p class="text-[11px] text-slate-400 mt-1">Residu & sisa organik ke vendor pengangkut</p>
+            <p class="hidden sm:block text-[11px] text-slate-400 mt-1">Residu & sisa organik ke vendor pengangkut</p>
         </div>
     </div>
 
     <!-- Filter & Search Toolbar -->
     <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3">
-        <div class="flex flex-wrap items-center gap-3">
+        <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5 sm:gap-3 w-full md:w-auto">
             @if ($isSuperAdmin)
-                <div class="flex items-center gap-2">
-                    <label class="text-xs font-medium text-slate-500">Kampus:</label>
-                    <select wire:model.live="selectedCampusId" class="text-xs font-medium border-slate-200 rounded-lg px-2.5 py-1.5 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
+                <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 w-full sm:w-auto">
+                    <label class="text-[11px] sm:text-xs font-medium text-slate-500 shrink-0">Kampus:</label>
+                    <select wire:model.live="selectedCampusId" class="w-full sm:w-auto text-xs font-medium border-slate-200 rounded-lg px-2.5 py-2 sm:py-1.5 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
                         <option value="">Semua Kampus</option>
                         @foreach ($campuses as $c)
                             <option value="{{ $c->id }}">{{ $c->name }}</option>
@@ -97,20 +97,23 @@
                 </div>
             @endif
 
-            <div class="flex flex-wrap items-center gap-2">
-                <label class="text-xs font-medium text-slate-500">Rentang:</label>
-                <input type="date" wire:model.live="filterDateFrom" class="text-xs border-slate-200 rounded-lg px-2.5 py-1.5 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
-                <span class="text-xs text-slate-400">s/d</span>
-                <input type="date" wire:model.live="filterDateTo" class="text-xs border-slate-200 rounded-lg px-2.5 py-1.5 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
+            <div class="w-full sm:w-auto">
+                <span class="block sm:hidden text-[11px] font-medium text-slate-500 mb-1">Rentang Tanggal:</span>
+                <div class="grid grid-cols-2 sm:flex sm:items-center gap-2">
+                    <label class="hidden sm:inline text-xs font-medium text-slate-500 shrink-0">Rentang:</label>
+                    <input type="date" wire:model.live="filterDateFrom" aria-label="Tanggal Dari" class="w-full sm:w-auto text-xs border-slate-200 rounded-lg px-2.5 py-2 sm:py-1.5 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
+                    <span class="hidden sm:inline text-xs text-slate-400">s/d</span>
+                    <input type="date" wire:model.live="filterDateTo" aria-label="Tanggal Sampai" class="w-full sm:w-auto text-xs border-slate-200 rounded-lg px-2.5 py-2 sm:py-1.5 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
+                </div>
             </div>
         </div>
 
         @if ($canCreate)
-            <div class="flex items-center gap-2 w-full md:w-auto">
+            <div class="w-full md:w-auto shrink-0">
                 <button @click="showModal = true; $wire.openCreateModal()"
                         type="button"
                         class="w-full md:w-auto inline-flex items-center justify-center gap-2 px-4 py-2 min-h-[40px] rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm shadow-emerald-600/20 transition active:scale-95 cursor-pointer">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
                     </svg>
                     <span>Catat Penimbangan</span>
@@ -122,7 +125,7 @@
     <!-- Sessions History Table -->
     <div class="relative bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden" id="weighing-table-container">
         <!-- Independent Table Loading State Indicator -->
-        <div wire:loading wire:target="previousPage, nextPage, gotoPage, setPage, filterDateFrom, filterDateTo, selectedCampusId" 
+        <div wire:loading wire:target="previousPage, nextPage, gotoPage, setPage, filterDateFrom, filterDateTo, selectedCampusId, perPage" 
              class="absolute inset-0 bg-white/70 backdrop-blur-[1px] z-20 flex items-center justify-center transition-all duration-150">
             <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900/90 text-white text-xs font-semibold shadow-lg border border-slate-800">
                 <svg class="animate-spin w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24">
@@ -133,10 +136,10 @@
             </div>
         </div>
 
-        <div class="px-5 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
-            <div class="flex items-center gap-2">
-                <h3 class="text-sm font-bold text-slate-800">Riwayat Sesi Penimbangan</h3>
-                <span class="text-xs text-slate-400">({{ $sessions->total() }} Sesi Terdata)</span>
+        <div class="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2 min-w-0">
+                <h3 class="text-sm font-bold text-slate-800">Riwayat Penimbangan</h3>
+                <span class="text-xs text-slate-400">({{ $sessions->total() }} Sesi)</span>
             </div>
             <div class="flex items-center gap-2">
                 <label class="text-[11px] font-medium text-slate-500">Tampilkan:</label>
@@ -145,44 +148,36 @@
                     <option value="25">25 data</option>
                     <option value="50">50 data</option>
                 </select>
-                <button @click="showModal = true; $wire.openCreateModal()"
-                        type="button"
-                        class="sm:hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-semibold cursor-pointer">
-                    + Timbang
-                </button>
             </div>
         </div>
 
-        <!-- Mobile Card List (Smartphone) -->
+        <!-- Mobile Simplified List (Smartphone) -->
         <div class="md:hidden divide-y divide-slate-100">
             @forelse ($sessions as $session)
-                <div class="p-4 space-y-2.5">
-                    <div class="flex items-start justify-between gap-2">
-                        <div class="min-w-0">
-                            <span class="inline-block px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-100 text-slate-700 mb-1">
-                                {{ $session->campus->name }}
-                            </span>
-                            <div class="text-xs font-bold text-slate-900">{{ $session->wasteSource?->name ?? 'Titik Kampus Umum' }}</div>
-                            <div class="text-[11px] text-slate-400 mt-0.5">
-                                {{ $session->weigh_date->translatedFormat('d M Y') }} &bull; {{ $session->created_at->format('H:i') }} WIB
-                            </div>
-                        </div>
-                        <div class="text-right shrink-0">
-                            <div class="font-mono font-bold text-sm text-slate-900">{{ number_format($session->total_weight, 1) }} kg</div>
-                            <span class="inline-flex items-center gap-1 px-2 py-0.5 mt-1 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                                {{ $session->items->count() }} Jenis
-                            </span>
-                        </div>
-                    </div>
-                    <div class="flex items-center justify-between pt-1.5 border-t border-slate-100">
-                        <span class="text-[11px] text-slate-500 truncate">Petugas: {{ $session->creator?->name ?? 'Sistem' }}</span>
-                        <div class="flex items-center gap-1">
-                            <button wire:click="viewSession({{ $session->id }})" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100">Detail</button>
-                            @if ($canCreate)
-                                <button wire:click="openEditModal({{ $session->id }})" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-amber-700 bg-amber-50 hover:bg-amber-100">Edit</button>
-                                <button @click="deleteModal = true; $wire.confirmDelete({{ $session->id }})" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100">Hapus</button>
+                <div class="px-4 py-3 flex items-center justify-between gap-3">
+                    <div class="min-w-0 flex-1">
+                        <p class="text-sm font-semibold text-slate-900 truncate">{{ $session->wasteSource?->name ?? 'Titik Kampus Umum' }}</p>
+                        <p class="text-[11px] text-slate-500 mt-0.5 truncate">
+                            {{ $session->weigh_date->translatedFormat('d M Y') }}
+                            @if ($isSuperAdmin)
+                                &bull; {{ $session->campus->name }}
                             @endif
+                        </p>
+                    </div>
+                    <div class="shrink-0 flex items-center gap-2.5">
+                        <div class="text-right whitespace-nowrap">
+                            <span class="font-mono text-xs font-bold text-slate-900 block">{{ number_format($session->total_weight, 1, ',', '.') }} kg</span>
+                            <span class="text-[10px] text-emerald-600 font-medium block">{{ $session->items->count() }} jenis</span>
                         </div>
+                        <button wire:click="viewSession({{ $session->id }})"
+                                type="button"
+                                aria-label="Lihat detail penimbangan"
+                                class="w-10 h-10 inline-flex items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-600 hover:text-emerald-600 hover:bg-emerald-50 transition cursor-pointer">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                            </svg>
+                        </button>
                     </div>
                 </div>
             @empty
@@ -409,14 +404,14 @@
                             </div>
 
                             <!-- Actions -->
-                            <div class="flex items-center justify-end gap-3 pt-3 border-t border-slate-100">
-                                <button type="button" @click="showModal = false; $wire.closeCreateModal()" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg transition cursor-pointer">
+                            <div class="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2.5 pt-3 border-t border-slate-100">
+                                <button type="button" @click="showModal = false; $wire.closeCreateModal()" class="w-full sm:w-auto min-h-[40px] inline-flex items-center justify-center px-4 py-2 text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg transition cursor-pointer">
                                     Batal
                                 </button>
                                 <button type="submit" 
                                         wire:loading.attr="disabled"
-                                        class="px-5 py-2.5 text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg shadow-sm shadow-emerald-600/20 transition active:scale-95 cursor-pointer disabled:opacity-50">
-                                    <span wire:loading.remove wire:target="saveWeighing">Simpan Data Penimbangan</span>
+                                        class="w-full sm:w-auto min-h-[40px] inline-flex items-center justify-center px-5 py-2 text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg shadow-sm shadow-emerald-600/20 transition active:scale-95 cursor-pointer disabled:opacity-50">
+                                    <span wire:loading.remove wire:target="saveWeighing">Simpan Penimbangan</span>
                                     <span wire:loading wire:target="saveWeighing">Menyimpan...</span>
                                 </button>
                             </div>
@@ -512,7 +507,7 @@
                                 @enderror
 
                                 <div class="border border-slate-200 rounded-xl overflow-hidden divide-y divide-slate-100">
-                                    <div class="grid grid-cols-12 gap-2 bg-slate-50 px-3 py-2 text-[11px] font-bold text-slate-600 uppercase tracking-wider">
+                                    <div class="hidden sm:grid grid-cols-12 gap-2 bg-slate-50 px-3 py-2 text-[11px] font-bold text-slate-600 uppercase tracking-wider">
                                         <div class="col-span-6">Jenis Sampah</div>
                                         <div class="col-span-3 text-right">Berat (kg) <span class="text-rose-500">*</span></div>
                                         <div class="col-span-3 text-right">Volume (m³)</div>
@@ -567,14 +562,13 @@
                             </div>
 
                             <!-- Actions -->
-                            <div class="flex items-center justify-end gap-3 pt-3 border-t border-slate-100">
-                                <button type="button" @click="showEditModal = false; $wire.closeEditModal()" class="px-4 py-2.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 rounded-xl transition cursor-pointer">
+                            <div class="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2.5 pt-3 border-t border-slate-100">
+                                <button type="button" @click="showEditModal = false; $wire.closeEditModal()" class="w-full sm:w-auto min-h-[40px] inline-flex items-center justify-center px-4 py-2 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 rounded-xl transition cursor-pointer">
                                     Batal
                                 </button>
                                 <button type="submit" 
                                         wire:loading.attr="disabled"
-                                        class="px-5 py-2.5 text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl shadow-sm shadow-emerald-600/20 transition active:scale-95 cursor-pointer disabled:opacity-50" 
-                                        style="background-color: #059669; color: #ffffff;">
+                                        class="w-full sm:w-auto min-h-[40px] inline-flex items-center justify-center px-5 py-2 text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl shadow-sm shadow-emerald-600/20 transition active:scale-95 cursor-pointer disabled:opacity-50">
                                     <span wire:loading.remove wire:target="updateWeighing">Simpan Perubahan</span>
                                     <span wire:loading wire:target="updateWeighing">Menyimpan...</span>
                                 </button>
@@ -605,14 +599,13 @@
                             <div class="mt-3.5 p-3 bg-amber-50/80 border border-amber-200 rounded-xl text-left text-[11px] text-amber-800 leading-relaxed">
                                 Data penimbangan yang sudah terikat tidak dapat dihapus. Jika data ini keliru, silakan batalkan/hapus transaksi penjualan atau pengangkutan terkait terlebih dahulu.
                             </div>
-                            <div class="flex items-center justify-center gap-3 mt-6">
-                                <button type="button" @click="deleteModal = false; $wire.cancelDelete()" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-xs font-semibold text-slate-800 transition text-center cursor-pointer">
+                            <div class="flex flex-col-reverse sm:flex-row items-center justify-center gap-2.5 mt-6">
+                                <button type="button" @click="deleteModal = false; $wire.cancelDelete()" class="w-full min-h-[40px] inline-flex items-center justify-center py-2 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-xs font-semibold text-slate-800 transition text-center cursor-pointer">
                                     Tutup
                                 </button>
                                 @if(!empty($deleteBindingInfo['primary_url']))
                                     <a href="{{ $deleteBindingInfo['primary_url'] }}" 
-                                       class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm shadow-emerald-600/20 transition active:scale-95 text-center flex items-center justify-center cursor-pointer"
-                                       style="background-color: #059669; color: #ffffff;">
+                                       class="w-full min-h-[40px] inline-flex items-center justify-center py-2 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm shadow-emerald-600/20 transition active:scale-95 text-center cursor-pointer">
                                         <span>{{ $deleteBindingInfo['primary_label'] ?? 'Lihat Transaksi' }}</span>
                                     </a>
                                 @endif
@@ -628,11 +621,11 @@
                             <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
                                 Apakah Anda yakin ingin menghapus seluruh sesi penimbangan ini (<span class="font-bold text-slate-800 font-mono">{{ number_format($deleteBindingInfo['total_session_weight'] ?? 0, 1, ',', '.') }} kg</span>)? Data ini belum pernah terikat transaksi penjualan maupun pengangkutan.
                             </p>
-                            <div class="flex items-center justify-center gap-3 mt-6">
-                                <button type="button" @click="deleteModal = false; $wire.cancelDelete()" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-xs font-semibold text-slate-800 transition text-center cursor-pointer">
+                            <div class="flex flex-col-reverse sm:flex-row items-center justify-center gap-2.5 mt-6">
+                                <button type="button" @click="deleteModal = false; $wire.cancelDelete()" class="w-full min-h-[40px] inline-flex items-center justify-center py-2 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-xs font-semibold text-slate-800 transition text-center cursor-pointer">
                                     Batal
                                 </button>
-                                <button type="button" wire:click="deleteSession" class="w-full py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm shadow-rose-600/20 transition active:scale-95 cursor-pointer" style="background-color: #e11d48; color: #ffffff;">
+                                <button type="button" wire:click="deleteSession" class="w-full min-h-[40px] inline-flex items-center justify-center py-2 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm shadow-rose-600/20 transition active:scale-95 cursor-pointer">
                                     Ya, Hapus Sesi
                                 </button>
                             </div>
@@ -644,14 +637,15 @@
             <!-- Modal Detail Sesi Penimbangan (Teleported to Body) -->
             @if ($viewSessionId && $selectedSession)
                 <template x-teleport="body">
-                    <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm animate-fadeIn"
+                    <div class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/50 backdrop-blur-sm animate-fadeIn"
                          x-data
+                         @click.self="$wire.closeViewModal()"
                          @keydown.escape.window="$wire.closeViewModal()">
-                        <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+                        <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
                             <!-- Header Modal Detail -->
-                            <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between sticky top-0 bg-white z-10">
-                                <div>
-                                    <div class="flex items-center gap-2">
+                            <div class="px-4 sm:px-6 py-4 border-b border-slate-100 flex items-center justify-between gap-2 bg-white shrink-0">
+                                <div class="min-w-0">
+                                    <div class="flex flex-wrap items-center gap-2">
                                         <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800">
                                             SESI #TIMBANG-{{ str_pad($selectedSession->id, 5, '0', STR_PAD_LEFT) }}
                                         </span>
@@ -659,15 +653,15 @@
                                             {{ $selectedSession->weigh_date->translatedFormat('d F Y') }}
                                         </span>
                                     </div>
-                                    <h3 class="text-base font-bold text-slate-900 mt-1">Rincian Hasil Penimbangan Sampah</h3>
+                                    <h3 class="text-base font-bold text-slate-900 mt-1 truncate">Rincian Hasil Penimbangan</h3>
                                 </div>
-                                <button wire:click="closeViewModal" type="button" class="p-1.5 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-100 transition cursor-pointer">
+                                <button wire:click="closeViewModal" type="button" aria-label="Tutup" class="min-w-[36px] min-h-[36px] inline-flex items-center justify-center text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-100 transition cursor-pointer shrink-0">
                                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                                 </button>
                             </div>
 
                             <!-- Body Modal Detail -->
-                            <div class="p-6 space-y-5">
+                            <div class="p-4 sm:p-6 space-y-5 overflow-y-auto flex-1">
                                 @php $detailBinding = $selectedSession->getBindingInfo(); @endphp
                                 @if ($detailBinding['is_bound'])
                                     <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900">
@@ -704,25 +698,25 @@
 
                                 <!-- Info Lokasi & Petugas -->
                                 <div class="rounded-xl border border-slate-200 divide-y divide-slate-100 overflow-hidden text-xs">
-                                    <div class="px-4 py-3 flex justify-between bg-slate-50/50">
-                                        <span class="text-slate-500 font-medium">Kampus Asal</span>
-                                        <span class="font-semibold text-slate-800">{{ $selectedSession->campus->name }}</span>
+                                    <div class="px-3.5 sm:px-4 py-3 flex items-center justify-between gap-2 bg-slate-50/50">
+                                        <span class="text-slate-500 font-medium shrink-0">Kampus Asal</span>
+                                        <span class="font-semibold text-slate-800 text-right">{{ $selectedSession->campus->name }}</span>
                                     </div>
-                                    <div class="px-4 py-3 flex justify-between">
-                                        <span class="text-slate-500 font-medium">Titik Sumber Pengumpulan</span>
-                                        <span class="font-semibold text-slate-800">{{ $selectedSession->wasteSource?->name ?? 'Titik Kampus Umum' }}</span>
+                                    <div class="px-3.5 sm:px-4 py-3 flex items-center justify-between gap-2">
+                                        <span class="text-slate-500 font-medium shrink-0">Titik Sumber</span>
+                                        <span class="font-semibold text-slate-800 text-right">{{ $selectedSession->wasteSource?->name ?? 'Titik Kampus Umum' }}</span>
                                     </div>
-                                    <div class="px-4 py-3 flex justify-between bg-slate-50/50">
-                                        <span class="text-slate-500 font-medium">Petugas Pencatat</span>
-                                        <span class="text-slate-700">{{ $selectedSession->creator?->name ?? 'Sistem' }} ({{ $selectedSession->created_at->format('d/m/Y H:i') }} WIB)</span>
+                                    <div class="px-3.5 sm:px-4 py-3 flex items-center justify-between gap-2 bg-slate-50/50">
+                                        <span class="text-slate-500 font-medium shrink-0">Petugas</span>
+                                        <span class="text-slate-700 text-right">{{ $selectedSession->creator?->name ?? 'Sistem' }} ({{ $selectedSession->created_at->format('d/m/Y H:i') }} WIB)</span>
                                     </div>
                                 </div>
 
                                 <!-- Tabel Granular Rincian Item Penimbangan -->
                                 <div>
                                     <h4 class="text-xs font-bold text-slate-800 mb-2">Rincian Bobot Per Jenis Sampah</h4>
-                                    <div class="rounded-xl border border-slate-200 overflow-hidden">
-                                        <table class="w-full text-left text-xs">
+                                    <div class="rounded-xl border border-slate-200 overflow-x-auto">
+                                        <table class="w-full min-w-[420px] text-left text-xs">
                                             <thead class="bg-slate-50 text-[10px] uppercase font-bold text-slate-500 border-b border-slate-200">
                                                 <tr>
                                                     <th class="py-2.5 px-3">Jenis Sampah</th>
@@ -779,8 +773,22 @@
                             </div>
 
                             <!-- Footer Modal Detail -->
-                            <div class="px-6 py-3 border-t border-slate-100 flex items-center justify-end bg-slate-50/50">
-                                <button wire:click="closeViewModal" type="button" class="px-4 py-2 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-50 transition cursor-pointer">
+                            <div class="px-4 sm:px-6 py-3 border-t border-slate-100 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-2 bg-slate-50/50 shrink-0">
+                                @if ($canCreate)
+                                    <div class="grid grid-cols-2 sm:flex items-center gap-2 w-full sm:w-auto">
+                                        <button type="button"
+                                                @click="$wire.closeViewModal(); $wire.openEditModal({{ $selectedSession->id }})"
+                                                class="min-h-[40px] inline-flex items-center justify-center px-3.5 py-2 rounded-lg border border-amber-200 bg-amber-50 text-xs font-semibold text-amber-700 hover:bg-amber-100 transition cursor-pointer">
+                                            Edit
+                                        </button>
+                                        <button type="button"
+                                                @click="$wire.closeViewModal(); deleteModal = true; $wire.confirmDelete({{ $selectedSession->id }})"
+                                                class="min-h-[40px] inline-flex items-center justify-center px-3.5 py-2 rounded-lg border border-rose-200 bg-rose-50 text-xs font-semibold text-rose-700 hover:bg-rose-100 transition cursor-pointer">
+                                            Hapus
+                                        </button>
+                                    </div>
+                                @endif
+                                <button wire:click="closeViewModal" type="button" class="w-full sm:w-auto min-h-[40px] inline-flex items-center justify-center px-4 py-2 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-50 transition cursor-pointer sm:ml-auto">
                                     Tutup
                                 </button>
                             </div>

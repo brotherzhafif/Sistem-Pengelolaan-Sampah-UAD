@@ -33,19 +33,19 @@
                     id="password"
                     name="password"
                     type="password"
-                    class="mt-1 block w-3/4"
+                    class="mt-1 block w-full sm:w-3/4"
                     placeholder="{{ __('Password') }}"
                 />
 
                 <x-input-error :messages="$errors->get('password')" class="mt-2" />
             </div>
 
-            <div class="mt-6 flex justify-end">
-                <x-secondary-button x-on:click="$dispatch('close')">
+            <div class="mt-6 flex flex-col-reverse sm:flex-row sm:justify-end gap-2.5">
+                <x-secondary-button x-on:click="$dispatch('close')" class="w-full sm:w-auto justify-center min-h-[40px]">
                     {{ __('Cancel') }}
                 </x-secondary-button>
 
-                <x-danger-button class="ms-3">
+                <x-danger-button class="w-full sm:w-auto justify-center min-h-[40px]">
                     {{ __('Delete Account') }}
                 </x-danger-button>
             </div>

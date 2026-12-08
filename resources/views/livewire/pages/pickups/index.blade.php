@@ -6,74 +6,74 @@
 @close-modal.window="showModal = false; showEditModal = false; deleteModal = false"
 @open-pickup-modal.window="showModal = true">
     <x-slot name="header">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-            <div>
-                <h2 class="font-bold text-xl text-slate-900 tracking-tight">Pengangkutan Residu Sampah</h2>
-                <p class="text-xs text-slate-500 mt-0.5">Pencatatan pengangkutan sisa residu ke TPA oleh vendor & debet biaya kas operasional</p>
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-3">
+            <div class="min-w-0">
+                <h2 class="font-bold text-base sm:text-xl text-slate-900 tracking-tight truncate">Pengangkutan Residu Sampah</h2>
+                <p class="hidden sm:block text-xs text-slate-500 mt-0.5">Pencatatan pengangkutan sisa residu ke TPA oleh vendor & debet biaya kas operasional</p>
             </div>
         </div>
     </x-slot>
 
-    <div class="py-6">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
-            <!-- Metric Cards (Clean Dribbble style matching design tokens) -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+    <div class="py-4 sm:py-6">
+        <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 space-y-4 sm:space-y-5">
+            <!-- Metric Cards -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-4">
                 <!-- Total Biaya Pengangkutan -->
-                <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm relative overflow-hidden">
+                <div class="bg-white border border-slate-200 rounded-xl p-3.5 sm:p-5 shadow-sm relative overflow-hidden">
                     <div class="absolute top-0 left-0 right-0 h-1 bg-rose-500"></div>
-                    <div class="flex items-center justify-between">
-                        <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Total Biaya Angkut</span>
-                        <div class="w-7 h-7 rounded-md bg-rose-50 text-rose-600 flex items-center justify-center">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-500 truncate">Biaya Angkut</span>
+                        <div class="w-7 h-7 rounded-md bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" />
                             </svg>
                         </div>
                     </div>
-                    <div class="mt-3 flex items-baseline gap-1.5">
-                        <span class="text-xs text-slate-400 font-medium">Rp</span>
-                        <span class="font-mono text-2xl font-bold text-rose-600">{{ number_format($totalCostFiltered, 0, ',', '.') }}</span>
+                    <div class="mt-2 sm:mt-3 flex items-baseline gap-1 min-w-0">
+                        <span class="text-[10px] sm:text-xs text-slate-400 font-medium">Rp</span>
+                        <span class="font-mono text-base sm:text-xl lg:text-2xl font-bold text-rose-600 truncate">{{ number_format($totalCostFiltered, 0, ',', '.') }}</span>
                     </div>
-                    <p class="text-[11px] text-slate-400 mt-1">Debet kas pengeluaran operasional</p>
+                    <p class="hidden sm:block text-[11px] text-slate-400 mt-1">Debet kas pengeluaran operasional</p>
                 </div>
 
                 <!-- Total Berat Residu Diangkut -->
-                <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm relative overflow-hidden">
+                <div class="bg-white border border-slate-200 rounded-xl p-3.5 sm:p-5 shadow-sm relative overflow-hidden">
                     <div class="absolute top-0 left-0 right-0 h-1 bg-amber-500"></div>
-                    <div class="flex items-center justify-between">
-                        <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Total Volume Terangkut</span>
-                        <div class="w-7 h-7 rounded-md bg-amber-50 text-amber-600 flex items-center justify-center">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-500 truncate">Volume Angkut</span>
+                        <div class="w-7 h-7 rounded-md bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z" />
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0" />
                             </svg>
                         </div>
                     </div>
-                    <div class="mt-3 flex items-baseline gap-1.5">
-                        <span class="font-mono text-2xl font-bold text-slate-900">{{ number_format($totalVolumeFiltered, 1, ',', '.') }}</span>
-                        <span class="text-xs text-slate-500 font-medium">kg</span>
+                    <div class="mt-2 sm:mt-3 flex items-baseline gap-1 min-w-0">
+                        <span class="font-mono text-lg sm:text-xl lg:text-2xl font-bold text-slate-900 whitespace-nowrap">{{ number_format($totalVolumeFiltered, 1, ',', '.') }}</span>
+                        <span class="text-[11px] sm:text-xs text-slate-500 font-medium">kg</span>
                     </div>
-                    <p class="text-[11px] text-slate-400 mt-1">Residu disalurkan ke TPA/Vendor</p>
+                    <p class="hidden sm:block text-[11px] text-slate-400 mt-1">Residu disalurkan ke TPA/Vendor</p>
                 </div>
 
                 <!-- Sisa Stok Non-Jual di TPS -->
-                <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm relative overflow-hidden">
+                <div class="col-span-2 sm:col-span-1 bg-white border border-slate-200 rounded-xl p-3.5 sm:p-5 shadow-sm relative overflow-hidden">
                     <div class="absolute top-0 left-0 right-0 h-1 bg-slate-500"></div>
-                    <div class="flex items-center justify-between">
-                        <div>
-                            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Sisa Residu &amp; Organik TPS</span>
-                            <p class="text-[10px] text-slate-400 mt-0.5">Stok non-jual siap olah atau angkut TPA</p>
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <span class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-500 block truncate">Sisa Residu &amp; Organik TPS</span>
+                            <p class="hidden sm:block text-[10px] text-slate-400 mt-0.5">Stok non-jual siap olah atau angkut TPA</p>
                         </div>
-                        <div class="w-7 h-7 rounded-md bg-slate-50 text-slate-600 flex items-center justify-center">
+                        <div class="w-7 h-7 rounded-md bg-slate-50 text-slate-600 flex items-center justify-center shrink-0">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
                             </svg>
                         </div>
                     </div>
-                    <div class="mt-3 flex items-baseline gap-1.5">
-                        <span class="font-mono text-2xl font-bold text-slate-900">{{ number_format(($stockSummary['residual_stock_kg'] ?? 0) + ($stockSummary['organic_stock_kg'] ?? 0), 1, ',', '.') }}</span>
-                        <span class="text-xs text-slate-500 font-medium">kg</span>
+                    <div class="mt-2 sm:mt-3 flex items-baseline gap-1 min-w-0">
+                        <span class="font-mono text-lg sm:text-xl lg:text-2xl font-bold text-slate-900 whitespace-nowrap">{{ number_format(($stockSummary['residual_stock_kg'] ?? 0) + ($stockSummary['organic_stock_kg'] ?? 0), 1, ',', '.') }}</span>
+                        <span class="text-[11px] sm:text-xs text-slate-500 font-medium">kg</span>
                     </div>
-                    <p class="text-[11px] text-slate-400 mt-1">
+                    <p class="text-[10px] sm:text-[11px] text-slate-400 mt-1">
                         Residu: {{ number_format($stockSummary['residual_stock_kg'] ?? 0, 1, ',', '.') }} kg | Organik: {{ number_format($stockSummary['organic_stock_kg'] ?? 0, 1, ',', '.') }} kg
                     </p>
                 </div>
@@ -81,11 +81,11 @@
 
             <!-- Filter & Action Toolbar -->
             <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3">
-                <div class="flex flex-wrap items-center gap-3">
+                <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5 sm:gap-3 w-full md:w-auto">
                     @if ($isSuperAdmin)
-                        <div class="flex items-center gap-2">
-                            <label class="text-xs font-medium text-slate-500">Kampus:</label>
-                            <select wire:model.live="selectedCampusId" class="text-xs font-medium border-slate-200 rounded-lg px-2.5 py-1.5 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
+                        <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 w-full sm:w-auto">
+                            <label class="text-[11px] sm:text-xs font-medium text-slate-500 shrink-0">Kampus:</label>
+                            <select wire:model.live="selectedCampusId" class="w-full sm:w-auto text-xs font-medium border-slate-200 rounded-lg px-2.5 py-2 sm:py-1.5 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
                                 <option value="">Semua Kampus</option>
                                 @foreach ($campuses as $c)
                                     <option value="{{ $c->id }}">{{ $c->name }}</option>
@@ -94,20 +94,23 @@
                         </div>
                     @endif
 
-                    <div class="flex flex-wrap items-center gap-2">
-                        <label class="text-xs font-medium text-slate-500">Rentang:</label>
-                        <input type="date" wire:model.live="filterDateFrom" class="text-xs border-slate-200 rounded-lg px-2.5 py-1.5 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
-                        <span class="text-xs text-slate-400">s/d</span>
-                        <input type="date" wire:model.live="filterDateTo" class="text-xs border-slate-200 rounded-lg px-2.5 py-1.5 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
+                    <div class="w-full sm:w-auto">
+                        <span class="block sm:hidden text-[11px] font-medium text-slate-500 mb-1">Rentang Tanggal:</span>
+                        <div class="grid grid-cols-2 sm:flex sm:items-center gap-2">
+                            <label class="hidden sm:inline text-xs font-medium text-slate-500 shrink-0">Rentang:</label>
+                            <input type="date" wire:model.live="filterDateFrom" aria-label="Tanggal Dari" class="w-full sm:w-auto text-xs border-slate-200 rounded-lg px-2.5 py-2 sm:py-1.5 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
+                            <span class="hidden sm:inline text-xs text-slate-400">s/d</span>
+                            <input type="date" wire:model.live="filterDateTo" aria-label="Tanggal Sampai" class="w-full sm:w-auto text-xs border-slate-200 rounded-lg px-2.5 py-2 sm:py-1.5 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
+                        </div>
                     </div>
                 </div>
 
                 @if ($canCreate)
-                <div class="flex items-center gap-2 w-full md:w-auto">
+                <div class="w-full md:w-auto shrink-0">
                     <button wire:click="openCreateModal"
                             type="button"
                             class="w-full md:w-auto inline-flex items-center justify-center gap-2 px-4 py-2 min-h-[40px] rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold shadow-sm shadow-amber-600/20 transition active:scale-95 cursor-pointer">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
                         </svg>
                         <span>Catat Pengangkutan</span>
@@ -119,7 +122,7 @@
             <!-- Table Riwayat Pengangkutan Residu -->
             <div class="relative bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden" id="pickups-table-container">
                 <!-- Independent Table Loading State Indicator -->
-                <div wire:loading wire:target="previousPage, nextPage, gotoPage, setPage, filterDateFrom, filterDateTo, selectedCampusId" 
+                <div wire:loading wire:target="previousPage, nextPage, gotoPage, setPage, filterDateFrom, filterDateTo, selectedCampusId, perPage" 
                      class="absolute inset-0 bg-white/70 backdrop-blur-[1px] z-20 flex items-center justify-center transition-all duration-150">
                     <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900/90 text-white text-xs font-semibold shadow-lg border border-slate-800">
                         <svg class="animate-spin w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24">
@@ -130,10 +133,10 @@
                     </div>
                 </div>
 
-                <div class="p-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
-                    <div>
-                        <h3 class="font-bold text-sm text-slate-900">Riwayat Pengangkutan Residu</h3>
-                        <p class="text-xs text-slate-500 mt-0.5">({{ $pickups->total() }} Log Pengangkutan Terdata)</p>
+                <div class="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex flex-wrap items-center gap-2 min-w-0">
+                        <h3 class="font-bold text-sm text-slate-900">Riwayat Pengangkutan</h3>
+                        <span class="text-xs text-slate-400">({{ $pickups->total() }} Log)</span>
                     </div>
                     <div class="flex items-center gap-2">
                         <label class="text-[11px] font-medium text-slate-500">Tampilkan:</label>
@@ -145,41 +148,33 @@
                     </div>
                 </div>
 
-                <!-- Mobile Card List (Smartphone) -->
+                <!-- Mobile Simplified List (Smartphone) -->
                 <div class="md:hidden divide-y divide-slate-100">
                     @forelse ($pickups as $p)
-                        <div class="p-4 space-y-2.5">
-                            <div class="flex items-start justify-between gap-2">
-                                <div class="min-w-0">
-                                    <span class="inline-block px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-100 text-slate-700 mb-1">
-                                        {{ $p->campus->name }}
-                                    </span>
-                                    <div class="text-xs font-bold text-slate-900">{{ $p->vendor->name }}</div>
-                                    <div class="text-[11px] text-slate-400 mt-0.5">
-                                        {{ $p->pickup_date->format('d M Y') }} &bull; {{ $p->driver_name ?: '-' }} {{ $p->vehicle_plate ? "({$p->vehicle_plate})" : '' }}
-                                    </div>
-                                </div>
-                                <div class="text-right shrink-0">
-                                    <div class="font-mono font-bold text-sm text-slate-900">{{ number_format($p->volume_kg, 1, ',', '.') }} kg</div>
-                                    <div class="font-mono text-xs font-semibold text-rose-600 mt-0.5">Rp {{ number_format($p->total_cost, 0, ',', '.') }}</div>
-                                </div>
+                        <div class="px-4 py-3 flex items-center justify-between gap-3">
+                            <div class="min-w-0 flex-1">
+                                <p class="text-sm font-semibold text-slate-900 truncate">{{ $p->vendor->name }}</p>
+                                <p class="text-[11px] text-slate-500 mt-0.5 truncate">
+                                    {{ $p->pickup_date->format('d M Y') }}
+                                    @if ($isSuperAdmin)
+                                        &bull; {{ $p->campus->name }}
+                                    @endif
+                                </p>
                             </div>
-                            @if ($p->items && $p->items->count() > 0)
-                                <div class="flex flex-wrap gap-1">
-                                    @foreach ($p->items as $item)
-                                        <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-medium bg-amber-50 text-amber-800 border border-amber-200/70">
-                                            <span>{{ $item->wasteType?->name ?? 'Residu' }}</span>
-                                            <span class="font-mono font-bold">{{ number_format($item->weight_kg, 1, ',', '.') }} kg</span>
-                                        </span>
-                                    @endforeach
+                            <div class="shrink-0 flex items-center gap-2.5">
+                                <div class="text-right whitespace-nowrap">
+                                    <span class="font-mono text-xs font-bold text-slate-900 block">{{ number_format($p->volume_kg, 1, ',', '.') }} kg</span>
+                                    <span class="font-mono text-[10px] text-rose-600 font-semibold block">Rp {{ number_format($p->total_cost, 0, ',', '.') }}</span>
                                 </div>
-                            @endif
-                            <div class="flex items-center justify-end gap-1 pt-1.5 border-t border-slate-100">
-                                <button wire:click="viewPickup({{ $p->id }})" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100">Detail</button>
-                                @if ($canCreate)
-                                    <button wire:click="openEditModal({{ $p->id }})" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-amber-700 bg-amber-50 hover:bg-amber-100">Edit</button>
-                                    <button @click="deleteModal = true; $wire.confirmDelete({{ $p->id }})" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100">Hapus</button>
-                                @endif
+                                <button wire:click="viewPickup({{ $p->id }})"
+                                        type="button"
+                                        aria-label="Lihat detail pengangkutan"
+                                        class="w-10 h-10 inline-flex items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-600 hover:text-emerald-600 hover:bg-emerald-50 transition cursor-pointer">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                    </svg>
+                                </button>
                             </div>
                         </div>
                     @empty
@@ -447,13 +442,13 @@
                             </div>
 
                             <!-- Total Biaya Debet Preview Card -->
-                            <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200/60 flex items-center justify-between">
+                            <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200/60 flex flex-wrap items-center justify-between gap-2">
                                 <div>
                                     <span class="text-xs font-bold text-amber-900">Total Biaya Operasional Pengangkutan:</span>
                                     <p class="text-[11px] text-amber-700 mt-0.5">Otomatis didebetkan ke Buku Kas saat disimpan</p>
                                 </div>
-                                <div class="text-right">
-                                    <span class="font-mono text-lg font-bold text-rose-600">Rp {{ number_format(floatval($formTotalCost), 0, ',', '.') }}</span>
+                                <div class="text-right shrink-0">
+                                    <span class="font-mono text-lg font-bold text-rose-600 whitespace-nowrap">Rp {{ number_format(floatval($formTotalCost), 0, ',', '.') }}</span>
                                 </div>
                             </div>
 
@@ -480,14 +475,14 @@
                             </div>
 
                             <!-- Footer Form Modal -->
-                            <div class="pt-3 border-t border-slate-100 flex items-center justify-end gap-2.5">
-                                <button @click="showModal = false; $wire.closeCreateModal()" type="button" class="px-4 py-2 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50 transition cursor-pointer">
+                            <div class="pt-3 border-t border-slate-100 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2.5">
+                                <button @click="showModal = false; $wire.closeCreateModal()" type="button" class="w-full sm:w-auto min-h-[40px] inline-flex items-center justify-center px-4 py-2 rounded-lg border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600 hover:bg-slate-100 transition cursor-pointer">
                                     Batal
                                 </button>
                                 <button type="submit" 
                                         wire:loading.attr="disabled"
-                                        class="px-4 py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold shadow-sm transition active:scale-95 cursor-pointer disabled:opacity-50">
-                                    <span wire:loading.remove wire:target="savePickup">Simpan & Catat Debet Kas</span>
+                                        class="w-full sm:w-auto min-h-[40px] inline-flex items-center justify-center px-4 py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold shadow-sm transition active:scale-95 cursor-pointer disabled:opacity-50">
+                                    <span wire:loading.remove wire:target="savePickup">Simpan Pengangkutan</span>
                                     <span wire:loading wire:target="savePickup">Menyimpan...</span>
                                 </button>
                             </div>
@@ -635,13 +630,13 @@
                             </div>
 
                             <!-- Total Biaya Debet Preview Card -->
-                            <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200/60 flex items-center justify-between">
+                            <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200/60 flex flex-wrap items-center justify-between gap-2">
                                 <div>
                                     <span class="text-xs font-bold text-amber-900">Total Biaya Operasional Pengangkutan:</span>
                                     <p class="text-[11px] text-amber-700 mt-0.5">Otomatis disinkronkan ke Buku Kas saat disimpan</p>
                                 </div>
-                                <div class="text-right">
-                                    <span class="font-mono text-lg font-bold text-rose-600">Rp {{ number_format(floatval($editTotalCost), 0, ',', '.') }}</span>
+                                <div class="text-right shrink-0">
+                                    <span class="font-mono text-lg font-bold text-rose-600 whitespace-nowrap">Rp {{ number_format(floatval($editTotalCost), 0, ',', '.') }}</span>
                                 </div>
                             </div>
 
@@ -668,14 +663,13 @@
                             </div>
 
                             <!-- Footer Form Modal -->
-                            <div class="pt-3 pb-1 border-t border-slate-100 flex items-center justify-end gap-2.5 sticky bottom-0 bg-white z-10">
-                                <button @click="showEditModal = false; $wire.closeEditModal()" type="button" class="px-4 py-2 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50 transition cursor-pointer">
+                            <div class="pt-3 border-t border-slate-100 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2.5">
+                                <button @click="showEditModal = false; $wire.closeEditModal()" type="button" class="w-full sm:w-auto min-h-[40px] inline-flex items-center justify-center px-4 py-2 rounded-lg border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600 hover:bg-slate-100 transition cursor-pointer">
                                     Batal
                                 </button>
                                 <button type="submit" 
                                         wire:loading.attr="disabled"
-                                        class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition active:scale-95 cursor-pointer disabled:opacity-50"
-                                        style="background-color: #059669; color: #ffffff;">
+                                        class="w-full sm:w-auto min-h-[40px] inline-flex items-center justify-center px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition active:scale-95 cursor-pointer disabled:opacity-50">
                                     <span wire:loading.remove wire:target="updatePickup">Simpan Perubahan</span>
                                     <span wire:loading wire:target="updatePickup">Menyimpan...</span>
                                 </button>
@@ -716,11 +710,11 @@
                             </ul>
                         </div>
 
-                        <div class="flex items-center justify-center gap-3 mt-6">
-                            <button type="button" @click="deleteModal = false; $wire.cancelDelete()" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-xs font-semibold text-slate-800 transition text-center cursor-pointer">
+                        <div class="flex flex-col-reverse sm:flex-row items-center justify-center gap-2.5 mt-6">
+                            <button type="button" @click="deleteModal = false; $wire.cancelDelete()" class="w-full min-h-[40px] inline-flex items-center justify-center py-2 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-xs font-semibold text-slate-800 transition text-center cursor-pointer">
                                 Batal
                             </button>
-                            <button type="button" wire:click="deletePickup" class="w-full py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm shadow-rose-600/20 transition active:scale-95 cursor-pointer" style="background-color: #e11d48; color: #ffffff;">
+                            <button type="button" wire:click="deletePickup" class="w-full min-h-[40px] inline-flex items-center justify-center py-2 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm shadow-rose-600/20 transition active:scale-95 cursor-pointer">
                                 Ya, Hapus Pengangkutan
                             </button>
                         </div>
@@ -731,14 +725,15 @@
             <!-- Modal Detail Pengangkutan Residu (Teleported to Body) -->
             @if ($viewPickupId && $selectedPickup)
                 <template x-teleport="body">
-                    <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm animate-fadeIn"
+                    <div class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/50 backdrop-blur-sm animate-fadeIn"
                          x-data
+                         @click.self="$wire.closeViewModal()"
                          @keydown.escape.window="$wire.closeViewModal()">
-                        <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-xl max-h-[90vh] overflow-y-auto">
+                        <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-xl max-h-[90vh] flex flex-col overflow-hidden">
                             <!-- Header Modal Detail -->
-                            <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between sticky top-0 bg-white z-10">
-                                <div>
-                                    <div class="flex items-center gap-2">
+                            <div class="px-4 sm:px-6 py-4 border-b border-slate-100 flex items-center justify-between gap-2 bg-white shrink-0">
+                                <div class="min-w-0">
+                                    <div class="flex flex-wrap items-center gap-2">
                                         <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800">
                                             LOG #{{ $selectedPickup->id }}
                                         </span>
@@ -746,26 +741,26 @@
                                             {{ $selectedPickup->pickup_date->translatedFormat('d F Y') }}
                                         </span>
                                     </div>
-                                    <h3 class="text-base font-bold text-slate-900 mt-1">Rincian Pengangkutan Residu</h3>
+                                    <h3 class="text-base font-bold text-slate-900 mt-1 truncate">Rincian Pengangkutan Residu</h3>
                                 </div>
-                                <button wire:click="closeViewModal" type="button" class="p-1.5 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-100 transition cursor-pointer">
+                                <button wire:click="closeViewModal" type="button" aria-label="Tutup" class="min-w-[36px] min-h-[36px] inline-flex items-center justify-center text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-100 transition cursor-pointer shrink-0">
                                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                                 </button>
                             </div>
 
                             <!-- Body Modal Detail -->
-                            <div class="p-6 space-y-5">
+                            <div class="p-4 sm:p-6 space-y-5 overflow-y-auto flex-1">
                                 <!-- Kartu Highlight -->
-                                <div class="grid grid-cols-2 gap-3">
-                                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/60">
-                                        <span class="text-[11px] font-medium text-slate-500">Volume Muatan Terangkut</span>
-                                        <div class="font-mono text-xl font-bold text-slate-900 mt-0.5">
+                                <div class="grid grid-cols-2 gap-2.5 sm:gap-3">
+                                    <div class="p-3 sm:p-3.5 rounded-xl bg-slate-50 border border-slate-200/60">
+                                        <span class="text-[11px] font-medium text-slate-500">Volume Muatan</span>
+                                        <div class="font-mono text-base sm:text-xl font-bold text-slate-900 mt-0.5">
                                             {{ number_format($selectedPickup->volume_kg, 1, ',', '.') }} <span class="text-xs font-sans font-normal text-slate-500">kg</span>
                                         </div>
                                     </div>
-                                    <div class="p-3.5 rounded-xl bg-rose-50/60 border border-rose-200/60">
-                                        <span class="text-[11px] font-medium text-rose-600">Total Biaya Operasional</span>
-                                        <div class="font-mono text-xl font-bold text-rose-700 mt-0.5">
+                                    <div class="p-3 sm:p-3.5 rounded-xl bg-rose-50/60 border border-rose-200/60">
+                                        <span class="text-[11px] font-medium text-rose-600">Total Biaya</span>
+                                        <div class="font-mono text-base sm:text-xl font-bold text-rose-700 mt-0.5 whitespace-nowrap">
                                             Rp {{ number_format($selectedPickup->total_cost, 0, ',', '.') }}
                                         </div>
                                     </div>
@@ -780,12 +775,12 @@
                                         </div>
                                         <div class="divide-y divide-slate-100 text-xs">
                                             @foreach ($selectedPickup->items as $item)
-                                                <div class="px-4 py-2.5 flex items-center justify-between">
-                                                    <div>
+                                                <div class="px-4 py-2.5 flex items-center justify-between gap-2">
+                                                    <div class="min-w-0">
                                                         <span class="font-semibold text-slate-800">{{ $item->wasteType?->name ?? 'Residu' }}</span>
                                                         <span class="ml-1.5 inline-block px-1.5 py-0.5 rounded text-[10px] bg-slate-100 text-slate-600">{{ $item->wasteType?->category ?? 'Residu' }}</span>
                                                     </div>
-                                                    <span class="font-mono font-bold text-slate-900">{{ number_format($item->weight_kg, 1, ',', '.') }} kg</span>
+                                                    <span class="font-mono font-bold text-slate-900 shrink-0">{{ number_format($item->weight_kg, 1, ',', '.') }} kg</span>
                                                 </div>
                                             @endforeach
                                         </div>
@@ -794,34 +789,34 @@
 
                                 <!-- Rincian Granular -->
                                 <div class="rounded-xl border border-slate-200 divide-y divide-slate-100 overflow-hidden text-xs">
-                                    <div class="px-4 py-3 flex justify-between bg-slate-50/50">
-                                        <span class="text-slate-500 font-medium">Kampus Asal</span>
-                                        <span class="font-semibold text-slate-800">{{ $selectedPickup->campus->name }}</span>
+                                    <div class="px-3.5 sm:px-4 py-3 flex items-center justify-between gap-2 bg-slate-50/50">
+                                        <span class="text-slate-500 font-medium shrink-0">Kampus Asal</span>
+                                        <span class="font-semibold text-slate-800 text-right">{{ $selectedPickup->campus->name }}</span>
                                     </div>
-                                    <div class="px-4 py-3 flex justify-between">
-                                        <span class="text-slate-500 font-medium">Vendor Mitra</span>
-                                        <span class="font-semibold text-slate-800">{{ $selectedPickup->vendor->name }}</span>
+                                    <div class="px-3.5 sm:px-4 py-3 flex items-center justify-between gap-2">
+                                        <span class="text-slate-500 font-medium shrink-0">Vendor Mitra</span>
+                                        <span class="font-semibold text-slate-800 text-right">{{ $selectedPickup->vendor->name }}</span>
                                     </div>
-                                    <div class="px-4 py-3 flex justify-between bg-slate-50/50">
-                                        <span class="text-slate-500 font-medium">Tarif Satuan Vendor</span>
-                                        <span class="font-mono text-slate-700">Rp {{ number_format($selectedPickup->cost_per_kg, 0, ',', '.') }} / kg</span>
+                                    <div class="px-3.5 sm:px-4 py-3 flex items-center justify-between gap-2 bg-slate-50/50">
+                                        <span class="text-slate-500 font-medium shrink-0">Tarif Satuan</span>
+                                        <span class="font-mono text-slate-700 text-right">Rp {{ number_format($selectedPickup->cost_per_kg, 0, ',', '.') }} / kg</span>
                                     </div>
-                                    <div class="px-4 py-3 flex justify-between">
-                                        <span class="text-slate-500 font-medium">Supir / Driver</span>
-                                        <span class="font-semibold text-slate-800">{{ $selectedPickup->driver_name ?: '-' }}</span>
+                                    <div class="px-3.5 sm:px-4 py-3 flex items-center justify-between gap-2">
+                                        <span class="text-slate-500 font-medium shrink-0">Supir / Driver</span>
+                                        <span class="font-semibold text-slate-800 text-right">{{ $selectedPickup->driver_name ?: '-' }}</span>
                                     </div>
-                                    <div class="px-4 py-3 flex justify-between bg-slate-50/50">
-                                        <span class="text-slate-500 font-medium">Nomor Plat Armada</span>
-                                        <span class="font-mono text-slate-700 font-semibold">{{ $selectedPickup->vehicle_plate ?: '-' }}</span>
+                                    <div class="px-3.5 sm:px-4 py-3 flex items-center justify-between gap-2 bg-slate-50/50">
+                                        <span class="text-slate-500 font-medium shrink-0">Nomor Plat</span>
+                                        <span class="font-mono text-slate-700 font-semibold text-right">{{ $selectedPickup->vehicle_plate ?: '-' }}</span>
                                     </div>
-                                    <div class="px-4 py-3 flex justify-between">
-                                        <span class="text-slate-500 font-medium">Petugas Pencatat</span>
-                                        <span class="text-slate-700">{{ $selectedPickup->creator?->name ?? 'Sistem' }} ({{ $selectedPickup->created_at->format('d/m/Y H:i') }} WIB)</span>
+                                    <div class="px-3.5 sm:px-4 py-3 flex items-center justify-between gap-2">
+                                        <span class="text-slate-500 font-medium shrink-0">Petugas</span>
+                                        <span class="text-slate-700 text-right">{{ $selectedPickup->creator?->name ?? 'Sistem' }} ({{ $selectedPickup->created_at->format('d/m/Y H:i') }} WIB)</span>
                                     </div>
-                                    <div class="px-4 py-3 flex justify-between bg-slate-50/50">
-                                        <span class="text-slate-500 font-medium">Status Buku Kas</span>
+                                    <div class="px-3.5 sm:px-4 py-3 flex flex-wrap items-center justify-between gap-2 bg-slate-50/50">
+                                        <span class="text-slate-500 font-medium shrink-0">Status Buku Kas</span>
                                         <span class="inline-flex items-center gap-1 font-semibold text-rose-700 bg-rose-100 px-2 py-0.5 rounded text-[10px]">
-                                            Terdebet Otomatis (Pengeluaran Operasional)
+                                            Terdebet Otomatis
                                         </span>
                                     </div>
                                 </div>
@@ -836,8 +831,22 @@
                             </div>
 
                             <!-- Footer Modal Detail -->
-                            <div class="px-6 py-3 border-t border-slate-100 flex items-center justify-end bg-slate-50/50">
-                                <button wire:click="closeViewModal" type="button" class="px-4 py-2 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-50 transition cursor-pointer">
+                            <div class="px-4 sm:px-6 py-3 border-t border-slate-100 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-2 bg-slate-50/50 shrink-0">
+                                @if ($canCreate)
+                                    <div class="grid grid-cols-2 sm:flex items-center gap-2 w-full sm:w-auto">
+                                        <button type="button"
+                                                @click="$wire.closeViewModal(); $wire.openEditModal({{ $selectedPickup->id }})"
+                                                class="min-h-[40px] inline-flex items-center justify-center px-3.5 py-2 rounded-lg border border-amber-200 bg-amber-50 text-xs font-semibold text-amber-700 hover:bg-amber-100 transition cursor-pointer">
+                                            Edit
+                                        </button>
+                                        <button type="button"
+                                                @click="$wire.closeViewModal(); deleteModal = true; $wire.confirmDelete({{ $selectedPickup->id }})"
+                                                class="min-h-[40px] inline-flex items-center justify-center px-3.5 py-2 rounded-lg border border-rose-200 bg-rose-50 text-xs font-semibold text-rose-700 hover:bg-rose-100 transition cursor-pointer">
+                                            Hapus
+                                        </button>
+                                    </div>
+                                @endif
+                                <button wire:click="closeViewModal" type="button" class="w-full sm:w-auto min-h-[40px] inline-flex items-center justify-center px-4 py-2 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-50 transition cursor-pointer sm:ml-auto">
                                     Tutup
                                 </button>
                             </div>

@@ -19,15 +19,20 @@ class Index extends Component
     public string $search = '';
     public string $filterCategory = 'all';
     public string $filterSellable = 'all';
+    public string $filterDateFrom = '';
+    public string $filterDateTo = '';
     public string $sortBy = 'stock';
     public string $sortDirection = 'desc';
     public int $perPage = 10;
 
     public ?int $selectedWasteTypeId = null;
 
+    public function updatingSelectedCampusId(): void { $this->resetPage(); }
     public function updatingSearch(): void { $this->resetPage(); }
     public function updatingFilterCategory(): void { $this->resetPage(); }
     public function updatingFilterSellable(): void { $this->resetPage(); }
+    public function updatingFilterDateFrom(): void { $this->resetPage(); }
+    public function updatingFilterDateTo(): void { $this->resetPage(); }
     public function updatingPerPage(): void { $this->resetPage(); }
 
     public function mount(): void
@@ -58,8 +63,11 @@ class Index extends Component
         $this->search = '';
         $this->filterCategory = 'all';
         $this->filterSellable = 'all';
+        $this->filterDateFrom = '';
+        $this->filterDateTo = '';
         $this->sortBy = 'stock';
         $this->sortDirection = 'desc';
+        $this->resetPage();
     }
 
     public function viewStockDetail(int $wasteTypeId): void
@@ -81,10 +89,14 @@ class Index extends Component
             ? (!empty($this->selectedCampusId) ? (int) $this->selectedCampusId : null) 
             : (!empty($user->campus_id) ? (int) $user->campus_id : null);
 
-        $stockSummary = WasteType::getStockSummary($campusQueryId);
+        $dateFrom = !empty(trim($this->filterDateFrom)) ? trim($this->filterDateFrom) : null;
+        $dateTo = !empty(trim($this->filterDateTo)) ? trim($this->filterDateTo) : null;
+
+        $stockSummary = WasteType::getStockSummary($campusQueryId, $dateFrom, $dateTo);
         
-        /** @var Collection $items */
-        $items = $stockSummary['items_breakdown'] ?? collect();
+        /** @var Collection $allItems */
+        $allItems = $stockSummary['items_breakdown'] ?? collect();
+        $items = $allItems;
 
         // Search query filter
         if (!empty(trim($this->search))) {
@@ -121,41 +133,10 @@ class Index extends Component
             default => $items->sortBy('available_stock_kg', descending: true),
         };
 
-        // Detail data if requested
+        // Detail data if requested (consistent with active date filter)
         $detailData = null;
         if ($this->selectedWasteTypeId) {
-            $detailData = $items->firstWhere('waste_type_id', $this->selectedWasteTypeId);
-            if (!$detailData) {
-                $type = WasteType::find($this->selectedWasteTypeId);
-                if ($type) {
-                    $weighed = $type->weighingItems()
-                        ->when($campusQueryId, fn ($q) => $q->whereHas('session', fn ($sq) => $sq->where('campus_id', $campusQueryId)))
-                        ->sum('weight_kg');
-                    $sold = $type->saleItems()
-                        ->when($campusQueryId, fn ($q) => $q->whereHas('sale', fn ($sq) => $sq->where('campus_id', $campusQueryId)))
-                        ->sum('weight_kg');
-                    $processed = $type->organicProcessingItems()
-                        ->when($campusQueryId, fn ($q) => $q->whereHas('processing', fn ($sq) => $sq->where('campus_id', $campusQueryId)))
-                        ->sum('weight_kg');
-                    $pickedUp = $type->pickupItems()
-                        ->when($campusQueryId, fn ($q) => $q->whereHas('pickup', fn ($sq) => $sq->where('campus_id', $campusQueryId)))
-                        ->sum('weight_kg');
-                    $stock = WasteType::getAvailableStock($type->id, $campusQueryId);
-                    $detailData = [
-                        'waste_type_id' => $type->id,
-                        'waste_name' => $type->name,
-                        'waste_category' => $type->category,
-                        'is_sellable' => $type->is_sellable,
-                        'default_price_per_kg' => (float) $type->default_price_per_kg,
-                        'total_weighed_kg' => (float) $weighed,
-                        'total_sold_kg' => (float) $sold,
-                        'total_processed_kg' => (float) $processed,
-                        'total_picked_up_kg' => (float) $pickedUp,
-                        'available_stock_kg' => (float) $stock,
-                        'potential_revenue' => (float) ($stock * $type->default_price_per_kg),
-                    ];
-                }
-            }
+            $detailData = $allItems->firstWhere('waste_type_id', $this->selectedWasteTypeId);
         }
 
         $currentPage = $this->getPage();

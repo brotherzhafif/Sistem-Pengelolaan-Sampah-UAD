@@ -2,45 +2,47 @@
     <x-slot name="header">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div>
-                <h2 class="font-bold text-xl text-slate-900 tracking-tight">Master Data Sistem</h2>
-                <p class="text-xs text-slate-500 mt-0.5">Kelola titik lokasi sumber, jenis sampah, vendor angkut, dan pengepul</p>
+                <h2 class="font-bold text-lg sm:text-xl text-slate-900 tracking-tight">Master Data Sistem</h2>
+                <p class="hidden sm:block text-xs text-slate-500 mt-0.5">Kelola titik lokasi sumber, jenis sampah, vendor angkut, dan pengepul</p>
             </div>
         </div>
     </x-slot>
 
-    <div class="py-6">
+    <div class="py-5 sm:py-6">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
-            <!-- Navigation Tabs (Clean Dribbble style matching ref tokens) -->
-            <div class="bg-white border border-slate-200 rounded-xl p-1.5 flex flex-wrap gap-1 shadow-sm">
+            <!-- Navigation Tabs -->
+            <div class="bg-white border border-slate-200 rounded-xl p-1.5 flex items-center gap-1.5 overflow-x-auto flex-nowrap scrollbar-none shadow-sm">
                 <button wire:click="$set('activeTab', 'campuses')" 
-                        class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition {{ $activeTab === 'campuses' ? 'bg-slate-900 text-white shadow-sm' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50' }}">
+                        class="shrink-0 whitespace-nowrap px-3.5 py-2 rounded-lg text-xs font-semibold transition cursor-pointer {{ $activeTab === 'campuses' ? 'bg-slate-900 text-white shadow-sm' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50' }}">
                     Unit Kampus (UAD)
                 </button>
                 <button wire:click="$set('activeTab', 'sources')" 
-                        class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition {{ $activeTab === 'sources' ? 'bg-slate-900 text-white shadow-sm' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50' }}">
+                        class="shrink-0 whitespace-nowrap px-3.5 py-2 rounded-lg text-xs font-semibold transition cursor-pointer {{ $activeTab === 'sources' ? 'bg-slate-900 text-white shadow-sm' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50' }}">
                     Titik Sumber Sampah
                 </button>
                 <button wire:click="$set('activeTab', 'types')" 
-                        class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition {{ $activeTab === 'types' ? 'bg-slate-900 text-white shadow-sm' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50' }}">
+                        class="shrink-0 whitespace-nowrap px-3.5 py-2 rounded-lg text-xs font-semibold transition cursor-pointer {{ $activeTab === 'types' ? 'bg-slate-900 text-white shadow-sm' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50' }}">
                     Jenis & Kategori Sampah
                 </button>
                 <button wire:click="$set('activeTab', 'vendors')" 
-                        class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition {{ $activeTab === 'vendors' ? 'bg-slate-900 text-white shadow-sm' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50' }}">
+                        class="shrink-0 whitespace-nowrap px-3.5 py-2 rounded-lg text-xs font-semibold transition cursor-pointer {{ $activeTab === 'vendors' ? 'bg-slate-900 text-white shadow-sm' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50' }}">
                     Vendor Pengangkut (Residu)
                 </button>
                 <button wire:click="$set('activeTab', 'buyers')" 
-                        class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition {{ $activeTab === 'buyers' ? 'bg-slate-900 text-white shadow-sm' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50' }}">
+                        class="shrink-0 whitespace-nowrap px-3.5 py-2 rounded-lg text-xs font-semibold transition cursor-pointer {{ $activeTab === 'buyers' ? 'bg-slate-900 text-white shadow-sm' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50' }}">
                     Pembeli / Pengepul
                 </button>
                 <button wire:click="$set('activeTab', 'categories')" 
-                        class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition {{ $activeTab === 'categories' ? 'bg-slate-900 text-white shadow-sm' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50' }}">
+                        class="shrink-0 whitespace-nowrap px-3.5 py-2 rounded-lg text-xs font-semibold transition cursor-pointer {{ $activeTab === 'categories' ? 'bg-slate-900 text-white shadow-sm' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50' }}">
                     Kategori Pengeluaran
                 </button>
                 <button wire:click="$set('activeTab', 'organic_outputs')" 
-                        class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition {{ $activeTab === 'organic_outputs' ? 'bg-slate-900 text-white shadow-sm' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50' }}">
+                        class="shrink-0 whitespace-nowrap px-3.5 py-2 rounded-lg text-xs font-semibold transition cursor-pointer {{ $activeTab === 'organic_outputs' ? 'bg-slate-900 text-white shadow-sm' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50' }}">
                     Hasil Olah Organik
                 </button>
             </div>
+
+            <div id="master-form" class="scroll-mt-20"></div>
 
             <!-- Tab 0: Unit Kampus UAD -->
             @if ($activeTab === 'campuses')
@@ -101,8 +103,35 @@
                         <div class="p-4 border-b border-slate-200 flex justify-between items-center shrink-0">
                             <span class="text-xs font-bold text-slate-800 uppercase tracking-wider">Daftar Unit Kampus UAD ({{ $campuses->count() }})</span>
                         </div>
-                        <div class="overflow-x-auto overflow-y-auto max-h-[480px] sidebar-scroll">
-                            <table class="w-full text-left text-xs">
+                        {{-- Mobile Compact List --}}
+                        <div class="md:hidden divide-y divide-slate-100">
+                            @forelse($campuses as $campus)
+                                <div class="px-4 py-3 flex items-center justify-between gap-3">
+                                    <div class="min-w-0 flex-1">
+                                        <div class="flex items-center gap-1.5">
+                                            <span class="font-semibold text-sm text-slate-900 truncate">{{ $campus->name }}</span>
+                                            <span class="w-2 h-2 rounded-full shrink-0 {{ $campus->is_active ? 'bg-emerald-500' : 'bg-slate-300' }}"></span>
+                                        </div>
+                                        <div class="text-xs font-mono text-slate-500 mt-0.5">{{ $campus->code }}</div>
+                                    </div>
+                                    @if ($isSuperAdmin)
+                                        <div class="inline-flex items-center gap-1.5 shrink-0">
+                                            <button wire:click="editCampus({{ $campus->id }})" @click="document.getElementById('master-form')?.scrollIntoView({ behavior: 'smooth', block: 'start' })" title="Edit Unit Kampus" class="w-9 h-9 inline-flex items-center justify-center rounded-xl text-slate-500 hover:text-emerald-600 bg-slate-50 hover:bg-emerald-50 border border-slate-200 transition cursor-pointer">
+                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                                            </button>
+                                            <button @click="deleteModal = true; $wire.confirmDelete('campus', {{ $campus->id }}, '{{ addslashes($campus->name) }}')" title="Hapus Unit Kampus" class="w-9 h-9 inline-flex items-center justify-center rounded-xl text-slate-500 hover:text-rose-600 bg-slate-50 hover:bg-rose-50 border border-slate-200 transition cursor-pointer">
+                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                                            </button>
+                                        </div>
+                                    @endif
+                                </div>
+                            @empty
+                                <div class="px-4 py-6 text-center text-xs text-slate-400">Belum ada kampus terdaftar.</div>
+                            @endforelse
+                        </div>
+                        {{-- Desktop Table --}}
+                        <div class="hidden md:block overflow-x-auto overflow-y-auto max-h-[480px] sidebar-scroll">
+                            <table class="w-full min-w-[540px] text-left text-xs">
                                 <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase text-[11px] sticky top-0 z-10 shadow-xs">
                                     <tr>
                                         <th class="py-2.5 px-4 font-semibold bg-slate-50">Nama Unit</th>
@@ -213,8 +242,32 @@
                         <div class="p-4 border-b border-slate-200 flex justify-between items-center shrink-0">
                             <span class="text-xs font-bold text-slate-800 uppercase tracking-wider">Daftar Titik Sumber ({{ $sources->count() }})</span>
                         </div>
-                        <div class="overflow-x-auto overflow-y-auto max-h-[480px] sidebar-scroll">
-                            <table class="w-full text-left text-xs">
+                        {{-- Mobile Compact List --}}
+                        <div class="md:hidden divide-y divide-slate-100">
+                            @forelse($sources as $source)
+                                <div class="px-4 py-3 flex items-center justify-between gap-3">
+                                    <div class="min-w-0 flex-1">
+                                        <div class="font-semibold text-sm text-slate-900 truncate">{{ $source->name }}</div>
+                                        @if ($source->description)
+                                            <div class="text-xs text-slate-400 truncate mt-0.5">{{ $source->description }}</div>
+                                        @endif
+                                    </div>
+                                    <div class="inline-flex items-center gap-1.5 shrink-0">
+                                        <button wire:click="editSource({{ $source->id }})" @click="document.getElementById('master-form')?.scrollIntoView({ behavior: 'smooth', block: 'start' })" title="Edit Titik Sumber" class="w-9 h-9 inline-flex items-center justify-center rounded-xl text-slate-500 hover:text-emerald-600 bg-slate-50 hover:bg-emerald-50 border border-slate-200 transition cursor-pointer">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                                        </button>
+                                        <button @click="deleteModal = true; $wire.confirmDelete('source', {{ $source->id }}, '{{ addslashes($source->name) }}')" title="Hapus Titik Sumber" class="w-9 h-9 inline-flex items-center justify-center rounded-xl text-slate-500 hover:text-rose-600 bg-slate-50 hover:bg-rose-50 border border-slate-200 transition cursor-pointer">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                                        </button>
+                                    </div>
+                                </div>
+                            @empty
+                                <div class="px-4 py-6 text-center text-xs text-slate-400">Belum ada titik sumber sampah di kampus ini.</div>
+                            @endforelse
+                        </div>
+                        {{-- Desktop Table --}}
+                        <div class="hidden md:block overflow-x-auto overflow-y-auto max-h-[480px] sidebar-scroll">
+                            <table class="w-full min-w-[540px] text-left text-xs">
                                 <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase text-[11px] sticky top-0 z-10 shadow-xs">
                                     <tr>
                                         <th class="py-2.5 px-4 font-semibold bg-slate-50">Nama Titik Sumber</th>
@@ -317,8 +370,33 @@
                         <div class="p-4 border-b border-slate-200 shrink-0">
                             <span class="text-xs font-bold text-slate-800 uppercase tracking-wider">9 Kategori Granular Sistem UAD ({{ $wasteTypes->count() }})</span>
                         </div>
-                        <div class="overflow-x-auto overflow-y-auto max-h-[480px] sidebar-scroll">
-                            <table class="w-full text-left text-xs">
+                        {{-- Mobile Compact List --}}
+                        <div class="md:hidden divide-y divide-slate-100">
+                            @foreach($wasteTypes as $type)
+                                <div class="px-4 py-3 flex items-center justify-between gap-3">
+                                    <div class="min-w-0 flex-1">
+                                        <div class="font-semibold text-sm text-slate-900 truncate">{{ $type->name }}</div>
+                                        <div class="flex flex-wrap items-center gap-1.5 mt-0.5 text-xs">
+                                            <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold {{ $type->category === 'Organik' ? 'bg-emerald-50 text-emerald-700' : ($type->category === 'Anorganik' ? 'bg-sky-50 text-sky-700' : 'bg-amber-50 text-amber-700') }}">{{ $type->category }}</span>
+                                            <span class="font-mono text-slate-500">Rp {{ number_format($type->default_price_per_kg, 0, ',', '.') }}/kg</span>
+                                        </div>
+                                    </div>
+                                    @if ($isSuperAdmin)
+                                        <div class="inline-flex items-center gap-1.5 shrink-0">
+                                            <button wire:click="editWasteType({{ $type->id }})" @click="document.getElementById('master-form')?.scrollIntoView({ behavior: 'smooth', block: 'start' })" title="Edit Jenis Sampah" class="w-9 h-9 inline-flex items-center justify-center rounded-xl text-slate-500 hover:text-emerald-600 bg-slate-50 hover:bg-emerald-50 border border-slate-200 transition cursor-pointer">
+                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                                            </button>
+                                            <button @click="deleteModal = true; $wire.confirmDelete('type', {{ $type->id }}, '{{ addslashes($type->name) }}')" title="Hapus Jenis Sampah" class="w-9 h-9 inline-flex items-center justify-center rounded-xl text-slate-500 hover:text-rose-600 bg-slate-50 hover:bg-rose-50 border border-slate-200 transition cursor-pointer">
+                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                                            </button>
+                                        </div>
+                                    @endif
+                                </div>
+                            @endforeach
+                        </div>
+                        {{-- Desktop Table --}}
+                        <div class="hidden md:block overflow-x-auto overflow-y-auto max-h-[480px] sidebar-scroll">
+                            <table class="w-full min-w-[600px] text-left text-xs">
                                 <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase text-[11px] sticky top-0 z-10 shadow-xs">
                                     <tr>
                                         <th class="py-2.5 px-4 font-semibold bg-slate-50">Jenis Sampah</th>
@@ -432,8 +510,32 @@
                         <div class="p-4 border-b border-slate-200 shrink-0">
                             <span class="text-xs font-bold text-slate-800 uppercase tracking-wider">Daftar Vendor Pengangkut Residu ({{ $vendors->count() }})</span>
                         </div>
-                        <div class="overflow-x-auto overflow-y-auto max-h-[480px] sidebar-scroll">
-                            <table class="w-full text-left text-xs">
+                        {{-- Mobile Compact List --}}
+                        <div class="md:hidden divide-y divide-slate-100">
+                            @forelse($vendors as $vendor)
+                                <div class="px-4 py-3 flex items-center justify-between gap-3">
+                                    <div class="min-w-0 flex-1">
+                                        <div class="font-semibold text-sm text-slate-900 truncate">{{ $vendor->name }}</div>
+                                        <div class="text-xs font-mono text-amber-700 mt-0.5">Rp {{ number_format($vendor->cost_per_kg, 0, ',', '.') }}/kg</div>
+                                    </div>
+                                    @if ($isSuperAdmin)
+                                        <div class="inline-flex items-center gap-1.5 shrink-0">
+                                            <button wire:click="editVendor({{ $vendor->id }})" @click="document.getElementById('master-form')?.scrollIntoView({ behavior: 'smooth', block: 'start' })" title="Edit Vendor" class="w-9 h-9 inline-flex items-center justify-center rounded-xl text-slate-500 hover:text-emerald-600 bg-slate-50 hover:bg-emerald-50 border border-slate-200 transition cursor-pointer">
+                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                                            </button>
+                                            <button @click="deleteModal = true; $wire.confirmDelete('vendor', {{ $vendor->id }}, '{{ addslashes($vendor->name) }}')" title="Hapus Vendor" class="w-9 h-9 inline-flex items-center justify-center rounded-xl text-slate-500 hover:text-rose-600 bg-slate-50 hover:bg-rose-50 border border-slate-200 transition cursor-pointer">
+                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                                            </button>
+                                        </div>
+                                    @endif
+                                </div>
+                            @empty
+                                <div class="px-4 py-6 text-center text-xs text-slate-400">Belum ada vendor terdaftar.</div>
+                            @endforelse
+                        </div>
+                        {{-- Desktop Table --}}
+                        <div class="hidden md:block overflow-x-auto overflow-y-auto max-h-[480px] sidebar-scroll">
+                            <table class="w-full min-w-[540px] text-left text-xs">
                                 <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase text-[11px] sticky top-0 z-10 shadow-xs">
                                     <tr>
                                         <th class="py-2.5 px-4 font-semibold bg-slate-50">Nama Vendor</th>
@@ -534,8 +636,34 @@
                         <div class="p-4 border-b border-slate-200 shrink-0">
                             <span class="text-xs font-bold text-slate-800 uppercase tracking-wider">Daftar Pengepul / Pembeli Bank Sampah ({{ $buyers->count() }})</span>
                         </div>
-                        <div class="overflow-x-auto overflow-y-auto max-h-[480px] sidebar-scroll">
-                            <table class="w-full text-left text-xs">
+                        {{-- Mobile Compact List --}}
+                        <div class="md:hidden divide-y divide-slate-100">
+                            @forelse($buyers as $buyer)
+                                <div class="px-4 py-3 flex items-center justify-between gap-3">
+                                    <div class="min-w-0 flex-1">
+                                        <div class="font-semibold text-sm text-slate-900 truncate">{{ $buyer->name }}</div>
+                                        @if ($buyer->contact)
+                                            <div class="text-xs text-slate-400 truncate mt-0.5">{{ $buyer->contact }}</div>
+                                        @endif
+                                    </div>
+                                    @if ($isSuperAdmin)
+                                        <div class="inline-flex items-center gap-1.5 shrink-0">
+                                            <button wire:click="editBuyer({{ $buyer->id }})" @click="document.getElementById('master-form')?.scrollIntoView({ behavior: 'smooth', block: 'start' })" title="Edit Pengepul" class="w-9 h-9 inline-flex items-center justify-center rounded-xl text-slate-500 hover:text-emerald-600 bg-slate-50 hover:bg-emerald-50 border border-slate-200 transition cursor-pointer">
+                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                                            </button>
+                                            <button @click="deleteModal = true; $wire.confirmDelete('buyer', {{ $buyer->id }}, '{{ addslashes($buyer->name) }}')" title="Hapus Pengepul" class="w-9 h-9 inline-flex items-center justify-center rounded-xl text-slate-500 hover:text-rose-600 bg-slate-50 hover:bg-rose-50 border border-slate-200 transition cursor-pointer">
+                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                                            </button>
+                                        </div>
+                                    @endif
+                                </div>
+                            @empty
+                                <div class="px-4 py-6 text-center text-xs text-slate-400">Belum ada pengepul terdaftar.</div>
+                            @endforelse
+                        </div>
+                        {{-- Desktop Table --}}
+                        <div class="hidden md:block overflow-x-auto overflow-y-auto max-h-[480px] sidebar-scroll">
+                            <table class="w-full min-w-[480px] text-left text-xs">
                                 <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase text-[11px] sticky top-0 z-10 shadow-xs">
                                     <tr>
                                         <th class="py-2.5 px-4 font-semibold bg-slate-50">Nama Pengepul</th>
@@ -630,8 +758,29 @@
                         <div class="p-4 border-b border-slate-200 shrink-0">
                             <span class="text-xs font-bold text-slate-800 uppercase tracking-wider">Kategori Pengeluaran Operasional TPS ({{ $expenseCategories->count() }})</span>
                         </div>
-                        <div class="overflow-x-auto overflow-y-auto max-h-[480px] sidebar-scroll">
-                            <table class="w-full text-left text-xs">
+                        {{-- Mobile Compact List --}}
+                        <div class="md:hidden divide-y divide-slate-100">
+                            @forelse($expenseCategories as $category)
+                                <div class="px-4 py-3 flex items-center justify-between gap-3">
+                                    <div class="font-semibold text-sm text-slate-900 truncate flex-1">{{ $category->name }}</div>
+                                    @if ($isSuperAdmin)
+                                        <div class="inline-flex items-center gap-1.5 shrink-0">
+                                            <button wire:click="editCategory({{ $category->id }})" @click="document.getElementById('master-form')?.scrollIntoView({ behavior: 'smooth', block: 'start' })" title="Edit Kategori" class="w-9 h-9 inline-flex items-center justify-center rounded-xl text-slate-500 hover:text-emerald-600 bg-slate-50 hover:bg-emerald-50 border border-slate-200 transition cursor-pointer">
+                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                                            </button>
+                                            <button @click="deleteModal = true; $wire.confirmDelete('category', {{ $category->id }}, '{{ addslashes($category->name) }}')" title="Hapus Kategori" class="w-9 h-9 inline-flex items-center justify-center rounded-xl text-slate-500 hover:text-rose-600 bg-slate-50 hover:bg-rose-50 border border-slate-200 transition cursor-pointer">
+                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                                            </button>
+                                        </div>
+                                    @endif
+                                </div>
+                            @empty
+                                <div class="px-4 py-6 text-center text-xs text-slate-400">Belum ada kategori pengeluaran.</div>
+                            @endforelse
+                        </div>
+                        {{-- Desktop Table --}}
+                        <div class="hidden md:block overflow-x-auto overflow-y-auto max-h-[480px] sidebar-scroll">
+                            <table class="w-full min-w-[400px] text-left text-xs">
                                 <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase text-[11px] sticky top-0 z-10 shadow-xs">
                                     <tr>
                                         <th class="py-2.5 px-4 font-semibold bg-slate-50">Nama Kategori</th>
@@ -728,8 +877,32 @@
                         <div class="p-4 border-b border-slate-200 shrink-0">
                             <span class="text-xs font-bold text-slate-800 uppercase tracking-wider">Daftar Kategori Hasil Pengolahan Organik ({{ $organicOutputCategories->count() }})</span>
                         </div>
-                        <div class="overflow-x-auto overflow-y-auto max-h-[480px] sidebar-scroll">
-                            <table class="w-full text-left text-xs">
+                        {{-- Mobile Compact List --}}
+                        <div class="md:hidden divide-y divide-slate-100">
+                            @forelse ($organicOutputCategories as $outputCat)
+                                <div class="px-4 py-3 flex items-center justify-between gap-3">
+                                    <div class="min-w-0 flex-1">
+                                        <div class="font-semibold text-sm text-slate-900 truncate">{{ $outputCat->name }}</div>
+                                        <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold mt-0.5 {{ $outputCat->is_active ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-500' }}">{{ $outputCat->is_active ? 'Aktif' : 'Nonaktif' }}</span>
+                                    </div>
+                                    @if ($isSuperAdmin)
+                                        <div class="inline-flex items-center gap-1.5 shrink-0">
+                                            <button wire:click="editOrganicOutputCategory({{ $outputCat->id }})" @click="document.getElementById('master-form')?.scrollIntoView({ behavior: 'smooth', block: 'start' })" title="Edit Kategori Hasil Olah" aria-label="Edit Kategori Hasil Olah" class="w-9 h-9 inline-flex items-center justify-center rounded-xl text-slate-500 hover:text-emerald-600 bg-slate-50 hover:bg-emerald-50 border border-slate-200 transition cursor-pointer">
+                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                                            </button>
+                                            <button @click="deleteModal = true; $wire.confirmDelete('organic_output', {{ $outputCat->id }}, '{{ addslashes($outputCat->name) }}')" title="Hapus Kategori Hasil Olah" aria-label="Hapus Kategori Hasil Olah" class="w-9 h-9 inline-flex items-center justify-center rounded-xl text-slate-500 hover:text-rose-600 bg-slate-50 hover:bg-rose-50 border border-slate-200 transition cursor-pointer">
+                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                                            </button>
+                                        </div>
+                                    @endif
+                                </div>
+                            @empty
+                                <div class="px-4 py-6 text-center text-xs text-slate-400">Belum ada kategori hasil olah organik.</div>
+                            @endforelse
+                        </div>
+                        {{-- Desktop Table --}}
+                        <div class="hidden md:block overflow-x-auto overflow-y-auto max-h-[480px] sidebar-scroll">
+                            <table class="w-full min-w-[440px] text-left text-xs">
                                 <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase text-[11px] sticky top-0 z-10 shadow-xs">
                                     <tr>
                                         <th class="py-2.5 px-4 font-semibold bg-slate-50">Nama Hasil Olah</th>
@@ -783,6 +956,8 @@
     <template x-teleport="body">
         <div x-show="deleteModal"
              x-cloak
+             @click.self="deleteModal = false; $wire.cancelDelete()"
+             @keydown.escape.window="if (deleteModal) { deleteModal = false; $wire.cancelDelete(); }"
              style="display: none;"
              class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm animate-fadeIn">
             <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-md p-6 text-center">
@@ -808,8 +983,8 @@
                         </div>
                     </div>
 
-                    <div class="flex items-center justify-center gap-3 mt-6">
-                        <button type="button" @click="deleteModal = false; $wire.cancelDelete()" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-xs font-semibold text-slate-800 transition text-center cursor-pointer">
+                    <div class="flex flex-col-reverse sm:flex-row items-center justify-center gap-2.5 sm:gap-3 mt-6">
+                        <button type="button" @click="deleteModal = false; $wire.cancelDelete()" class="w-full inline-flex items-center justify-center py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-xs font-semibold text-slate-800 transition cursor-pointer min-h-[40px]">
                             Tutup
                         </button>
                         @php
@@ -817,7 +992,7 @@
                         @endphp
                         @if($primaryBinding)
                             <a href="{{ $primaryBinding['url'] }}" 
-                               class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm shadow-emerald-600/20 transition active:scale-95 text-center flex items-center justify-center cursor-pointer"
+                               class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm shadow-emerald-600/20 transition active:scale-95 text-center inline-flex items-center justify-center cursor-pointer min-h-[40px]"
                                style="background-color: #059669; color: #ffffff;">
                                 <span>Lihat {{ $primaryBinding['label'] }}</span>
                             </a>
@@ -834,11 +1009,11 @@
                     <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
                         Apakah Anda yakin ingin menghapus <span class="font-bold text-slate-800">'{{ $deleteTargetName }}'</span>? Data ini belum terikat dengan transaksi apapun dan dapat dihapus dengan aman.
                     </p>
-                    <div class="flex items-center justify-center gap-3 mt-6">
-                        <button type="button" @click="deleteModal = false; $wire.cancelDelete()" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-xs font-semibold text-slate-800 transition text-center cursor-pointer">
+                    <div class="flex flex-col-reverse sm:flex-row items-center justify-center gap-2.5 sm:gap-3 mt-6">
+                        <button type="button" @click="deleteModal = false; $wire.cancelDelete()" class="w-full inline-flex items-center justify-center py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-xs font-semibold text-slate-800 transition cursor-pointer min-h-[40px]">
                             Batal
                         </button>
-                        <button type="button" wire:click="executeDelete" class="w-full py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm shadow-rose-600/20 transition active:scale-95 cursor-pointer" style="background-color: #e11d48; color: #ffffff;">
+                        <button type="button" wire:click="executeDelete" class="w-full inline-flex items-center justify-center py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm shadow-rose-600/20 transition active:scale-95 cursor-pointer min-h-[40px]" style="background-color: #e11d48; color: #ffffff;">
                             Ya, Hapus Data
                         </button>
                     </div>

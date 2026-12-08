@@ -1,103 +1,102 @@
 <div x-data="{ 
     showModal: @entangle('showCreateModal'), 
     showEditModal: @entangle('showEditModal'),
-    detailModal: false, 
+    detailModal: @js(!empty($viewExpenseId)), 
     deleteModal: false 
 }" 
 @close-modal.window="showModal = false; showEditModal = false; detailModal = false; deleteModal = false"
-@open-edit-expense-modal.window="showEditModal = true"
-class="space-y-6">
+@open-edit-expense-modal.window="showEditModal = true">
 
     <!-- Top Header -->
     <x-slot name="header">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-            <div>
-                <h2 class="font-bold text-xl text-slate-900 tracking-tight">Pengeluaran Operasional TPS</h2>
-                <p class="text-xs text-slate-500 mt-0.5">Pencatatan biaya upah pilah, konsumsi, karung/plastik, pakan, & peralatan TPS</p>
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-3">
+            <div class="min-w-0">
+                <h2 class="font-bold text-base sm:text-xl text-slate-900 tracking-tight truncate">Pengeluaran Operasional TPS</h2>
+                <p class="hidden sm:block text-xs text-slate-500 mt-0.5">Pencatatan biaya upah pilah, konsumsi, karung/plastik, pakan, &amp; peralatan TPS</p>
             </div>
         </div>
     </x-slot>
 
-    <div class="py-6">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
-            <!-- KPI Metric Cards (Dribbble Clean) -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="py-4 sm:py-6">
+        <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 space-y-4 sm:space-y-5">
+            <!-- KPI Metric Cards -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
                 <!-- Total Biaya Operasional -->
-                <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
-                    <div class="flex items-center justify-between">
-                        <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Total Pengeluaran</span>
-                        <div class="w-7 h-7 rounded-md bg-rose-50 text-rose-600 flex items-center justify-center">
+                <div class="bg-white rounded-xl border border-slate-200 p-3.5 sm:p-4 shadow-sm">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-500 truncate">Total Pengeluaran</span>
+                        <div class="w-7 h-7 rounded-md bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" />
                             </svg>
                         </div>
                     </div>
-                    <div class="mt-3 flex items-baseline gap-1.5">
-                        <span class="text-xs text-rose-600 font-bold">Rp</span>
-                        <span class="font-mono text-2xl font-bold text-rose-600">{{ number_format($totalAmount, 0, ',', '.') }}</span>
+                    <div class="mt-2 sm:mt-3 flex items-baseline gap-1 min-w-0">
+                        <span class="text-[10px] sm:text-xs text-rose-600 font-bold">Rp</span>
+                        <span class="font-mono text-base sm:text-2xl font-bold text-rose-600 truncate">{{ number_format($totalAmount, 0, ',', '.') }}</span>
                     </div>
-                    <p class="text-[11px] text-slate-400 mt-1">Total debet operasional periode ini</p>
+                    <p class="hidden sm:block text-[11px] text-slate-400 mt-1">Total debet operasional periode ini</p>
                 </div>
 
                 <!-- Total Transaksi -->
-                <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
-                    <div class="flex items-center justify-between">
-                        <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Jumlah Transaksi</span>
-                        <div class="w-7 h-7 rounded-md bg-slate-50 text-slate-600 flex items-center justify-center">
+                <div class="bg-white rounded-xl border border-slate-200 p-3.5 sm:p-4 shadow-sm">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-500 truncate">Transaksi</span>
+                        <div class="w-7 h-7 rounded-md bg-slate-50 text-slate-600 flex items-center justify-center shrink-0">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
                             </svg>
                         </div>
                     </div>
-                    <div class="mt-3 flex items-baseline gap-1.5">
-                        <span class="font-mono text-2xl font-bold text-slate-900">{{ number_format($totalCount, 0, ',', '.') }}</span>
-                        <span class="text-xs text-slate-500 font-medium">catatan</span>
+                    <div class="mt-2 sm:mt-3 flex items-baseline gap-1 min-w-0">
+                        <span class="font-mono text-base sm:text-2xl font-bold text-slate-900 whitespace-nowrap">{{ number_format($totalCount, 0, ',', '.') }}</span>
+                        <span class="text-[11px] sm:text-xs text-slate-500 font-medium">nota</span>
                     </div>
-                    <p class="text-[11px] text-slate-400 mt-1">Bukti pengeluaran terverifikasi</p>
+                    <p class="hidden sm:block text-[11px] text-slate-400 mt-1">Bukti pengeluaran terverifikasi</p>
                 </div>
 
                 <!-- Rata-rata Biaya -->
-                <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
-                    <div class="flex items-center justify-between">
-                        <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Rata-rata / Catatan</span>
-                        <div class="w-7 h-7 rounded-md bg-amber-50 text-amber-600 flex items-center justify-center">
+                <div class="bg-white rounded-xl border border-slate-200 p-3.5 sm:p-4 shadow-sm">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-500 truncate">Rata-rata</span>
+                        <div class="w-7 h-7 rounded-md bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
                             </svg>
                         </div>
                     </div>
-                    <div class="mt-3 flex items-baseline gap-1.5">
-                        <span class="text-xs text-slate-500 font-bold">Rp</span>
-                        <span class="font-mono text-2xl font-bold text-slate-900">{{ number_format($avgAmount, 0, ',', '.') }}</span>
+                    <div class="mt-2 sm:mt-3 flex items-baseline gap-1 min-w-0">
+                        <span class="text-[10px] sm:text-xs text-slate-500 font-bold">Rp</span>
+                        <span class="font-mono text-base sm:text-2xl font-bold text-slate-900 truncate">{{ number_format($avgAmount, 0, ',', '.') }}</span>
                     </div>
-                    <p class="text-[11px] text-slate-400 mt-1">Rerata pengeluaran per nota</p>
+                    <p class="hidden sm:block text-[11px] text-slate-400 mt-1">Rerata pengeluaran per nota</p>
                 </div>
 
                 <!-- Pengeluaran Terbesar -->
-                <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
-                    <div class="flex items-center justify-between">
-                        <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Biaya Terbesar</span>
-                        <div class="w-7 h-7 rounded-md bg-slate-50 text-slate-600 flex items-center justify-center">
+                <div class="bg-white rounded-xl border border-slate-200 p-3.5 sm:p-4 shadow-sm">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-500 truncate">Biaya Terbesar</span>
+                        <div class="w-7 h-7 rounded-md bg-slate-50 text-slate-600 flex items-center justify-center shrink-0">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
                             </svg>
                         </div>
                     </div>
-                    <div class="mt-3 flex items-baseline gap-1.5">
-                        <span class="text-xs text-slate-500 font-bold">Rp</span>
-                        <span class="font-mono text-2xl font-bold text-slate-900">{{ number_format($maxAmount, 0, ',', '.') }}</span>
+                    <div class="mt-2 sm:mt-3 flex items-baseline gap-1 min-w-0">
+                        <span class="text-[10px] sm:text-xs text-slate-500 font-bold">Rp</span>
+                        <span class="font-mono text-base sm:text-2xl font-bold text-slate-900 truncate">{{ number_format($maxAmount, 0, ',', '.') }}</span>
                     </div>
-                    <p class="text-[11px] text-slate-400 mt-1">Pengeluaran tunggal tertinggi</p>
+                    <p class="hidden sm:block text-[11px] text-slate-400 mt-1">Pengeluaran tunggal tertinggi</p>
                 </div>
             </div>
 
             <!-- Filter & Action Toolbar -->
-            <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3">
-                <div class="flex flex-wrap items-center gap-3">
+            <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                <div class="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 w-full lg:w-auto">
                     @if ($isSuperAdmin)
-                        <div class="flex items-center gap-2">
-                            <label class="text-xs font-medium text-slate-500">Kampus:</label>
-                            <select wire:model.live="selectedCampusId" class="text-xs font-medium border-slate-200 rounded-lg px-2.5 py-1.5 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
+                        <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 w-full sm:w-auto">
+                            <label class="text-[11px] sm:text-xs font-medium text-slate-500 shrink-0">Kampus:</label>
+                            <select wire:model.live="selectedCampusId" class="w-full sm:w-auto text-xs font-medium border-slate-200 rounded-lg px-2.5 py-2 sm:py-1.5 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
                                 <option value="">Semua Kampus</option>
                                 @foreach ($campuses as $c)
                                     <option value="{{ $c->id }}">{{ $c->name }}</option>
@@ -106,9 +105,9 @@ class="space-y-6">
                         </div>
                     @endif
 
-                    <div class="flex items-center gap-2">
-                        <label class="text-xs font-medium text-slate-500">Kategori:</label>
-                        <select wire:model.live="filterCategoryId" class="text-xs font-medium border-slate-200 rounded-lg px-2.5 py-1.5 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 w-full sm:w-auto">
+                        <label class="text-[11px] sm:text-xs font-medium text-slate-500 shrink-0">Kategori:</label>
+                        <select wire:model.live="filterCategoryId" class="w-full sm:w-auto text-xs font-medium border-slate-200 rounded-lg px-2.5 py-2 sm:py-1.5 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
                             <option value="">Semua Kategori</option>
                             @foreach ($categories as $cat)
                                 <option value="{{ $cat->id }}">{{ $cat->name }}</option>
@@ -116,20 +115,23 @@ class="space-y-6">
                         </select>
                     </div>
 
-                    <div class="flex items-center gap-2">
-                        <label class="text-xs font-medium text-slate-500">Rentang:</label>
-                        <input type="date" wire:model.live="filterDateFrom" class="text-xs border-slate-200 rounded-lg px-2.5 py-1.5 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
-                        <span class="text-xs text-slate-400">s/d</span>
-                        <input type="date" wire:model.live="filterDateTo" class="text-xs border-slate-200 rounded-lg px-2.5 py-1.5 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
+                    <div class="w-full sm:w-auto">
+                        <span class="block sm:hidden text-[11px] font-medium text-slate-500 mb-1">Rentang Tanggal:</span>
+                        <div class="grid grid-cols-2 sm:flex sm:items-center gap-2">
+                            <label class="hidden sm:inline text-xs font-medium text-slate-500 shrink-0">Rentang:</label>
+                            <input type="date" wire:model.live="filterDateFrom" aria-label="Tanggal Dari" class="w-full sm:w-auto text-xs border-slate-200 rounded-lg px-2.5 py-2 sm:py-1.5 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
+                            <span class="hidden sm:inline text-xs text-slate-400">s/d</span>
+                            <input type="date" wire:model.live="filterDateTo" aria-label="Tanggal Sampai" class="w-full sm:w-auto text-xs border-slate-200 rounded-lg px-2.5 py-2 sm:py-1.5 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
+                        </div>
                     </div>
                 </div>
 
                 @if ($canCreate)
-                <div class="flex items-center gap-2">
+                <div class="w-full lg:w-auto shrink-0">
                     <button @click="showModal = true; $wire.openCreateModal()"
                             type="button"
-                            class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold shadow-sm shadow-rose-600/20 transition active:scale-95 cursor-pointer">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            class="w-full lg:w-auto inline-flex items-center justify-center gap-2 px-4 py-2 min-h-[40px] rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold shadow-sm shadow-rose-600/20 transition active:scale-95 cursor-pointer">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
                         </svg>
                         <span>Catat Pengeluaran</span>
@@ -141,7 +143,7 @@ class="space-y-6">
             <!-- Table Riwayat Pengeluaran Operasional -->
             <div class="relative bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden" id="expenses-table-container">
                 <!-- Independent Table Loading State Indicator -->
-                <div wire:loading wire:target="previousPage, nextPage, gotoPage, setPage, filterDateFrom, filterDateTo, filterCategoryId, selectedCampusId" 
+                <div wire:loading wire:target="previousPage, nextPage, gotoPage, setPage, filterDateFrom, filterDateTo, filterCategoryId, selectedCampusId, perPage" 
                      class="absolute inset-0 bg-white/70 backdrop-blur-[1px] z-20 flex items-center justify-center transition-all duration-150">
                     <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900/90 text-white text-xs font-semibold shadow-lg border border-slate-800">
                         <svg class="animate-spin w-4 h-4 text-rose-400" fill="none" viewBox="0 0 24 24">
@@ -152,10 +154,10 @@ class="space-y-6">
                     </div>
                 </div>
 
-                <div class="p-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
-                    <div>
-                        <h3 class="font-bold text-sm text-slate-900">Riwayat Pengeluaran Operasional TPS</h3>
-                        <p class="text-xs text-slate-500 mt-0.5">({{ $expenses->total() }} Catatan Pengeluaran Terdata)</p>
+                <div class="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex flex-wrap items-center gap-2 min-w-0">
+                        <h3 class="font-bold text-sm text-slate-900">Riwayat Pengeluaran</h3>
+                        <span class="text-xs text-slate-400">({{ $expenses->total() }} Catatan)</span>
                     </div>
                     <div class="flex items-center gap-2">
                         <label class="text-[11px] font-medium text-slate-500">Tampilkan:</label>
@@ -167,8 +169,41 @@ class="space-y-6">
                     </div>
                 </div>
 
-                <div class="overflow-x-auto overflow-y-auto max-h-[540px] sidebar-scroll">
-                    <table class="w-full text-left text-xs text-slate-600 table-fixed border-collapse">
+                <!-- Mobile Simplified List (md:hidden) -->
+                <div class="md:hidden divide-y divide-slate-100">
+                    @forelse ($expenses as $e)
+                        <div class="px-4 py-3 flex items-center justify-between gap-3">
+                            <div class="min-w-0 flex-1">
+                                <p class="text-sm font-semibold text-slate-900 truncate">{{ $e->category->name }}</p>
+                                <p class="text-[11px] text-slate-500 mt-0.5 truncate">
+                                    {{ $e->expense_date->format('d M Y') }}
+                                    @if ($isSuperAdmin)
+                                        &bull; {{ $e->campus->name }}
+                                    @endif
+                                </p>
+                            </div>
+                            <div class="shrink-0 flex items-center gap-2.5">
+                                <span class="font-mono text-xs font-bold text-rose-600 whitespace-nowrap">Rp {{ number_format($e->amount, 0, ',', '.') }}</span>
+                                <button @click="detailModal = true; $wire.viewExpense({{ $e->id }})"
+                                        type="button"
+                                        aria-label="Lihat rincian pengeluaran"
+                                        class="w-10 h-10 inline-flex items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-600 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    @empty
+                        <div class="py-8 px-4 text-center text-xs text-slate-400">
+                            Belum ada catatan pengeluaran operasional untuk filter yang dipilih.
+                        </div>
+                    @endforelse
+                </div>
+
+                <div class="hidden md:block overflow-x-auto overflow-y-auto max-h-[540px] sidebar-scroll">
+                    <table class="w-full min-w-[760px] text-left text-xs text-slate-600 table-fixed border-collapse">
                         <thead class="sticky top-0 z-10 bg-slate-50/95 backdrop-blur-[2px] shadow-xs border-b border-slate-200 uppercase text-[10px] font-bold text-slate-500 tracking-wider">
                             <tr>
                                 <th class="py-3 px-3 w-[14%]">Tanggal</th>
@@ -450,21 +485,23 @@ class="space-y-6">
                 <div x-show="detailModal"
                      x-cloak
                      style="display: none;"
-                     class="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-fadeIn">
-                    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-lg overflow-hidden">
-                        <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
-                            <div class="flex items-center gap-2">
-                                <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
-                                <h3 class="text-sm font-bold text-slate-900">Rincian Pengeluaran Operasional</h3>
+                     @click.self="detailModal = false; $wire.closeViewModal()"
+                     @keydown.escape.window="if (detailModal) { detailModal = false; $wire.closeViewModal(); }"
+                     class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-sm animate-fadeIn">
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden">
+                        <div class="px-4 sm:px-6 py-4 border-b border-slate-100 flex items-center justify-between gap-2 bg-slate-50/50 shrink-0">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <span class="w-2.5 h-2.5 rounded-full bg-rose-500 shrink-0"></span>
+                                <h3 class="text-sm font-bold text-slate-900 truncate">Rincian Pengeluaran Operasional</h3>
                             </div>
-                            <button @click="detailModal = false; $wire.closeViewModal()" type="button" class="p-1.5 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-100 transition cursor-pointer">
+                            <button @click="detailModal = false; $wire.closeViewModal()" type="button" aria-label="Tutup" class="min-w-[36px] min-h-[36px] inline-flex items-center justify-center text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-100 transition cursor-pointer shrink-0">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                             </button>
                         </div>
 
-                        <div class="p-6 space-y-4">
+                        <div class="p-4 sm:p-6 space-y-4 overflow-y-auto flex-1">
                             @if ($detailedExpense)
-                                <div class="grid grid-cols-2 gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-100 text-xs">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-100 text-xs">
                                     <div>
                                         <span class="text-[11px] text-slate-400 block">Unit Kampus</span>
                                         <span class="font-bold text-slate-900">{{ $detailedExpense->campus->name }}</span>
@@ -475,7 +512,7 @@ class="space-y-6">
                                     </div>
                                     <div>
                                         <span class="text-[11px] text-slate-400 block">Kategori Pengeluaran</span>
-                                        <span class="font-semibold text-rose-700">{{ Str::words($detailedExpense->category->name, 2, '') }}</span>
+                                        <span class="font-semibold text-rose-700">{{ $detailedExpense->category->name }}</span>
                                     </div>
                                     <div>
                                         <span class="text-[11px] text-slate-400 block">Petugas Pencatat</span>
@@ -485,7 +522,7 @@ class="space-y-6">
 
                                 <div class="p-3.5 rounded-xl border border-rose-100 bg-rose-50/30">
                                     <span class="text-[11px] text-rose-500 uppercase font-semibold tracking-wider block mb-1">Nominal Biaya</span>
-                                    <div class="text-2xl font-mono font-bold text-rose-600">
+                                    <div class="text-xl sm:text-2xl font-mono font-bold text-rose-600">
                                         Rp {{ number_format($detailedExpense->amount, 0, ',', '.') }}
                                     </div>
                                     <span class="text-[11px] text-slate-400 mt-1 block">Tercatat sebagai Debet (D) di Buku Kas</span>
@@ -502,12 +539,26 @@ class="space-y-6">
                                     Memuat detail pengeluaran...
                                 </div>
                             @endif
+                        </div>
 
-                            <div class="pt-3 border-t border-slate-100 flex justify-end">
-                                <button @click="detailModal = false; $wire.closeViewModal()" type="button" class="px-4 py-2 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 transition cursor-pointer">
-                                    Tutup Rincian
-                                </button>
-                            </div>
+                        <div class="px-4 sm:px-6 py-3 border-t border-slate-100 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-2 bg-slate-50/50 shrink-0">
+                            @if ($canCreate && $detailedExpense)
+                                <div class="grid grid-cols-2 sm:flex items-center gap-2 w-full sm:w-auto">
+                                    <button type="button"
+                                            @click="detailModal = false; $wire.closeViewModal(); showEditModal = true; $wire.openEditModal({{ $detailedExpense->id }})"
+                                            class="min-h-[40px] inline-flex items-center justify-center px-3.5 py-2 rounded-lg border border-amber-200 bg-amber-50 text-xs font-semibold text-amber-700 hover:bg-amber-100 transition cursor-pointer">
+                                        Edit
+                                    </button>
+                                    <button type="button"
+                                            @click="detailModal = false; $wire.closeViewModal(); deleteModal = true; $wire.confirmDelete({{ $detailedExpense->id }})"
+                                            class="min-h-[40px] inline-flex items-center justify-center px-3.5 py-2 rounded-lg border border-rose-200 bg-rose-50 text-xs font-semibold text-rose-700 hover:bg-rose-100 transition cursor-pointer">
+                                        Hapus
+                                    </button>
+                                </div>
+                            @endif
+                            <button @click="detailModal = false; $wire.closeViewModal()" type="button" class="w-full sm:w-auto min-h-[40px] inline-flex items-center justify-center px-4 py-2 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 transition cursor-pointer sm:ml-auto">
+                                Tutup Rincian
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -518,7 +569,7 @@ class="space-y-6">
                 <div x-show="deleteModal"
                      x-cloak
                      style="display: none;"
-                     class="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-fadeIn">
+                     class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-fadeIn">
                     <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-md p-6 text-center">
                         @if ($deleteBindingInfo && $deleteBindingInfo['is_bound'])
                             <div class="w-12 h-12 rounded-full bg-amber-50 border border-amber-200 text-amber-600 flex items-center justify-center mx-auto mb-4">
@@ -540,16 +591,15 @@ class="space-y-6">
                                     @endforeach
                                 </div>
                             </div>
-                            <div class="flex items-center justify-center gap-3 mt-6">
-                                <button type="button" @click="deleteModal = false; $wire.cancelDelete()" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-xs font-semibold text-slate-800 transition text-center cursor-pointer">
+                            <div class="flex flex-col-reverse sm:flex-row items-center justify-center gap-2.5 mt-6">
+                                <button type="button" @click="deleteModal = false; $wire.cancelDelete()" class="w-full min-h-[40px] inline-flex items-center justify-center py-2 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-xs font-semibold text-slate-800 transition text-center cursor-pointer">
                                     Tutup
                                 </button>
                                 @php
                                     $targetUrl = $deleteBindingInfo['primary_url'] ?? route('finance', ['view' => $deleteBindingInfo['financial_transaction']?->id]);
                                 @endphp
                                 <a href="{{ $targetUrl }}" 
-                                   class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm shadow-emerald-600/20 transition active:scale-95 text-center flex items-center justify-center cursor-pointer"
-                                   style="background-color: #059669; color: #ffffff;">
+                                   class="w-full min-h-[40px] inline-flex items-center justify-center py-2 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm shadow-emerald-600/20 transition active:scale-95 text-center cursor-pointer">
                                     <span>Lihat Jurnal Kas</span>
                                 </a>
                             </div>
@@ -563,11 +613,11 @@ class="space-y-6">
                             <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
                                 Apakah Anda yakin ingin menghapus catatan pengeluaran ini? Data yang dihapus tidak dapat dipulihkan.
                             </p>
-                            <div class="flex items-center justify-center gap-3 mt-6">
-                                <button type="button" @click="deleteModal = false; $wire.cancelDelete()" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-xs font-semibold text-slate-800 transition text-center cursor-pointer">
+                            <div class="flex flex-col-reverse sm:flex-row items-center justify-center gap-2.5 mt-6">
+                                <button type="button" @click="deleteModal = false; $wire.cancelDelete()" class="w-full min-h-[40px] inline-flex items-center justify-center py-2 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-xs font-semibold text-slate-800 transition text-center cursor-pointer">
                                     Batal
                                 </button>
-                                <button type="button" wire:click="deleteExpense" class="w-full py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm shadow-rose-600/20 transition active:scale-95 cursor-pointer" style="background-color: #e11d48; color: #ffffff;">
+                                <button type="button" wire:click="deleteExpense" class="w-full min-h-[40px] inline-flex items-center justify-center py-2 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm shadow-rose-600/20 transition active:scale-95 cursor-pointer">
                                     Ya, Hapus Pengeluaran
                                 </button>
                             </div>

@@ -1,325 +1,320 @@
 <div>
     <!-- Topbar Header -->
     <x-slot name="header">
-        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-            <div>
-                <h2 class="font-bold text-xl text-slate-900 tracking-tight flex items-center gap-2">
-                    <span>{{ $roleTitle }}</span>
-                    <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200 uppercase tracking-wider">
-                        PS2 UAD
-                    </span>
+        <div class="flex items-center justify-between gap-2">
+            <div class="min-w-0">
+                <h2 class="font-bold text-base sm:text-xl text-slate-900 tracking-tight truncate">
+                    {{ $roleTitle }}
                 </h2>
-                <p class="text-xs text-slate-500 mt-0.5">
+                <p class="hidden sm:block text-xs text-slate-500 mt-0.5">
                     {{ $activeCampus ? $activeCampus->name : 'Semua Kampus UAD (Pusat)' }} - {{ $roleSubtitle }}
                 </p>
             </div>
 
-            <div class="flex items-center gap-2">
-                <span class="inline-flex items-center px-2.5 py-1.5 rounded-lg bg-slate-100 border border-slate-200 text-[11px] font-semibold text-slate-700 uppercase tracking-wide">
+            <div class="flex items-center gap-2 shrink-0">
+                <span class="inline-flex items-center px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-lg bg-slate-100 border border-slate-200 text-[10px] sm:text-[11px] font-semibold text-slate-700 uppercase tracking-wide whitespace-nowrap">
                     {{ $roleBadge }}
                 </span>
             </div>
         </div>
     </x-slot>
 
-    <div class="py-6">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+    <div class="py-4 sm:py-6">
+        <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 space-y-4 sm:space-y-6">
 
             <!-- 1. Role-Tailored Primary KPI Grid -->
             @if ($roleMode === 'petugas_tps')
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
                     <!-- KPI 1: Timbang Hari Ini -->
-                    <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-2xs relative overflow-hidden">
+                    <div class="bg-white border border-slate-200 rounded-xl p-3 sm:p-4 shadow-2xs relative overflow-hidden">
                         <div class="absolute top-0 left-0 right-0 h-1 bg-emerald-500"></div>
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Timbang Hari Ini</span>
-                        <p class="text-[10px] text-slate-400 mt-0.5">Sampah masuk hari ini</p>
-                        <div class="mt-2.5 flex items-baseline gap-1">
-                            <span class="font-mono text-2xl font-bold text-slate-900">{{ number_format($todayWeighedKg, 1, ',', '.') }}</span>
-                            <span class="text-xs text-slate-500 font-medium">kg</span>
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block truncate">Timbang Hari Ini</span>
+                        <p class="hidden sm:block text-[10px] text-slate-400 mt-0.5">Sampah masuk hari ini</p>
+                        <div class="mt-1.5 sm:mt-2.5 flex items-baseline gap-1 min-w-0">
+                            <span class="font-mono text-lg sm:text-2xl font-bold text-slate-900 whitespace-nowrap">{{ number_format($todayWeighedKg, 1, ',', '.') }}</span>
+                            <span class="text-[11px] sm:text-xs text-slate-500 font-medium">kg</span>
                         </div>
-                        <div class="mt-2 flex items-center justify-between text-[11px] border-t border-slate-100 pt-1.5">
-                            <span class="text-slate-500">Sesi Hari Ini:</span>
-                            <span class="font-mono font-semibold text-emerald-600">{{ $todaySessionsCount ?? 0 }} Sesi</span>
+                        <div class="mt-1.5 sm:mt-2 flex items-center justify-between gap-1 text-[10px] sm:text-[11px] border-t border-slate-100 pt-1.5">
+                            <span class="text-slate-500 truncate">Sesi Hari Ini:</span>
+                            <span class="font-mono font-semibold text-emerald-600 shrink-0 whitespace-nowrap">{{ $todaySessionsCount ?? 0 }} Sesi</span>
                         </div>
                     </div>
 
                     <!-- KPI 2: Stok Organik TPS -->
-                    <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-2xs relative overflow-hidden">
+                    <div class="bg-white border border-slate-200 rounded-xl p-3 sm:p-4 shadow-2xs relative overflow-hidden">
                         <div class="absolute top-0 left-0 right-0 h-1 bg-teal-500"></div>
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Stok Organik TPS</span>
-                        <p class="text-[10px] text-slate-400 mt-0.5">Siap diolah mandiri</p>
-                        <div class="mt-2.5 flex items-baseline gap-1">
-                            <span class="font-mono text-2xl font-bold text-slate-900">{{ number_format($organicStockKg ?? 0, 1, ',', '.') }}</span>
-                            <span class="text-xs text-slate-500 font-medium">kg</span>
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block truncate">Stok Organik TPS</span>
+                        <p class="hidden sm:block text-[10px] text-slate-400 mt-0.5">Siap diolah mandiri</p>
+                        <div class="mt-1.5 sm:mt-2.5 flex items-baseline gap-1 min-w-0">
+                            <span class="font-mono text-lg sm:text-2xl font-bold text-slate-900 whitespace-nowrap">{{ number_format($organicStockKg ?? 0, 1, ',', '.') }}</span>
+                            <span class="text-[11px] sm:text-xs text-slate-500 font-medium">kg</span>
                         </div>
-                        <div class="mt-2 flex items-center justify-between text-[11px] border-t border-slate-100 pt-1.5">
-                            <span class="text-slate-500">Total Diolah:</span>
-                            <span class="font-mono font-semibold text-teal-700">{{ number_format($processedKg ?? 0, 1, ',', '.') }} kg</span>
+                        <div class="mt-1.5 sm:mt-2 flex items-center justify-between gap-1 text-[10px] sm:text-[11px] border-t border-slate-100 pt-1.5">
+                            <span class="text-slate-500 truncate">Total Diolah:</span>
+                            <span class="font-mono font-semibold text-teal-700 shrink-0 whitespace-nowrap">{{ number_format($processedKg ?? 0, 1, ',', '.') }} kg</span>
                         </div>
                     </div>
 
                     <!-- KPI 3: Stok Residu TPS -->
-                    <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-2xs relative overflow-hidden">
+                    <div class="bg-white border border-slate-200 rounded-xl p-3 sm:p-4 shadow-2xs relative overflow-hidden">
                         <div class="absolute top-0 left-0 right-0 h-1 bg-amber-500"></div>
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Stok Residu TPA</span>
-                        <p class="text-[10px] text-slate-400 mt-0.5">Menunggu armada angkut</p>
-                        <div class="mt-2.5 flex items-baseline gap-1">
-                            <span class="font-mono text-2xl font-bold text-slate-900">{{ number_format($residualStockKg, 1, ',', '.') }}</span>
-                            <span class="text-xs text-slate-500 font-medium">kg</span>
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block truncate">Stok Residu TPA</span>
+                        <p class="hidden sm:block text-[10px] text-slate-400 mt-0.5">Menunggu armada angkut</p>
+                        <div class="mt-1.5 sm:mt-2.5 flex items-baseline gap-1 min-w-0">
+                            <span class="font-mono text-lg sm:text-2xl font-bold text-slate-900 whitespace-nowrap">{{ number_format($residualStockKg, 1, ',', '.') }}</span>
+                            <span class="text-[11px] sm:text-xs text-slate-500 font-medium">kg</span>
                         </div>
-                        <div class="mt-2 flex items-center justify-between text-[11px] border-t border-slate-100 pt-1.5">
-                            <span class="text-slate-500">Status TPS:</span>
-                            <span class="font-mono font-semibold {{ $residualStockKg > 0 ? 'text-amber-600' : 'text-emerald-600' }}">
-                                {{ $residualStockKg > 0 ? 'Siap Diangkut' : 'TPS Bersih' }}
+                        <div class="mt-1.5 sm:mt-2 flex items-center justify-between gap-1 text-[10px] sm:text-[11px] border-t border-slate-100 pt-1.5">
+                            <span class="text-slate-500 truncate">Status:</span>
+                            <span class="font-mono font-semibold shrink-0 whitespace-nowrap {{ $residualStockKg > 0 ? 'text-amber-600' : 'text-emerald-600' }}">
+                                {{ $residualStockKg > 0 ? 'Siap Angkut' : 'TPS Bersih' }}
                             </span>
                         </div>
                     </div>
 
                     <!-- KPI 4: Hasil Olah Organik -->
-                    <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-2xs relative overflow-hidden">
+                    <div class="bg-white border border-slate-200 rounded-xl p-3 sm:p-4 shadow-2xs relative overflow-hidden">
                         <div class="absolute top-0 left-0 right-0 h-1 bg-indigo-500"></div>
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Hasil Olah Organik</span>
-                        <p class="text-[10px] text-slate-400 mt-0.5">Pupuk, pakan & produk olah</p>
-                        <div class="mt-2.5 flex items-baseline gap-1">
-                            <span class="font-mono text-2xl font-bold text-indigo-700">{{ number_format($organicOutputKg ?? 0, 1, ',', '.') }}</span>
-                            <span class="text-xs text-indigo-500 font-medium">kg</span>
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block truncate">Hasil Olah Organik</span>
+                        <p class="hidden sm:block text-[10px] text-slate-400 mt-0.5">Pupuk, pakan & produk olah</p>
+                        <div class="mt-1.5 sm:mt-2.5 flex items-baseline gap-1 min-w-0">
+                            <span class="font-mono text-lg sm:text-2xl font-bold text-indigo-700 whitespace-nowrap">{{ number_format($organicOutputKg ?? 0, 1, ',', '.') }}</span>
+                            <span class="text-[11px] sm:text-xs text-indigo-500 font-medium">kg</span>
                         </div>
-                        <div class="mt-2 flex items-center justify-between text-[11px] border-t border-slate-100 pt-1.5">
-                            <span class="text-slate-500">Input Diolah:</span>
-                            <span class="font-mono font-semibold text-slate-700">{{ number_format($organicInputKg ?? 0, 1, ',', '.') }} kg</span>
+                        <div class="mt-1.5 sm:mt-2 flex items-center justify-between gap-1 text-[10px] sm:text-[11px] border-t border-slate-100 pt-1.5">
+                            <span class="text-slate-500 truncate">Input Diolah:</span>
+                            <span class="font-mono font-semibold text-slate-700 shrink-0 whitespace-nowrap">{{ number_format($organicInputKg ?? 0, 1, ',', '.') }} kg</span>
                         </div>
                     </div>
                 </div>
             @elseif ($roleMode === 'petugas_penjualan')
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
                     <!-- KPI 1: Stok Terpilah Siap Jual -->
-                    <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-2xs relative overflow-hidden">
+                    <div class="bg-white border border-slate-200 rounded-xl p-3 sm:p-4 shadow-2xs relative overflow-hidden">
                         <div class="absolute top-0 left-0 right-0 h-1 bg-sky-500"></div>
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Stok Siap Jual</span>
-                        <p class="text-[10px] text-slate-400 mt-0.5">Anorganik bernilai di TPS</p>
-                        <div class="mt-2.5 flex items-baseline gap-1">
-                            <span class="font-mono text-2xl font-bold text-slate-900">{{ number_format($sellableStockKg, 1, ',', '.') }}</span>
-                            <span class="text-xs text-slate-500 font-medium">kg</span>
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block truncate">Stok Siap Jual</span>
+                        <p class="hidden sm:block text-[10px] text-slate-400 mt-0.5">Anorganik bernilai di TPS</p>
+                        <div class="mt-1.5 sm:mt-2.5 flex items-baseline gap-1 min-w-0">
+                            <span class="font-mono text-lg sm:text-2xl font-bold text-slate-900 whitespace-nowrap">{{ number_format($sellableStockKg, 1, ',', '.') }}</span>
+                            <span class="text-[11px] sm:text-xs text-slate-500 font-medium">kg</span>
                         </div>
-                        <div class="mt-2 flex items-center justify-between text-[11px] border-t border-slate-100 pt-1.5">
-                            <span class="text-slate-500">Potensi Nilai:</span>
-                            <span class="font-mono font-semibold text-emerald-600">Rp {{ number_format($potentialRevenue ?? 0, 0, ',', '.') }}</span>
+                        <div class="mt-1.5 sm:mt-2 flex items-center justify-between gap-1 text-[10px] sm:text-[11px] border-t border-slate-100 pt-1.5">
+                            <span class="text-slate-500 truncate">Potensi:</span>
+                            <span class="font-mono font-semibold text-emerald-600 shrink-0 whitespace-nowrap">Rp {{ number_format($potentialRevenue ?? 0, 0, ',', '.') }}</span>
                         </div>
                     </div>
 
                     <!-- KPI 2: Total Penjualan Anorganik -->
-                    <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-2xs relative overflow-hidden">
+                    <div class="bg-white border border-slate-200 rounded-xl p-3 sm:p-4 shadow-2xs relative overflow-hidden">
                         <div class="absolute top-0 left-0 right-0 h-1 bg-emerald-500"></div>
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Realisasi Penjualan</span>
-                        <p class="text-[10px] text-slate-400 mt-0.5">Akumulasi penjualan bank sampah</p>
-                        <div class="mt-2.5 flex items-baseline gap-1">
-                            <span class="text-xs font-semibold text-slate-400">Rp</span>
-                            <span class="font-mono text-2xl font-bold text-emerald-700">{{ number_format($salesRevenue, 0, ',', '.') }}</span>
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block truncate">Realisasi Penjualan</span>
+                        <p class="hidden sm:block text-[10px] text-slate-400 mt-0.5">Akumulasi penjualan bank sampah</p>
+                        <div class="mt-1.5 sm:mt-2.5 flex items-baseline gap-1 min-w-0">
+                            <span class="text-[10px] sm:text-xs font-semibold text-slate-400">Rp</span>
+                            <span class="font-mono text-base sm:text-2xl font-bold text-emerald-700 truncate">{{ number_format($salesRevenue, 0, ',', '.') }}</span>
                         </div>
-                        <div class="mt-2 flex items-center justify-between text-[11px] border-t border-slate-100 pt-1.5">
-                            <span class="text-slate-500">Volume Terjual:</span>
-                            <span class="font-mono font-semibold text-slate-700">{{ number_format($soldKg ?? 0, 1, ',', '.') }} kg</span>
+                        <div class="mt-1.5 sm:mt-2 flex items-center justify-between gap-1 text-[10px] sm:text-[11px] border-t border-slate-100 pt-1.5">
+                            <span class="text-slate-500 truncate">Terjual:</span>
+                            <span class="font-mono font-semibold text-slate-700 shrink-0 whitespace-nowrap">{{ number_format($soldKg ?? 0, 1, ',', '.') }} kg</span>
                         </div>
                     </div>
 
                     <!-- KPI 3: Timbulan Anorganik -->
-                    <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-2xs relative overflow-hidden">
+                    <div class="bg-white border border-slate-200 rounded-xl p-3 sm:p-4 shadow-2xs relative overflow-hidden">
                         <div class="absolute top-0 left-0 right-0 h-1 bg-teal-500"></div>
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Anorganik Masuk</span>
-                        <p class="text-[10px] text-slate-400 mt-0.5">Total timbang kategori jual</p>
-                        <div class="mt-2.5 flex items-baseline gap-1">
-                            <span class="font-mono text-2xl font-bold text-slate-900">{{ number_format($anorganikKg, 1, ',', '.') }}</span>
-                            <span class="text-xs text-slate-500 font-medium">kg</span>
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block truncate">Anorganik Masuk</span>
+                        <p class="hidden sm:block text-[10px] text-slate-400 mt-0.5">Total timbang kategori jual</p>
+                        <div class="mt-1.5 sm:mt-2.5 flex items-baseline gap-1 min-w-0">
+                            <span class="font-mono text-lg sm:text-2xl font-bold text-slate-900 whitespace-nowrap">{{ number_format($anorganikKg, 1, ',', '.') }}</span>
+                            <span class="text-[11px] sm:text-xs text-slate-500 font-medium">kg</span>
                         </div>
-                        <div class="mt-2 flex items-center justify-between text-[11px] border-t border-slate-100 pt-1.5">
-                            <span class="text-slate-500">Porsi Timbulan:</span>
-                            <span class="font-mono font-semibold text-sky-600">{{ $anorganikPct }}%</span>
+                        <div class="mt-1.5 sm:mt-2 flex items-center justify-between gap-1 text-[10px] sm:text-[11px] border-t border-slate-100 pt-1.5">
+                            <span class="text-slate-500 truncate">Porsi:</span>
+                            <span class="font-mono font-semibold text-sky-600 shrink-0 whitespace-nowrap">{{ $anorganikPct }}%</span>
                         </div>
                     </div>
 
                     <!-- KPI 4: Diversion Rate -->
-                    <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-2xs relative overflow-hidden">
+                    <div class="bg-white border border-slate-200 rounded-xl p-3 sm:p-4 shadow-2xs relative overflow-hidden">
                         <div class="absolute top-0 left-0 right-0 h-1 bg-indigo-500"></div>
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Diversion Rate</span>
-                        <p class="text-[10px] text-slate-400 mt-0.5">Teralihkan dari TPA</p>
-                        <div class="mt-2.5 flex items-baseline gap-0.5">
-                            <span class="font-mono text-2xl font-bold text-indigo-700">{{ $diversionRate }}</span>
-                            <span class="text-xs text-indigo-500 font-bold">%</span>
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block truncate">Diversion Rate</span>
+                        <p class="hidden sm:block text-[10px] text-slate-400 mt-0.5">Teralihkan dari TPA</p>
+                        <div class="mt-1.5 sm:mt-2.5 flex items-baseline gap-0.5 min-w-0">
+                            <span class="font-mono text-lg sm:text-2xl font-bold text-indigo-700 whitespace-nowrap">{{ $diversionRate }}</span>
+                            <span class="text-[11px] sm:text-xs text-indigo-500 font-bold">%</span>
                         </div>
-                        <div class="mt-2 flex items-center justify-between text-[11px] border-t border-slate-100 pt-1.5">
-                            <span class="text-slate-500">Target Lestari:</span>
-                            <span class="font-mono font-semibold {{ $diversionRate >= 70 ? 'text-indigo-600' : 'text-amber-600' }}">
-                                &ge; 70% ({{ $diversionRate >= 70 ? 'Optimal' : 'Tingkatkan' }})
+                        <div class="mt-1.5 sm:mt-2 flex items-center justify-between gap-1 text-[10px] sm:text-[11px] border-t border-slate-100 pt-1.5">
+                            <span class="text-slate-500 truncate">Target:</span>
+                            <span class="font-mono font-semibold shrink-0 whitespace-nowrap {{ $diversionRate >= 70 ? 'text-indigo-600' : 'text-amber-600' }}">
+                                &ge;70% ({{ $diversionRate >= 70 ? 'Optimal' : 'Kurang' }})
                             </span>
                         </div>
                     </div>
                 </div>
             @elseif ($roleMode === 'keuangan')
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
                     <!-- KPI 1: Saldo Kas Sirkular -->
-                    <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-2xs relative overflow-hidden">
+                    <div class="bg-white border border-slate-200 rounded-xl p-3 sm:p-4 shadow-2xs relative overflow-hidden">
                         <div class="absolute top-0 left-0 right-0 h-1 bg-emerald-600"></div>
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Saldo Kas Sirkular</span>
-                        <p class="text-[10px] text-slate-400 mt-0.5">Saldo kas operasional saat ini</p>
-                        <div class="mt-2.5 flex items-baseline gap-1">
-                            <span class="text-xs font-semibold text-slate-400">Rp</span>
-                            <span class="font-mono text-2xl font-bold text-slate-900">{{ number_format($saldoKas, 0, ',', '.') }}</span>
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block truncate">Saldo Kas</span>
+                        <p class="hidden sm:block text-[10px] text-slate-400 mt-0.5">Saldo kas operasional saat ini</p>
+                        <div class="mt-1.5 sm:mt-2.5 flex items-baseline gap-1 min-w-0">
+                            <span class="text-[10px] sm:text-xs font-semibold text-slate-400">Rp</span>
+                            <span class="font-mono text-base sm:text-2xl font-bold text-slate-900 truncate">{{ number_format($saldoKas, 0, ',', '.') }}</span>
                         </div>
-                        <div class="mt-2 flex items-center justify-between text-[11px] border-t border-slate-100 pt-1.5">
-                            <span class="text-slate-500">Potensi Stok Jual:</span>
-                            <span class="font-mono font-semibold text-emerald-600">Rp {{ number_format($potentialRevenue ?? 0, 0, ',', '.') }}</span>
+                        <div class="mt-1.5 sm:mt-2 flex items-center justify-between gap-1 text-[10px] sm:text-[11px] border-t border-slate-100 pt-1.5">
+                            <span class="text-slate-500 truncate">Potensi:</span>
+                            <span class="font-mono font-semibold text-emerald-600 shrink-0 whitespace-nowrap">Rp {{ number_format($potentialRevenue ?? 0, 0, ',', '.') }}</span>
                         </div>
                     </div>
 
                     <!-- KPI 2: Pemasukan Penjualan -->
-                    <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-2xs relative overflow-hidden">
+                    <div class="bg-white border border-slate-200 rounded-xl p-3 sm:p-4 shadow-2xs relative overflow-hidden">
                         <div class="absolute top-0 left-0 right-0 h-1 bg-sky-500"></div>
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Pemasukan Penjualan</span>
-                        <p class="text-[10px] text-slate-400 mt-0.5">Kredit dari bank sampah</p>
-                        <div class="mt-2.5 flex items-baseline gap-1">
-                            <span class="text-xs font-semibold text-slate-400">Rp</span>
-                            <span class="font-mono text-2xl font-bold text-emerald-700">{{ number_format($salesRevenue, 0, ',', '.') }}</span>
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block truncate">Pemasukan Jual</span>
+                        <p class="hidden sm:block text-[10px] text-slate-400 mt-0.5">Kredit dari bank sampah</p>
+                        <div class="mt-1.5 sm:mt-2.5 flex items-baseline gap-1 min-w-0">
+                            <span class="text-[10px] sm:text-xs font-semibold text-slate-400">Rp</span>
+                            <span class="font-mono text-base sm:text-2xl font-bold text-emerald-700 truncate">{{ number_format($salesRevenue, 0, ',', '.') }}</span>
                         </div>
-                        <div class="mt-2 flex items-center justify-between text-[11px] border-t border-slate-100 pt-1.5">
-                            <span class="text-slate-500">Total Terjual:</span>
-                            <span class="font-mono font-semibold text-slate-700">{{ number_format($soldKg ?? 0, 1, ',', '.') }} kg</span>
+                        <div class="mt-1.5 sm:mt-2 flex items-center justify-between gap-1 text-[10px] sm:text-[11px] border-t border-slate-100 pt-1.5">
+                            <span class="text-slate-500 truncate">Terjual:</span>
+                            <span class="font-mono font-semibold text-slate-700 shrink-0 whitespace-nowrap">{{ number_format($soldKg ?? 0, 1, ',', '.') }} kg</span>
                         </div>
                     </div>
 
                     <!-- KPI 3: Biaya Angkut Residu -->
-                    <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-2xs relative overflow-hidden">
+                    <div class="bg-white border border-slate-200 rounded-xl p-3 sm:p-4 shadow-2xs relative overflow-hidden">
                         <div class="absolute top-0 left-0 right-0 h-1 bg-amber-500"></div>
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Biaya Angkut TPA</span>
-                        <p class="text-[10px] text-slate-400 mt-0.5">Debet jasa vendor armada</p>
-                        <div class="mt-2.5 flex items-baseline gap-1">
-                            <span class="text-xs font-semibold text-slate-400">Rp</span>
-                            <span class="font-mono text-2xl font-bold text-amber-700">{{ number_format($pickupExpense, 0, ',', '.') }}</span>
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block truncate">Biaya Angkut</span>
+                        <p class="hidden sm:block text-[10px] text-slate-400 mt-0.5">Debet jasa vendor armada</p>
+                        <div class="mt-1.5 sm:mt-2.5 flex items-baseline gap-1 min-w-0">
+                            <span class="text-[10px] sm:text-xs font-semibold text-slate-400">Rp</span>
+                            <span class="font-mono text-base sm:text-2xl font-bold text-amber-700 truncate">{{ number_format($pickupExpense, 0, ',', '.') }}</span>
                         </div>
-                        <div class="mt-2 flex items-center justify-between text-[11px] border-t border-slate-100 pt-1.5">
-                            <span class="text-slate-500">Volume Diangkut:</span>
-                            <span class="font-mono font-semibold text-slate-700">{{ number_format($pickedUpKg ?? 0, 1, ',', '.') }} kg</span>
+                        <div class="mt-1.5 sm:mt-2 flex items-center justify-between gap-1 text-[10px] sm:text-[11px] border-t border-slate-100 pt-1.5">
+                            <span class="text-slate-500 truncate">Volume:</span>
+                            <span class="font-mono font-semibold text-slate-700 shrink-0 whitespace-nowrap">{{ number_format($pickedUpKg ?? 0, 1, ',', '.') }} kg</span>
                         </div>
                     </div>
 
                     <!-- KPI 4: Pengeluaran Operasional -->
-                    <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-2xs relative overflow-hidden">
+                    <div class="bg-white border border-slate-200 rounded-xl p-3 sm:p-4 shadow-2xs relative overflow-hidden">
                         <div class="absolute top-0 left-0 right-0 h-1 bg-rose-500"></div>
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Pengeluaran Operasional</span>
-                        <p class="text-[10px] text-slate-400 mt-0.5">Upah, perlengkapan & alat TPS</p>
-                        <div class="mt-2.5 flex items-baseline gap-1">
-                            <span class="text-xs font-semibold text-slate-400">Rp</span>
-                            <span class="font-mono text-2xl font-bold text-rose-700">{{ number_format($operationalExpense, 0, ',', '.') }}</span>
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block truncate">Operasional</span>
+                        <p class="hidden sm:block text-[10px] text-slate-400 mt-0.5">Upah, perlengkapan & alat TPS</p>
+                        <div class="mt-1.5 sm:mt-2.5 flex items-baseline gap-1 min-w-0">
+                            <span class="text-[10px] sm:text-xs font-semibold text-slate-400">Rp</span>
+                            <span class="font-mono text-base sm:text-2xl font-bold text-rose-700 truncate">{{ number_format($operationalExpense, 0, ',', '.') }}</span>
                         </div>
-                        <div class="mt-2 flex items-center justify-between text-[11px] border-t border-slate-100 pt-1.5">
-                            <span class="text-slate-500">Total Debet:</span>
-                            <span class="font-mono font-semibold text-rose-600">Rp {{ number_format($pickupExpense + $operationalExpense, 0, ',', '.') }}</span>
+                        <div class="mt-1.5 sm:mt-2 flex items-center justify-between gap-1 text-[10px] sm:text-[11px] border-t border-slate-100 pt-1.5">
+                            <span class="text-slate-500 truncate">Debet:</span>
+                            <span class="font-mono font-semibold text-rose-600 shrink-0 whitespace-nowrap">Rp {{ number_format($pickupExpense + $operationalExpense, 0, ',', '.') }}</span>
                         </div>
                     </div>
                 </div>
             @else
                 <!-- Executive / Koordinator / Auditor KPI Grid (6 Cards) -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3.5">
+                <div class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-2.5 sm:gap-3.5">
                     <!-- KPI 1: Timbangan Hari Ini -->
-                    <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-2xs relative overflow-hidden transition hover:shadow-xs">
+                    <div class="bg-white border border-slate-200 rounded-xl p-3 sm:p-4 shadow-2xs relative overflow-hidden transition hover:shadow-xs">
                         <div class="absolute top-0 left-0 right-0 h-1 bg-emerald-500"></div>
-                        <div class="flex items-center justify-between">
-                            <div>
-                                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Timbang Hari Ini</span>
-                                <p class="text-[9px] text-slate-400 mt-0.5">Sampah masuk hari ini</p>
-                            </div>
+                        <div class="min-w-0">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block truncate">Timbang Hari Ini</span>
+                            <p class="hidden sm:block text-[9px] text-slate-400 mt-0.5">Sampah masuk hari ini</p>
                         </div>
-                        <div class="mt-2.5 flex items-baseline gap-1">
-                            <span class="font-mono text-xl font-bold text-slate-900">{{ number_format($todayWeighedKg, 1, ',', '.') }}</span>
+                        <div class="mt-1.5 sm:mt-2.5 flex items-baseline gap-1 min-w-0">
+                            <span class="font-mono text-base sm:text-xl font-bold text-slate-900 whitespace-nowrap">{{ number_format($todayWeighedKg, 1, ',', '.') }}</span>
                             <span class="text-[11px] text-slate-500 font-medium">kg</span>
                         </div>
-                        <div class="mt-1.5 flex items-center justify-between text-[10px] border-t border-slate-100 pt-1.5">
-                            <span class="text-slate-500">Sesi Hari Ini:</span>
-                            <span class="font-mono font-semibold text-emerald-600">{{ $todaySessionsCount ?? 0 }} Sesi</span>
+                        <div class="mt-1.5 flex items-center justify-between gap-1 text-[10px] border-t border-slate-100 pt-1.5">
+                            <span class="text-slate-500 truncate">Sesi:</span>
+                            <span class="font-mono font-semibold text-emerald-600 shrink-0 whitespace-nowrap">{{ $todaySessionsCount ?? 0 }} Sesi</span>
                         </div>
                     </div>
 
                     <!-- KPI 2: Sampah Terkelola -->
-                    <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-2xs relative overflow-hidden transition hover:shadow-xs">
+                    <div class="bg-white border border-slate-200 rounded-xl p-3 sm:p-4 shadow-2xs relative overflow-hidden transition hover:shadow-xs">
                         <div class="absolute top-0 left-0 right-0 h-1 bg-teal-500"></div>
-                        <div>
-                            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Sampah Terkelola</span>
-                            <p class="text-[9px] text-slate-400 mt-0.5">Dijual + diolah mandiri</p>
+                        <div class="min-w-0">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block truncate">Sampah Terkelola</span>
+                            <p class="hidden sm:block text-[9px] text-slate-400 mt-0.5">Dijual + diolah mandiri</p>
                         </div>
-                        <div class="mt-2.5 flex items-baseline gap-1">
-                            <span class="font-mono text-xl font-bold text-teal-700">{{ number_format($managedKg ?? 0, 1, ',', '.') }}</span>
+                        <div class="mt-1.5 sm:mt-2.5 flex items-baseline gap-1 min-w-0">
+                            <span class="font-mono text-base sm:text-xl font-bold text-teal-700 whitespace-nowrap">{{ number_format($managedKg ?? 0, 1, ',', '.') }}</span>
                             <span class="text-[11px] text-slate-500 font-medium">kg</span>
                         </div>
-                        <div class="mt-1.5 flex items-center justify-between text-[10px] border-t border-slate-100 pt-1.5">
-                            <span class="text-slate-500">Rasio Terkelola:</span>
-                            <span class="font-mono font-semibold text-teal-700">{{ $managedPct ?? 0 }}%</span>
+                        <div class="mt-1.5 flex items-center justify-between gap-1 text-[10px] border-t border-slate-100 pt-1.5">
+                            <span class="text-slate-500 truncate">Rasio:</span>
+                            <span class="font-mono font-semibold text-teal-700 shrink-0 whitespace-nowrap">{{ $managedPct ?? 0 }}%</span>
                         </div>
                     </div>
 
                     <!-- KPI 3: Stok Terpilah Anorganik -->
-                    <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-2xs relative overflow-hidden transition hover:shadow-xs">
+                    <div class="bg-white border border-slate-200 rounded-xl p-3 sm:p-4 shadow-2xs relative overflow-hidden transition hover:shadow-xs">
                         <div class="absolute top-0 left-0 right-0 h-1 bg-sky-500"></div>
-                        <div>
-                            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Stok Terpilah</span>
-                            <p class="text-[9px] text-slate-400 mt-0.5">Anorganik siap jual</p>
+                        <div class="min-w-0">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block truncate">Stok Terpilah</span>
+                            <p class="hidden sm:block text-[9px] text-slate-400 mt-0.5">Anorganik siap jual</p>
                         </div>
-                        <div class="mt-2.5 flex items-baseline gap-1">
-                            <span class="font-mono text-xl font-bold text-slate-900">{{ number_format($sellableStockKg, 1, ',', '.') }}</span>
+                        <div class="mt-1.5 sm:mt-2.5 flex items-baseline gap-1 min-w-0">
+                            <span class="font-mono text-base sm:text-xl font-bold text-slate-900 whitespace-nowrap">{{ number_format($sellableStockKg, 1, ',', '.') }}</span>
                             <span class="text-[11px] text-slate-500 font-medium">kg</span>
                         </div>
-                        <div class="mt-1.5 flex items-center justify-between text-[10px] border-t border-slate-100 pt-1.5">
-                            <span class="text-slate-500">Potensi Kas:</span>
-                            <span class="font-mono font-semibold text-emerald-600">Rp {{ number_format($potentialRevenue ?? 0, 0, ',', '.') }}</span>
+                        <div class="mt-1.5 flex items-center justify-between gap-1 text-[10px] border-t border-slate-100 pt-1.5">
+                            <span class="text-slate-500 truncate">Potensi:</span>
+                            <span class="font-mono font-semibold text-emerald-600 shrink-0 whitespace-nowrap">Rp {{ number_format($potentialRevenue ?? 0, 0, ',', '.') }}</span>
                         </div>
                     </div>
 
                     <!-- KPI 4: Pengolahan Organik -->
-                    <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-2xs relative overflow-hidden transition hover:shadow-xs">
+                    <div class="bg-white border border-slate-200 rounded-xl p-3 sm:p-4 shadow-2xs relative overflow-hidden transition hover:shadow-xs">
                         <div class="absolute top-0 left-0 right-0 h-1 bg-emerald-400"></div>
-                        <div>
-                            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Olahan Organik</span>
-                            <p class="text-[9px] text-slate-400 mt-0.5">Input olah & sisa organik</p>
+                        <div class="min-w-0">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block truncate">Olahan Organik</span>
+                            <p class="hidden sm:block text-[9px] text-slate-400 mt-0.5">Input olah & sisa organik</p>
                         </div>
-                        <div class="mt-2.5 flex items-baseline gap-1">
-                            <span class="font-mono text-xl font-bold text-slate-900">{{ number_format($organicInputKg ?? 0, 1, ',', '.') }}</span>
+                        <div class="mt-1.5 sm:mt-2.5 flex items-baseline gap-1 min-w-0">
+                            <span class="font-mono text-base sm:text-xl font-bold text-slate-900 whitespace-nowrap">{{ number_format($organicInputKg ?? 0, 1, ',', '.') }}</span>
                             <span class="text-[11px] text-slate-500 font-medium">kg</span>
                         </div>
-                        <div class="mt-1.5 flex items-center justify-between text-[10px] border-t border-slate-100 pt-1.5">
-                            <span class="text-slate-500">Hasil / Sisa:</span>
-                            <span class="font-mono font-semibold text-emerald-700">{{ number_format($organicOutputKg ?? 0, 1, ',', '.') }} / {{ number_format($organicStockKg ?? 0, 1, ',', '.') }} kg</span>
+                        <div class="mt-1.5 flex items-center justify-between gap-1 text-[10px] border-t border-slate-100 pt-1.5">
+                            <span class="text-slate-500 truncate">Sisa:</span>
+                            <span class="font-mono font-semibold text-emerald-700 shrink-0 whitespace-nowrap">{{ number_format($organicStockKg ?? 0, 1, ',', '.') }} kg</span>
                         </div>
                     </div>
 
                     <!-- KPI 5: Stok Residu TPA & Diversion Rate -->
-                    <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-2xs relative overflow-hidden transition hover:shadow-xs">
+                    <div class="bg-white border border-slate-200 rounded-xl p-3 sm:p-4 shadow-2xs relative overflow-hidden transition hover:shadow-xs">
                         <div class="absolute top-0 left-0 right-0 h-1 bg-amber-500"></div>
-                        <div>
-                            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Residu & Diversion</span>
-                            <p class="text-[9px] text-slate-400 mt-0.5">Sisa residu & pengalihan TPA</p>
+                        <div class="min-w-0">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block truncate">Residu & Diversion</span>
+                            <p class="hidden sm:block text-[9px] text-slate-400 mt-0.5">Sisa residu & pengalihan TPA</p>
                         </div>
-                        <div class="mt-2.5 flex items-baseline gap-1">
-                            <span class="font-mono text-xl font-bold text-slate-900">{{ number_format($residualStockKg, 1, ',', '.') }}</span>
+                        <div class="mt-1.5 sm:mt-2.5 flex items-baseline gap-1 min-w-0">
+                            <span class="font-mono text-base sm:text-xl font-bold text-slate-900 whitespace-nowrap">{{ number_format($residualStockKg, 1, ',', '.') }}</span>
                             <span class="text-[11px] text-slate-500 font-medium">kg</span>
                         </div>
-                        <div class="mt-1.5 flex items-center justify-between text-[10px] border-t border-slate-100 pt-1.5">
-                            <span class="text-slate-500">Diversion:</span>
-                            <span class="font-mono font-semibold {{ $diversionRate >= 70 ? 'text-indigo-600' : 'text-amber-600' }}">{{ $diversionRate }}%</span>
+                        <div class="mt-1.5 flex items-center justify-between gap-1 text-[10px] border-t border-slate-100 pt-1.5">
+                            <span class="text-slate-500 truncate">Diversion:</span>
+                            <span class="font-mono font-semibold shrink-0 whitespace-nowrap {{ $diversionRate >= 70 ? 'text-indigo-600' : 'text-amber-600' }}">{{ $diversionRate }}%</span>
                         </div>
                     </div>
 
                     <!-- KPI 6: Saldo Kas Sirkular -->
-                    <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-2xs relative overflow-hidden transition hover:shadow-xs">
+                    <div class="bg-white border border-slate-200 rounded-xl p-3 sm:p-4 shadow-2xs relative overflow-hidden transition hover:shadow-xs">
                         <div class="absolute top-0 left-0 right-0 h-1 bg-emerald-600"></div>
-                        <div>
-                            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Saldo Kas Sirkular</span>
-                            <p class="text-[9px] text-slate-400 mt-0.5">Kas operasional aktif TPS</p>
+                        <div class="min-w-0">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block truncate">Saldo Kas</span>
+                            <p class="hidden sm:block text-[9px] text-slate-400 mt-0.5">Kas operasional aktif TPS</p>
                         </div>
-                        <div class="mt-2.5 flex items-baseline gap-1">
+                        <div class="mt-1.5 sm:mt-2.5 flex items-baseline gap-1 min-w-0">
                             <span class="text-[10px] font-semibold text-slate-400">Rp</span>
-                            <span class="font-mono text-xl font-bold text-slate-900">{{ number_format($saldoKas, 0, ',', '.') }}</span>
+                            <span class="font-mono text-base sm:text-xl font-bold text-slate-900 truncate">{{ number_format($saldoKas, 0, ',', '.') }}</span>
                         </div>
-                        <div class="mt-1.5 flex items-center justify-between text-[10px] border-t border-slate-100 pt-1.5">
-                            <span class="text-slate-500">Penjualan:</span>
-                            <span class="font-mono font-semibold text-emerald-600">Rp {{ number_format($salesRevenue, 0, ',', '.') }}</span>
+                        <div class="mt-1.5 flex items-center justify-between gap-1 text-[10px] border-t border-slate-100 pt-1.5">
+                            <span class="text-slate-500 truncate">Jual:</span>
+                            <span class="font-mono font-semibold text-emerald-600 shrink-0 whitespace-nowrap">Rp {{ number_format($salesRevenue, 0, ',', '.') }}</span>
                         </div>
                     </div>
                 </div>
@@ -397,16 +392,16 @@
             @else
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
                     <!-- Chart Kolom Kiri: Tren Timbulan 7 Hari Terakhir -->
-                    <div class="lg:col-span-7 bg-white border border-slate-200 rounded-xl p-5 shadow-2xs">
-                        <div class="flex items-center justify-between mb-4">
-                            <div>
-                                <h3 class="font-bold text-sm text-slate-900 flex items-center gap-2">
+                    <div class="lg:col-span-7 bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-2xs">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                            <div class="min-w-0">
+                                <h3 class="font-bold text-sm text-slate-900 flex flex-wrap items-center gap-2">
                                     <span>Tren Timbulan Sampah Masuk</span>
-                                    <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-100 text-slate-600">7 Hari Terakhir</span>
+                                    <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-100 text-slate-600 whitespace-nowrap">7 Hari Terakhir</span>
                                 </h3>
-                                <p class="text-xs text-slate-500 mt-0.5">Grafik volume bobot sampah masuk harian di TPS Kampus</p>
+                                <p class="hidden sm:block text-xs text-slate-500 mt-0.5">Grafik volume bobot sampah masuk harian di TPS Kampus</p>
                             </div>
-                            <span class="text-[11px] font-mono font-bold text-slate-700 bg-slate-50 px-2.5 py-1 rounded-md border border-slate-200">
+                            <span class="text-[11px] font-mono font-bold text-slate-700 bg-slate-50 px-2.5 py-1 rounded-md border border-slate-200 shrink-0 whitespace-nowrap">
                                 Puncak: {{ number_format($maxTrendWeight, 1, ',', '.') }} kg
                             </span>
                         </div>
@@ -461,13 +456,13 @@
                     <!-- Chart Kolom Kanan -->
                     <div class="lg:col-span-5 space-y-4">
                         <!-- Card Komposisi Sampah -->
-                        <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-2xs">
-                            <div class="flex items-center justify-between mb-3">
+                        <div class="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-2xs">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                                 <div>
                                     <h3 class="font-bold text-sm text-slate-900">Komposisi Sampah Kampus</h3>
-                                    <p class="text-xs text-slate-500 mt-0.5">Proporsi timbulan berdasarkan kategori</p>
+                                    <p class="hidden sm:block text-xs text-slate-500 mt-0.5">Proporsi timbulan berdasarkan kategori</p>
                                 </div>
-                                <span class="text-xs font-mono font-bold text-slate-700">
+                                <span class="text-xs font-mono font-bold text-slate-700 shrink-0 whitespace-nowrap">
                                     {{ number_format($totalCompositionKg, 1, ',', '.') }} kg
                                 </span>
                             </div>
@@ -503,9 +498,9 @@
 
                         <!-- Card Terkelola vs Tidak Terkelola -->
                         <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-2xs">
-                            <div class="flex items-center justify-between mb-2">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                                 <h4 class="font-bold text-xs text-slate-900">Terkelola vs Tidak Terkelola</h4>
-                                <span class="text-[11px] font-mono font-semibold text-teal-700">{{ $managedPct ?? 0 }}% Terkelola</span>
+                                <span class="text-[11px] font-mono font-semibold text-teal-700 shrink-0 whitespace-nowrap">{{ $managedPct ?? 0 }}% Terkelola</span>
                             </div>
                             <div class="w-full h-2.5 rounded-full overflow-hidden bg-slate-100 flex mb-2.5">
                                 @if(($managedKg + $unmanagedKg) > 0)
@@ -515,9 +510,9 @@
                                     <div class="w-full bg-slate-200"></div>
                                 @endif
                             </div>
-                            <div class="flex items-center justify-between text-[11px] text-slate-600">
-                                <span>Terkelola (Jual + Olah): <strong class="font-mono text-teal-700">{{ number_format($managedKg ?? 0, 1, ',', '.') }} kg</strong></span>
-                                <span>Diangkut TPA: <strong class="font-mono text-amber-700">{{ number_format($unmanagedKg ?? 0, 1, ',', '.') }} kg</strong></span>
+                            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600">
+                                <span>Terkelola: <strong class="font-mono text-teal-700 whitespace-nowrap">{{ number_format($managedKg ?? 0, 1, ',', '.') }} kg</strong></span>
+                                <span>Diangkut TPA: <strong class="font-mono text-amber-700 whitespace-nowrap">{{ number_format($unmanagedKg ?? 0, 1, ',', '.') }} kg</strong></span>
                             </div>
                         </div>
 
@@ -566,16 +561,34 @@
             <!-- 2B. Perbandingan Lintas Kampus (Khusus Super Admin / Auditor saat mode Semua Kampus) -->
             @if (in_array($roleMode, ['super_admin', 'auditor'], true) && !$activeCampus && count($campusComparison ?? []) > 0)
                 <div class="bg-white border border-slate-200 rounded-xl shadow-2xs overflow-hidden">
-                    <div class="p-4 border-b border-slate-100 flex items-center justify-between">
-                        <div>
-                            <h3 class="font-bold text-sm text-slate-900">Perbandingan Kinerja Antar Kampus</h3>
-                            <p class="text-xs text-slate-500 mt-0.5">Rekap timbulan, capaian terkelola, sisa stok TPS, dan saldo kas tiap unit kampus</p>
+                    <div class="p-4 border-b border-slate-100 flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <h3 class="font-bold text-sm text-slate-900 truncate">Perbandingan Kinerja Antar Kampus</h3>
+                            <p class="hidden sm:block text-xs text-slate-500 mt-0.5">Rekap timbulan, capaian terkelola, sisa stok TPS, dan saldo kas tiap unit kampus</p>
                         </div>
-                        <a href="{{ route('reports') }}" class="text-xs font-semibold text-emerald-600 hover:text-emerald-700">
-                            Lihat Laporan Lengkap
+                        <a href="{{ route('reports') }}" class="text-xs font-semibold text-emerald-600 hover:text-emerald-700 shrink-0 whitespace-nowrap">
+                            Laporan &rarr;
                         </a>
                     </div>
-                    <div class="overflow-x-auto">
+                    <!-- Mobile Compact List -->
+                    <div class="md:hidden divide-y divide-slate-100">
+                        @foreach ($campusComparison as $row)
+                            <div class="px-4 py-3 flex items-center justify-between gap-3">
+                                <div class="min-w-0 flex-1">
+                                    <p class="text-xs font-bold text-slate-800 truncate">{{ $row['campus_name'] }}</p>
+                                    <p class="text-[11px] text-slate-500 mt-0.5">
+                                        Timbang: <span class="font-mono font-semibold text-slate-700">{{ number_format($row['weighed_kg'], 1, ',', '.') }} kg</span>
+                                        &bull; <span class="font-mono font-semibold text-teal-700">{{ $row['managed_pct'] }}% terkelola</span>
+                                    </p>
+                                </div>
+                                <div class="text-right shrink-0 whitespace-nowrap">
+                                    <span class="block font-mono text-xs font-bold text-slate-900">Rp {{ number_format($row['saldo_kas'], 0, ',', '.') }}</span>
+                                    <span class="block text-[10px] text-slate-400 font-mono">Stok {{ number_format($row['stock_kg'], 1, ',', '.') }} kg</span>
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                    <div class="hidden md:block overflow-x-auto">
                         <table class="min-w-full text-xs">
                             <thead class="bg-slate-50 text-slate-500 uppercase text-[10px] tracking-wider border-b border-slate-200">
                                 <tr>
@@ -623,7 +636,7 @@
                     default => 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6',
                 };
             @endphp
-            <div class="bg-white border border-slate-200 rounded-xl shadow-2xs p-5">
+            <div class="hidden md:block bg-white border border-slate-200 rounded-xl shadow-2xs p-5">
                 <div class="mb-3.5 flex items-center justify-between">
                     <div>
                         <h3 class="font-bold text-sm text-slate-900">Akses Cepat Modul</h3>
@@ -663,14 +676,14 @@
                 <div class="p-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                     <div>
                         <h3 class="font-bold text-sm text-slate-900">Aktivitas Terkini</h3>
-                        <p class="text-xs text-slate-500 mt-0.5">Catatan transaksi dan pergerakan data terbaru sesuai akses Anda</p>
+                        <p class="hidden sm:block text-xs text-slate-500 mt-0.5">Catatan transaksi dan pergerakan data terbaru sesuai akses Anda</p>
                     </div>
 
-                    <div class="flex flex-wrap items-center gap-1 bg-slate-100 p-1 rounded-lg">
+                    <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-lg overflow-x-auto flex-nowrap scrollbar-none">
                         @foreach ($allowedTabs as $tabKey)
                             <button wire:click="setActivityTab('{{ $tabKey }}')"
                                     type="button"
-                                    class="px-2.5 py-1 rounded-md text-xs font-semibold transition {{ $activeActivityTab === $tabKey ? 'bg-white text-slate-900 shadow-2xs' : 'text-slate-600 hover:text-slate-900' }}">
+                                    class="px-3 py-1.5 rounded-md text-xs font-semibold transition shrink-0 whitespace-nowrap min-h-[34px] inline-flex items-center justify-center {{ $activeActivityTab === $tabKey ? 'bg-white text-slate-900 shadow-2xs' : 'text-slate-600 hover:text-slate-900' }}">
                                 {{ $tabLabels[$tabKey] ?? ucfirst($tabKey) }}
                             </button>
                         @endforeach
@@ -681,21 +694,21 @@
                 @if ($activeActivityTab === 'weighing' && in_array('weighing', $allowedTabs, true))
                     <div class="divide-y divide-slate-100">
                         @forelse ($recentSessions as $session)
-                            <div class="p-3.5 flex items-center justify-between hover:bg-slate-50 transition">
-                                <div class="flex items-center gap-3">
+                            <div class="p-3.5 flex items-center justify-between gap-3 hover:bg-slate-50 transition">
+                                <div class="flex items-center gap-3 min-w-0 flex-1">
                                     <div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center font-bold text-xs shrink-0">
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3" />
                                         </svg>
                                     </div>
-                                    <div>
-                                        <p class="text-xs font-semibold text-slate-800">{{ $session->campus->name }} &bull; {{ $session->wasteSource?->name ?? 'TPS Utama' }}</p>
-                                        <p class="text-[11px] text-slate-400">{{ $session->weigh_date->format('d M Y') }} &bull; Petugas: {{ $session->creator?->name }}</p>
+                                    <div class="min-w-0 flex-1">
+                                        <p class="text-xs font-semibold text-slate-800 truncate">{{ $session->campus->name }} &bull; {{ $session->wasteSource?->name ?? 'TPS Utama' }}</p>
+                                        <p class="text-[11px] text-slate-400 truncate">{{ $session->weigh_date->format('d M Y') }}<span class="hidden sm:inline"> &bull; Petugas: {{ $session->creator?->name }}</span></p>
                                     </div>
                                 </div>
-                                <div class="text-right">
+                                <div class="text-right shrink-0 whitespace-nowrap">
                                     <span class="font-mono text-xs font-bold text-slate-900">{{ number_format($session->total_weight, 1, ',', '.') }} kg</span>
-                                    <span class="block text-[10px] text-slate-400">{{ $session->items->count() }} jenis sampah</span>
+                                    <span class="block text-[10px] text-slate-400">{{ $session->items->count() }} jenis</span>
                                 </div>
                             </div>
                         @empty
@@ -703,7 +716,7 @@
                         @endforelse
                     </div>
                     <div class="p-3 bg-slate-50/60 border-t border-slate-100 text-center">
-                        <a href="{{ route('weighing') }}" class="text-xs font-semibold text-emerald-600 hover:text-emerald-700">
+                        <a href="{{ route('weighing') }}" class="inline-flex items-center justify-center text-xs font-semibold text-emerald-600 hover:text-emerald-700">
                             Buka Modul Penimbangan
                         </a>
                     </div>
@@ -713,21 +726,21 @@
                 @if ($activeActivityTab === 'processing' && in_array('processing', $allowedTabs, true))
                     <div class="divide-y divide-slate-100">
                         @forelse ($recentProcessings as $proc)
-                            <div class="p-3.5 flex items-center justify-between hover:bg-slate-50 transition">
-                                <div class="flex items-center gap-3">
+                            <div class="p-3.5 flex items-center justify-between gap-3 hover:bg-slate-50 transition">
+                                <div class="flex items-center gap-3 min-w-0 flex-1">
                                     <div class="w-8 h-8 rounded-lg bg-teal-50 text-teal-700 flex items-center justify-center font-bold text-xs shrink-0">
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
                                         </svg>
                                     </div>
-                                    <div>
-                                        <p class="text-xs font-semibold text-slate-800">{{ $proc->campus->name }} &bull; Jadi: {{ $proc->outputCategory?->name ?? 'Hasil Olah' }}</p>
-                                        <p class="text-[11px] text-slate-400">{{ $proc->process_date->format('d M Y') }} &bull; Petugas: {{ $proc->creator?->name }}</p>
+                                    <div class="min-w-0 flex-1">
+                                        <p class="text-xs font-semibold text-slate-800 truncate">{{ $proc->campus->name }} &bull; {{ $proc->outputCategory?->name ?? 'Hasil Olah' }}</p>
+                                        <p class="text-[11px] text-slate-400 truncate">{{ $proc->process_date->format('d M Y') }}<span class="hidden sm:inline"> &bull; Petugas: {{ $proc->creator?->name }}</span></p>
                                     </div>
                                 </div>
-                                <div class="text-right">
-                                    <span class="font-mono text-xs font-bold text-teal-700">{{ number_format($proc->input_weight_kg, 1, ',', '.') }} kg &rarr; {{ number_format($proc->output_weight_kg, 1, ',', '.') }} kg</span>
-                                    <span class="block text-[10px] text-slate-400">{{ $proc->items->count() }} bahan organik</span>
+                                <div class="text-right shrink-0 whitespace-nowrap">
+                                    <span class="font-mono text-xs font-bold text-teal-700">{{ number_format($proc->output_weight_kg, 1, ',', '.') }} kg</span>
+                                    <span class="block text-[10px] text-slate-400 font-mono">Input {{ number_format($proc->input_weight_kg, 1, ',', '.') }} kg</span>
                                 </div>
                             </div>
                         @empty
@@ -735,7 +748,7 @@
                         @endforelse
                     </div>
                     <div class="p-3 bg-slate-50/60 border-t border-slate-100 text-center">
-                        <a href="{{ route('processing') }}" class="text-xs font-semibold text-teal-600 hover:text-teal-700">
+                        <a href="{{ route('processing') }}" class="inline-flex items-center justify-center text-xs font-semibold text-teal-600 hover:text-teal-700">
                             Buka Modul Pengolahan Organik
                         </a>
                     </div>
@@ -745,21 +758,21 @@
                 @if ($activeActivityTab === 'sales' && in_array('sales', $allowedTabs, true))
                     <div class="divide-y divide-slate-100">
                         @forelse ($recentSales as $sale)
-                            <div class="p-3.5 flex items-center justify-between hover:bg-slate-50 transition">
-                                <div class="flex items-center gap-3">
+                            <div class="p-3.5 flex items-center justify-between gap-3 hover:bg-slate-50 transition">
+                                <div class="flex items-center gap-3 min-w-0 flex-1">
                                     <div class="w-8 h-8 rounded-lg bg-sky-50 text-sky-700 flex items-center justify-center font-bold text-xs shrink-0">
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                                         </svg>
                                     </div>
-                                    <div>
-                                        <p class="text-xs font-semibold text-slate-800">{{ $sale->campus->name }} &bull; {{ $sale->buyer?->name }}</p>
-                                        <p class="text-[11px] text-slate-400">{{ $sale->sale_date->format('d M Y') }} &bull; Pembeli: {{ $sale->buyer?->name }}</p>
+                                    <div class="min-w-0 flex-1">
+                                        <p class="text-xs font-semibold text-slate-800 truncate">{{ $sale->campus->name }} &bull; {{ $sale->buyer?->name }}</p>
+                                        <p class="text-[11px] text-slate-400 truncate">{{ $sale->sale_date->format('d M Y') }}<span class="hidden sm:inline"> &bull; Pembeli: {{ $sale->buyer?->name }}</span></p>
                                     </div>
                                 </div>
-                                <div class="text-right">
+                                <div class="text-right shrink-0 whitespace-nowrap">
                                     <span class="font-mono text-xs font-bold text-emerald-600">+Rp {{ number_format($sale->total_amount, 0, ',', '.') }}</span>
-                                    <span class="block text-[10px] text-slate-400">{{ $sale->items->count() }} jenis anorganik</span>
+                                    <span class="block text-[10px] text-slate-400">{{ $sale->items->count() }} jenis</span>
                                 </div>
                             </div>
                         @empty
@@ -768,7 +781,7 @@
                     </div>
                     @if ($roleMode !== 'keuangan')
                         <div class="p-3 bg-slate-50/60 border-t border-slate-100 text-center">
-                            <a href="{{ route('sales') }}" class="text-xs font-semibold text-sky-600 hover:text-sky-700">
+                            <a href="{{ route('sales') }}" class="inline-flex items-center justify-center text-xs font-semibold text-sky-600 hover:text-sky-700">
                                 Buka Modul Penjualan
                             </a>
                         </div>
@@ -779,24 +792,24 @@
                 @if ($activeActivityTab === 'pickups' && in_array('pickups', $allowedTabs, true))
                     <div class="divide-y divide-slate-100">
                         @forelse ($recentPickups as $pickup)
-                            <div class="p-3.5 flex items-center justify-between hover:bg-slate-50 transition">
-                                <div class="flex items-center gap-3">
+                            <div class="p-3.5 flex items-center justify-between gap-3 hover:bg-slate-50 transition">
+                                <div class="flex items-center gap-3 min-w-0 flex-1">
                                     <div class="w-8 h-8 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center font-bold text-xs shrink-0">
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
                                         </svg>
                                     </div>
-                                    <div>
-                                        <p class="text-xs font-semibold text-slate-800">{{ $pickup->campus->name }} &bull; {{ $pickup->vendor?->name }}</p>
-                                        <p class="text-[11px] text-slate-400">{{ $pickup->pickup_date->format('d M Y') }} &bull; Nopol: {{ $pickup->driver_vehicle ?? '-' }}</p>
+                                    <div class="min-w-0 flex-1">
+                                        <p class="text-xs font-semibold text-slate-800 truncate">{{ $pickup->campus->name }} &bull; {{ $pickup->vendor?->name }}</p>
+                                        <p class="text-[11px] text-slate-400 truncate">{{ $pickup->pickup_date->format('d M Y') }}<span class="hidden sm:inline"> &bull; Nopol: {{ $pickup->driver_vehicle ?? '-' }}</span></p>
                                     </div>
                                 </div>
-                                <div class="text-right">
+                                <div class="text-right shrink-0 whitespace-nowrap">
                                     <span class="font-mono text-xs font-bold text-amber-700">{{ number_format($pickup->volume_kg, 1, ',', '.') }} kg</span>
                                     @if ($canSeePickupCost)
                                         <span class="block text-[10px] text-rose-600 font-mono">-Rp {{ number_format($pickup->total_cost, 0, ',', '.') }}</span>
                                     @else
-                                        <span class="block text-[10px] text-slate-400">{{ $pickup->items->count() }} jenis muatan</span>
+                                        <span class="block text-[10px] text-slate-400">{{ $pickup->items->count() }} jenis</span>
                                     @endif
                                 </div>
                             </div>
@@ -806,7 +819,7 @@
                     </div>
                     @if ($roleMode !== 'keuangan')
                         <div class="p-3 bg-slate-50/60 border-t border-slate-100 text-center">
-                            <a href="{{ route('pickups') }}" class="text-xs font-semibold text-amber-600 hover:text-amber-700">
+                            <a href="{{ route('pickups') }}" class="inline-flex items-center justify-center text-xs font-semibold text-amber-600 hover:text-amber-700">
                                 Buka Modul Pengangkutan
                             </a>
                         </div>
@@ -817,21 +830,21 @@
                 @if ($activeActivityTab === 'expenses' && in_array('expenses', $allowedTabs, true))
                     <div class="divide-y divide-slate-100">
                         @forelse ($recentExpenses as $expense)
-                            <div class="p-3.5 flex items-center justify-between hover:bg-slate-50 transition">
-                                <div class="flex items-center gap-3">
+                            <div class="p-3.5 flex items-center justify-between gap-3 hover:bg-slate-50 transition">
+                                <div class="flex items-center gap-3 min-w-0 flex-1">
                                     <div class="w-8 h-8 rounded-lg bg-rose-50 text-rose-700 flex items-center justify-center font-bold text-xs shrink-0">
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" />
                                         </svg>
                                     </div>
-                                    <div>
-                                        <p class="text-xs font-semibold text-slate-800">{{ $expense->campus->name }} &bull; {{ $expense->category?->name }}</p>
-                                        <p class="text-[11px] text-slate-400">{{ $expense->expense_date->format('d M Y') }} &bull; {{ $expense->description }}</p>
+                                    <div class="min-w-0 flex-1">
+                                        <p class="text-xs font-semibold text-slate-800 truncate">{{ $expense->campus->name }} &bull; {{ $expense->category?->name }}</p>
+                                        <p class="text-[11px] text-slate-400 truncate">{{ $expense->expense_date->format('d M Y') }}<span class="hidden sm:inline"> &bull; {{ $expense->description }}</span></p>
                                     </div>
                                 </div>
-                                <div class="text-right">
+                                <div class="text-right shrink-0 whitespace-nowrap">
                                     <span class="font-mono text-xs font-bold text-rose-600">-Rp {{ number_format($expense->amount, 0, ',', '.') }}</span>
-                                    <span class="block text-[10px] text-slate-400">Operasional TPS</span>
+                                    <span class="block text-[10px] text-slate-400">Operasional</span>
                                 </div>
                             </div>
                         @empty
@@ -839,7 +852,7 @@
                         @endforelse
                     </div>
                     <div class="p-3 bg-slate-50/60 border-t border-slate-100 text-center">
-                        <a href="{{ route('expenses') }}" class="text-xs font-semibold text-rose-600 hover:text-rose-700">
+                        <a href="{{ route('expenses') }}" class="inline-flex items-center justify-center text-xs font-semibold text-rose-600 hover:text-rose-700">
                             Buka Modul Pengeluaran
                         </a>
                     </div>

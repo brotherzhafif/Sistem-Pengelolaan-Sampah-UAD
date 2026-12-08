@@ -2,7 +2,7 @@
     @auth
         <a
             href="{{ url('/dashboard') }}"
-            class="btn btn-primary btn-sm text-white font-semibold shadow-md shadow-primary/20 hover:scale-105 transition duration-200"
+            class="btn btn-primary btn-sm text-white font-semibold shadow-md shadow-primary/20 hover:scale-105 transition duration-200 min-h-[40px] inline-flex items-center justify-center px-3.5"
             wire:navigate
         >
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -13,7 +13,7 @@
     @else
         <a
             href="{{ route('login') }}"
-            class="btn btn-primary btn-sm text-white font-semibold shadow-md shadow-primary/20 hover:scale-105 transition duration-200 min-h-[44px] inline-flex items-center px-4"
+            class="btn btn-primary btn-sm text-white font-semibold shadow-md shadow-primary/20 hover:scale-105 transition duration-200 min-h-[40px] inline-flex items-center justify-center px-4"
             wire:navigate
         >
             Masuk

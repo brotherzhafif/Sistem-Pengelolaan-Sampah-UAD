@@ -26,6 +26,13 @@ class Index extends Component
     public string $filterSumber = ''; // '', 'penjualan', 'pengangkutan', 'operasional', 'saldo_awal'
     public int $perPage = 10;
 
+    public function updatingActiveTab(): void { $this->resetPage(); }
+    public function updatingSelectedCampusId(): void { $this->resetPage(); }
+    public function updatingFilterDateFrom(): void { $this->resetPage(); }
+    public function updatingFilterDateTo(): void { $this->resetPage(); }
+    public function updatingFilterJenis(): void { $this->resetPage(); }
+    public function updatingFilterSumber(): void { $this->resetPage(); }
+
     public function updatingPerPage(): void
     {
         $this->resetPage();

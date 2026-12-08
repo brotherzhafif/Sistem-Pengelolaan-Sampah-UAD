@@ -68,7 +68,7 @@ new #[Layout('layouts.guest')] class extends Component
 
         <!-- Password -->
         <div class="form-control">
-            <div class="flex justify-between items-center">
+            <div class="flex flex-wrap justify-between items-center gap-2">
                 <label class="label" for="password">
                     <span class="label-text font-semibold text-neutral">Kata Sandi</span>
                 </label>
@@ -107,7 +107,7 @@ new #[Layout('layouts.guest')] class extends Component
 
         <!-- Submit Button -->
         <div class="pt-2">
-            <button type="submit" class="btn btn-primary w-full shadow-lg shadow-primary/25 hover:shadow-primary/40 text-white font-bold transition duration-200 flex items-center justify-center gap-2">
+            <button type="submit" class="btn btn-primary w-full shadow-lg shadow-primary/25 hover:shadow-primary/40 text-white font-bold transition duration-200 inline-flex items-center justify-center gap-2 min-h-[44px]">
                 <span wire:loading.remove wire:target="login">Masuk ke Akun</span>
                 <span wire:loading wire:target="login" class="loading loading-spinner loading-sm"></span>
                 <svg wire:loading.remove wire:target="login" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

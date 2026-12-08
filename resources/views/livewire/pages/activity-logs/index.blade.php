@@ -9,13 +9,13 @@
     <x-slot name="header">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div>
-                <h2 class="font-bold text-xl text-slate-900 tracking-tight flex items-center gap-2">
+                <h2 class="font-bold text-lg sm:text-xl text-slate-900 tracking-tight flex flex-wrap items-center gap-2">
                     <span>Log Aktivitas Sistem</span>
                     <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-700 border border-slate-200 uppercase tracking-wider">
                         Audit Trail
                     </span>
                 </h2>
-                <p class="text-xs text-slate-500 mt-0.5">
+                <p class="hidden sm:block text-xs text-slate-500 mt-0.5">
                     @if($isSuperAdmin)
                         Rekam jejak seluruh aksi penambahan, perubahan, dan penghapusan data di semua unit kampus UAD.
                     @else
@@ -23,7 +23,7 @@
                     @endif
                 </p>
             </div>
-            <div class="flex items-center gap-2 shrink-0">
+            <div class="hidden sm:flex items-center gap-2 shrink-0">
                 <span class="text-xs text-slate-500 bg-white border border-slate-200 px-3 py-1.5 rounded-lg shadow-2xs font-medium">
                     {{ $isSuperAdmin ? 'Cakupan: Seluruh Kampus' : 'Cakupan: ' . ($userCampus?->name ?? 'Kampus Terdaftar') }}
                 </span>
@@ -31,71 +31,71 @@
         </div>
     </x-slot>
 
-    <div class="py-6">
+    <div class="py-5 sm:py-6">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
 
             <!-- 1. KPI Metric Summary Cards -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
                 <!-- Total Log -->
-                <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm relative overflow-hidden">
+                <div class="bg-white border border-slate-200 rounded-xl p-3.5 sm:p-4 shadow-sm relative overflow-hidden">
                     <div class="absolute top-0 left-0 right-0 h-1 bg-slate-400"></div>
-                    <div class="flex items-center justify-between">
+                    <div class="flex items-center justify-between gap-1">
                         <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Total Aktivitas</span>
-                        <div class="w-7 h-7 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center">
+                        <div class="w-7 h-7 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center shrink-0">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
                             </svg>
                         </div>
                     </div>
-                    <div class="mt-2.5 flex items-baseline gap-1">
-                        <span class="font-mono text-2xl font-bold text-slate-900">{{ number_format($totalLogs, 0, ',', '.') }}</span>
-                        <span class="text-xs text-slate-400">catatan</span>
+                    <div class="mt-2 flex items-baseline gap-1">
+                        <span class="font-mono text-xl sm:text-2xl font-bold text-slate-900">{{ number_format($totalLogs, 0, ',', '.') }}</span>
+                        <span class="text-[11px] sm:text-xs text-slate-400">catatan</span>
                     </div>
-                    <p class="text-[11px] text-slate-500 mt-1">Total riwayat audit terdata</p>
+                    <p class="hidden sm:block text-[11px] text-slate-500 mt-1">Total riwayat audit terdata</p>
                 </div>
 
                 <!-- Create Actions -->
-                <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm relative overflow-hidden">
+                <div class="bg-white border border-slate-200 rounded-xl p-3.5 sm:p-4 shadow-sm relative overflow-hidden">
                     <div class="absolute top-0 left-0 right-0 h-1 bg-emerald-500"></div>
-                    <div class="flex items-center justify-between">
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-600">Aksi Penambahan</span>
-                        <div class="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                    <div class="flex items-center justify-between gap-1">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-600">Penambahan</span>
+                        <div class="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
                             </svg>
                         </div>
                     </div>
-                    <div class="mt-2.5 flex items-baseline gap-1">
-                        <span class="font-mono text-2xl font-bold text-slate-900">{{ number_format($totalCreate, 0, ',', '.') }}</span>
-                        <span class="text-xs text-slate-400">entri baru</span>
+                    <div class="mt-2 flex items-baseline gap-1">
+                        <span class="font-mono text-xl sm:text-2xl font-bold text-slate-900">{{ number_format($totalCreate, 0, ',', '.') }}</span>
+                        <span class="text-[11px] sm:text-xs text-slate-400">entri</span>
                     </div>
-                    <p class="text-[11px] text-slate-500 mt-1">Transaksi / data yang dibuat</p>
+                    <p class="hidden sm:block text-[11px] text-slate-500 mt-1">Transaksi / data yang dibuat</p>
                 </div>
 
                 <!-- Update Actions -->
-                <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm relative overflow-hidden">
+                <div class="bg-white border border-slate-200 rounded-xl p-3.5 sm:p-4 shadow-sm relative overflow-hidden">
                     <div class="absolute top-0 left-0 right-0 h-1 bg-amber-500"></div>
-                    <div class="flex items-center justify-between">
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-amber-600">Aksi Perubahan</span>
-                        <div class="w-7 h-7 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center">
+                    <div class="flex items-center justify-between gap-1">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-amber-600">Perubahan</span>
+                        <div class="w-7 h-7 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
                             </svg>
                         </div>
                     </div>
-                    <div class="mt-2.5 flex items-baseline gap-1">
-                        <span class="font-mono text-2xl font-bold text-slate-900">{{ number_format($totalUpdate, 0, ',', '.') }}</span>
-                        <span class="text-xs text-slate-400">perubahan</span>
+                    <div class="mt-2 flex items-baseline gap-1">
+                        <span class="font-mono text-xl sm:text-2xl font-bold text-slate-900">{{ number_format($totalUpdate, 0, ',', '.') }}</span>
+                        <span class="text-[11px] sm:text-xs text-slate-400">ubah</span>
                     </div>
-                    <p class="text-[11px] text-slate-500 mt-1">Pembaruan data & konfigurasi</p>
+                    <p class="hidden sm:block text-[11px] text-slate-500 mt-1">Pembaruan data & konfigurasi</p>
                 </div>
 
                 <!-- Delete Actions -->
-                <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm relative overflow-hidden">
+                <div class="bg-white border border-slate-200 rounded-xl p-3.5 sm:p-4 shadow-sm relative overflow-hidden">
                     <div class="absolute top-0 left-0 right-0 h-1 bg-rose-500"></div>
-                    <div class="flex items-center justify-between">
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-rose-600">Aksi Penghapusan</span>
-                        <div class="w-7 h-7 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center">
+                    <div class="flex items-center justify-between gap-1">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-rose-600">Penghapusan</span>
+                        <div class="w-7 h-7 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
                             </svg>
@@ -184,22 +184,22 @@
                 </div>
 
                 <!-- Date Range Row -->
-                <div class="flex flex-wrap items-center gap-3 pt-2 border-t border-slate-100 text-xs text-slate-600">
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Rentang Waktu:</span>
-                    <div class="flex items-center gap-2">
-                        <input wire:model.live="filterDateFrom" type="date" class="py-1 px-2.5 text-xs border border-slate-200 rounded-lg focus:ring-1 focus:ring-emerald-500 bg-white">
-                        <span class="text-slate-400">s/d</span>
-                        <input wire:model.live="filterDateTo" type="date" class="py-1 px-2.5 text-xs border border-slate-200 rounded-lg focus:ring-1 focus:ring-emerald-500 bg-white">
+                <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 pt-2 border-t border-slate-100 text-xs text-slate-600">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 shrink-0">Rentang Waktu:</span>
+                    <div class="grid grid-cols-2 sm:flex sm:items-center gap-2 w-full sm:w-auto">
+                        <input wire:model.live="filterDateFrom" type="date" class="w-full sm:w-auto py-1.5 sm:py-1 px-2.5 text-xs border border-slate-200 rounded-lg focus:ring-1 focus:ring-emerald-500 bg-white">
+                        <span class="hidden sm:inline text-slate-400">s/d</span>
+                        <input wire:model.live="filterDateTo" type="date" class="w-full sm:w-auto py-1.5 sm:py-1 px-2.5 text-xs border border-slate-200 rounded-lg focus:ring-1 focus:ring-emerald-500 bg-white">
                     </div>
                 </div>
             </div>
 
             <!-- 3. Activity Logs Table Card -->
             <div class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
-                <div class="px-5 py-3.5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                <div class="px-4 sm:px-5 py-3.5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
                     <div class="flex items-center gap-2">
                         <h3 class="text-xs font-bold text-slate-800 uppercase tracking-wider">Log Aktivitas Sistem</h3>
-                        <span class="text-xs text-slate-400">({{ $logs->total() }} Log Terdata)</span>
+                        <span class="text-xs text-slate-400">({{ $logs->total() }})</span>
                     </div>
                     <div class="flex items-center gap-2">
                         <label class="text-[11px] font-medium text-slate-500">Tampilkan:</label>
@@ -211,8 +211,59 @@
                     </div>
                 </div>
 
-                <div class="overflow-x-auto overflow-y-auto max-h-[540px] sidebar-scroll">
-                    <table class="w-full text-left text-xs table-auto">
+                {{-- Mobile Simplified List --}}
+                <div class="md:hidden divide-y divide-slate-100">
+                    @forelse($logs as $log)
+                        @php
+                            $logPayload = [
+                                'id' => $log->id,
+                                'module' => $log->module,
+                                'action' => $log->action,
+                                'description' => $log->description,
+                                'user' => $log->user?->name ?? 'Sistem / Anonim',
+                                'campus' => $log->campus?->name ?? 'Pusat / Global',
+                                'time' => $log->created_at->format('d F Y, H:i:s') . ' WIB',
+                                'ip' => $log->ip_address ?? '-',
+                                'user_agent' => $log->user_agent ?? '-',
+                                'properties' => $log->properties,
+                            ];
+                        @endphp
+                        <div class="px-4 py-3 flex items-center justify-between gap-3">
+                            <div class="min-w-0 flex-1">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold uppercase
+                                        {{ $log->action === 'create' ? 'bg-emerald-100 text-emerald-800' : ($log->action === 'update' ? 'bg-amber-100 text-amber-800' : ($log->action === 'delete' ? 'bg-rose-100 text-rose-800' : 'bg-slate-100 text-slate-700')) }}">
+                                        {{ $log->action }}
+                                    </span>
+                                    <span class="font-semibold text-xs text-slate-900 truncate capitalize">{{ str_replace('_', ' ', $log->module) }}</span>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-1 text-xs text-slate-500">
+                                    <span class="truncate">{{ $log->user?->name ?? 'Sistem' }}</span>
+                                    <span>&bull;</span>
+                                    <span class="font-mono text-[11px]">{{ $log->created_at->format('d/m H:i') }}</span>
+                                </div>
+                            </div>
+                            <button @click="activeLog = {{ json_encode($logPayload) }}; detailModal = true"
+                                    type="button"
+                                    title="Lihat Detail Log"
+                                    aria-label="Lihat Detail Log"
+                                    class="w-9 h-9 inline-flex items-center justify-center rounded-xl text-slate-500 hover:text-emerald-700 bg-slate-50 hover:bg-emerald-50 border border-slate-200 transition cursor-pointer shrink-0">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                </svg>
+                            </button>
+                        </div>
+                    @empty
+                        <div class="px-4 py-10 text-center text-xs text-slate-400">
+                            Tidak ada log aktivitas yang cocok.
+                        </div>
+                    @endforelse
+                </div>
+
+                {{-- Desktop Table --}}
+                <div class="hidden md:block overflow-x-auto overflow-y-auto max-h-[540px] sidebar-scroll">
+                    <table class="w-full min-w-[760px] text-left text-xs table-auto">
                         <thead class="sticky top-0 z-10 bg-slate-50/95 backdrop-blur-[2px] shadow-xs text-slate-500 font-semibold uppercase tracking-wider text-[11px] border-b border-slate-200">
                             <tr>
                                 <th class="py-3 px-4 w-40">Waktu (WIB)</th>
@@ -358,7 +409,7 @@
                 <!-- Pagination Footer -->
                 @if($logs->hasPages())
                     <div class="p-4 border-t border-slate-100 bg-slate-50/50">
-                        {{ $logs->links() }}
+                        {{ $logs->links(data: ['scrollTo' => false]) }}
                     </div>
                 @endif
             </div>
@@ -366,50 +417,34 @@
         </div>
     </div>
 
-    <!-- 4. Payload Detail Modal (AlpineJS) -->
-    <div x-show="detailModal" 
-         x-cloak 
-         class="fixed inset-0 z-50 overflow-y-auto" 
-         aria-labelledby="modal-title" 
-         role="dialog" 
-         aria-modal="true">
-        <div class="flex items-center justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+    <!-- 4. Payload Detail Modal (AlpineJS, Teleported to Body) -->
+    <template x-teleport="body">
+        <div x-show="detailModal" 
+             x-cloak 
+             @click.self="detailModal = false"
+             @keydown.escape.window="detailModal = false"
+             class="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs" 
+             aria-labelledby="modal-title" 
+             role="dialog" 
+             aria-modal="true">
             <div x-show="detailModal" 
-                 x-transition:enter="ease-out duration-300" 
-                 x-transition:enter-start="opacity-0" 
-                 x-transition:enter-end="opacity-100" 
-                 x-transition:leave="ease-in duration-200" 
-                 x-transition:leave-start="opacity-100" 
-                 x-transition:leave-end="opacity-0" 
-                 class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs transition-opacity" 
-                 @click="detailModal = false"></div>
-
-            <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
-
-            <div x-show="detailModal" 
-                 x-transition:enter="ease-out duration-300" 
-                 x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95" 
-                 x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100" 
-                 x-transition:leave="ease-in duration-200" 
-                 x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100" 
-                 x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95" 
-                 class="inline-block align-bottom bg-white rounded-2xl text-left overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:align-middle sm:max-w-2xl sm:w-full border border-slate-200">
+                 class="bg-white rounded-2xl text-left shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden border border-slate-200">
                 
                 <!-- Modal Header -->
-                <div class="px-5 py-4 bg-slate-50 border-b border-slate-100 flex items-center justify-between">
+                <div class="px-5 py-4 bg-slate-50 border-b border-slate-100 flex items-center justify-between shrink-0">
                     <div>
                         <h3 class="text-sm font-bold text-slate-900">Rincian Data Log Audit</h3>
-                        <p class="text-xs text-slate-400 mt-0.5">Payload teknis yang dicatat saat transaksi dieksekusi</p>
+                        <p class="text-xs text-slate-400 mt-0.5">Detail aktivitas dan payload teknis saat transaksi dieksekusi</p>
                     </div>
-                    <button @click="detailModal = false" type="button" class="text-slate-400 hover:text-slate-600 transition p-1 rounded-lg hover:bg-slate-200/50">
+                    <button @click="detailModal = false" type="button" class="text-slate-400 hover:text-slate-600 transition p-1.5 rounded-lg hover:bg-slate-200/50 cursor-pointer">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                     </button>
                 </div>
 
                 <!-- Modal Body -->
-                <div class="p-5 space-y-4">
+                <div class="p-5 space-y-4 overflow-y-auto flex-1">
                     <!-- Meta Grid -->
-                    <div class="grid grid-cols-2 gap-3 text-xs bg-slate-50/80 p-3.5 rounded-xl border border-slate-100">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-slate-50/80 p-3.5 rounded-xl border border-slate-100">
                         <div>
                             <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Pengguna:</span>
                             <span class="block font-semibold text-slate-800" x-text="activeLog?.user"></span>
@@ -435,10 +470,12 @@
                     </div>
 
                     <!-- JSON Properties Payload -->
-                    <div>
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Data Payload (JSON Format):</span>
-                        <pre class="bg-slate-900 text-emerald-400 p-4 rounded-xl text-xs font-mono overflow-x-auto max-h-60 leading-relaxed border border-slate-800" x-text="JSON.stringify(activeLog?.properties, null, 2)"></pre>
-                    </div>
+                    <template x-if="activeLog && activeLog.properties">
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Data Payload (JSON Format):</span>
+                            <pre class="bg-slate-900 text-emerald-400 p-3.5 sm:p-4 rounded-xl text-xs font-mono overflow-x-auto max-h-60 leading-relaxed border border-slate-800" x-text="JSON.stringify(activeLog?.properties, null, 2)"></pre>
+                        </div>
+                    </template>
 
                     <!-- User Agent -->
                     <div>
@@ -448,13 +485,13 @@
                 </div>
 
                 <!-- Modal Footer -->
-                <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex justify-end">
-                    <button @click="detailModal = false" type="button" class="px-4 py-2 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-xl transition cursor-pointer">
+                <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex justify-end shrink-0">
+                    <button @click="detailModal = false" type="button" class="w-full sm:w-auto inline-flex items-center justify-center px-4 py-2.5 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-xl transition cursor-pointer min-h-[40px]">
                         Tutup
                     </button>
                 </div>
             </div>
         </div>
-    </div>
+    </template>
 
 </div>

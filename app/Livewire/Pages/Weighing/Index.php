@@ -23,6 +23,10 @@ class Index extends Component
     public string $filterDateTo = '';
     public int $perPage = 10;
 
+    public function updatingSelectedCampusId(): void { $this->resetPage(); }
+    public function updatingFilterDateFrom(): void { $this->resetPage(); }
+    public function updatingFilterDateTo(): void { $this->resetPage(); }
+
     public function updatingPerPage(): void
     {
         $this->resetPage();

@@ -7,85 +7,86 @@
 @open-sales-modal.window="showModal = true"
 @open-edit-sales-modal.window="showEditModal = true">
     <x-slot name="header">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-            <div>
-                <h2 class="font-bold text-xl text-slate-900 tracking-tight">Penjualan Sampah Terpilah</h2>
-                <p class="text-xs text-slate-500 mt-0.5">Pencatatan transaksi penjualan ke pengepul dan penerimaan kredit kas kampus</p>
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-3">
+            <div class="min-w-0">
+                <h2 class="font-bold text-base sm:text-xl text-slate-900 tracking-tight truncate">Penjualan Sampah Terpilah</h2>
+                <p class="hidden sm:block text-xs text-slate-500 mt-0.5">Pencatatan transaksi penjualan ke pengepul dan penerimaan kredit kas kampus</p>
+            </div>
         </div>
     </x-slot>
 
-    <div class="py-6">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
-            <!-- Metric Cards (Clean Dribbble style matching dashboard) -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+    <div class="py-4 sm:py-6">
+        <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 space-y-4 sm:space-y-5">
+            <!-- Metric Cards -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-4">
                 <!-- Total Pendapatan Penjualan -->
-                <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm relative overflow-hidden">
+                <div class="bg-white border border-slate-200 rounded-xl p-3.5 sm:p-5 shadow-sm relative overflow-hidden">
                     <div class="absolute top-0 left-0 right-0 h-1 bg-sky-500"></div>
-                    <div class="flex items-center justify-between">
-                        <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Total Pendapatan Terdata</span>
-                        <div class="w-7 h-7 rounded-md bg-sky-50 text-sky-600 flex items-center justify-center">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-500 truncate">Pendapatan</span>
+                        <div class="w-7 h-7 rounded-md bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                             </svg>
                         </div>
                     </div>
-                    <div class="mt-3 flex items-baseline gap-1.5">
-                        <span class="text-xs text-slate-400 font-medium">Rp</span>
-                        <span class="font-mono text-2xl font-bold text-sky-600">{{ number_format($totalRevenue, 0, ',', '.') }}</span>
+                    <div class="mt-2 sm:mt-3 flex items-baseline gap-1 min-w-0">
+                        <span class="text-[10px] sm:text-xs text-slate-400 font-medium">Rp</span>
+                        <span class="font-mono text-base sm:text-xl lg:text-2xl font-bold text-sky-600 truncate">{{ number_format($totalRevenue, 0, ',', '.') }}</span>
                     </div>
-                    <p class="text-[11px] text-slate-400 mt-1">Kredit kas masuk per filter aktif</p>
+                    <p class="hidden sm:block text-[11px] text-slate-400 mt-1">Kredit kas masuk per filter aktif</p>
                 </div>
 
                 <!-- Total Berat Terjual -->
-                <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm relative overflow-hidden">
+                <div class="bg-white border border-slate-200 rounded-xl p-3.5 sm:p-5 shadow-sm relative overflow-hidden">
                     <div class="absolute top-0 left-0 right-0 h-1 bg-emerald-500"></div>
-                    <div class="flex items-center justify-between">
-                        <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Total Berat Terjual</span>
-                        <div class="w-7 h-7 rounded-md bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-500 truncate">Berat Terjual</span>
+                        <div class="w-7 h-7 rounded-md bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3" />
                             </svg>
                         </div>
                     </div>
-                    <div class="mt-3 flex items-baseline gap-1.5">
-                        <span class="font-mono text-2xl font-bold text-slate-900">{{ number_format($totalSoldFiltered, 1) }}</span>
-                        <span class="text-xs text-slate-500 font-medium">kg</span>
+                    <div class="mt-2 sm:mt-3 flex items-baseline gap-1 min-w-0">
+                        <span class="font-mono text-lg sm:text-xl lg:text-2xl font-bold text-slate-900 whitespace-nowrap">{{ number_format($totalSoldFiltered, 1, ',', '.') }}</span>
+                        <span class="text-[11px] sm:text-xs text-slate-500 font-medium">kg</span>
                     </div>
-                    <p class="text-[11px] text-slate-400 mt-1">Diserap oleh mitra pembeli/pengepul</p>
+                    <p class="hidden sm:block text-[11px] text-slate-400 mt-1">Diserap oleh mitra pembeli/pengepul</p>
                 </div>
 
                 <!-- Sisa Stok Terpilah -->
-                <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm relative overflow-hidden">
+                <div class="col-span-2 sm:col-span-1 bg-white border border-slate-200 rounded-xl p-3.5 sm:p-5 shadow-sm relative overflow-hidden">
                     <div class="absolute top-0 left-0 right-0 h-1 bg-amber-500"></div>
-                    <div class="flex items-center justify-between">
-                        <div>
-                            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Sisa Stok Terpilah</span>
-                            <p class="text-[10px] text-slate-400 mt-0.5">Akumulasi sampah bernilai jual belum terjual</p>
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <span class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-500 block truncate">Sisa Stok Terpilah</span>
+                            <p class="hidden sm:block text-[10px] text-slate-400 mt-0.5">Akumulasi sampah bernilai jual belum terjual</p>
                         </div>
-                        <div class="w-7 h-7 rounded-md bg-amber-50 text-amber-600 flex items-center justify-center">
+                        <div class="w-7 h-7 rounded-md bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
                             </svg>
                         </div>
                     </div>
-                    <div class="mt-3 flex items-baseline gap-1.5">
-                        <span class="font-mono text-2xl font-bold text-amber-600">{{ number_format($stockSummary['sellable_stock_kg'], 1) }}</span>
-                        <span class="text-xs text-slate-500 font-medium">kg</span>
+                    <div class="mt-2 sm:mt-3 flex items-baseline gap-1 min-w-0">
+                        <span class="font-mono text-lg sm:text-xl lg:text-2xl font-bold text-amber-600 whitespace-nowrap">{{ number_format($stockSummary['sellable_stock_kg'], 1, ',', '.') }}</span>
+                        <span class="text-[11px] sm:text-xs text-slate-500 font-medium">kg</span>
                     </div>
-                    <div class="mt-2 flex items-center justify-between text-[11px] border-t border-slate-100 pt-2">
-                        <span class="text-slate-500">Potensi Pendapatan:</span>
-                        <span class="font-mono font-semibold text-emerald-600">Rp {{ number_format($stockSummary['potential_revenue'] ?? 0, 0, ',', '.') }}</span>
+                    <div class="mt-1.5 sm:mt-2 flex items-center justify-between gap-1 text-[10px] sm:text-[11px] border-t border-slate-100 pt-1.5">
+                        <span class="text-slate-500 truncate">Potensi:</span>
+                        <span class="font-mono font-semibold text-emerald-600 shrink-0 whitespace-nowrap">Rp {{ number_format($stockSummary['potential_revenue'] ?? 0, 0, ',', '.') }}</span>
                     </div>
                 </div>
             </div>
 
             <!-- Filter & Action Toolbar -->
             <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3">
-                <div class="flex flex-wrap items-center gap-3">
+                <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5 sm:gap-3 w-full md:w-auto">
                     @if ($isSuperAdmin)
-                        <div class="flex items-center gap-2">
-                            <label class="text-xs font-medium text-slate-500">Kampus:</label>
-                            <select wire:model.live="selectedCampusId" class="text-xs font-medium border-slate-200 rounded-lg px-2.5 py-1.5 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
+                        <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 w-full sm:w-auto">
+                            <label class="text-[11px] sm:text-xs font-medium text-slate-500 shrink-0">Kampus:</label>
+                            <select wire:model.live="selectedCampusId" class="w-full sm:w-auto text-xs font-medium border-slate-200 rounded-lg px-2.5 py-2 sm:py-1.5 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
                                 <option value="">Semua Kampus</option>
                                 @foreach ($campuses as $c)
                                     <option value="{{ $c->id }}">{{ $c->name }}</option>
@@ -94,20 +95,23 @@
                         </div>
                     @endif
 
-                    <div class="flex flex-wrap items-center gap-2">
-                        <label class="text-xs font-medium text-slate-500">Rentang:</label>
-                        <input type="date" wire:model.live="filterDateFrom" class="text-xs border-slate-200 rounded-lg px-2.5 py-1.5 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
-                        <span class="text-xs text-slate-400">s/d</span>
-                        <input type="date" wire:model.live="filterDateTo" class="text-xs border-slate-200 rounded-lg px-2.5 py-1.5 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
+                    <div class="w-full sm:w-auto">
+                        <span class="block sm:hidden text-[11px] font-medium text-slate-500 mb-1">Rentang Tanggal:</span>
+                        <div class="grid grid-cols-2 sm:flex sm:items-center gap-2">
+                            <label class="hidden sm:inline text-xs font-medium text-slate-500 shrink-0">Rentang:</label>
+                            <input type="date" wire:model.live="filterDateFrom" aria-label="Tanggal Dari" class="w-full sm:w-auto text-xs border-slate-200 rounded-lg px-2.5 py-2 sm:py-1.5 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
+                            <span class="hidden sm:inline text-xs text-slate-400">s/d</span>
+                            <input type="date" wire:model.live="filterDateTo" aria-label="Tanggal Sampai" class="w-full sm:w-auto text-xs border-slate-200 rounded-lg px-2.5 py-2 sm:py-1.5 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
+                        </div>
                     </div>
                 </div>
 
                 @if ($canCreate)
-                    <div class="flex items-center gap-2 w-full md:w-auto">
+                    <div class="w-full md:w-auto shrink-0">
                         <button wire:click="openCreateModal"
                                 type="button"
                                 class="w-full md:w-auto inline-flex items-center justify-center gap-2 px-4 py-2 min-h-[40px] rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm shadow-emerald-600/20 transition active:scale-95 cursor-pointer">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
                             </svg>
                             <span>Catat Penjualan</span>
@@ -119,7 +123,7 @@
             <!-- Sales History Table -->
             <div class="relative bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden" id="sales-table-container">
                 <!-- Independent Table Loading State Indicator -->
-                <div wire:loading wire:target="previousPage, nextPage, gotoPage, setPage, filterDateFrom, filterDateTo, selectedCampusId" 
+                <div wire:loading wire:target="previousPage, nextPage, gotoPage, setPage, filterDateFrom, filterDateTo, selectedCampusId, perPage" 
                      class="absolute inset-0 bg-white/70 backdrop-blur-[1px] z-20 flex items-center justify-center transition-all duration-150">
                     <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900/90 text-white text-xs font-semibold shadow-lg border border-slate-800">
                         <svg class="animate-spin w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24">
@@ -130,10 +134,10 @@
                     </div>
                 </div>
 
-                <div class="px-5 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
-                    <div class="flex items-center gap-2">
-                        <h3 class="text-sm font-bold text-slate-800">Riwayat Penjualan Sampah</h3>
-                        <span class="text-xs text-slate-400">({{ $sales->total() }} Transaksi Terdata)</span>
+                <div class="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex flex-wrap items-center gap-2 min-w-0">
+                        <h3 class="text-sm font-bold text-slate-800">Riwayat Penjualan</h3>
+                        <span class="text-xs text-slate-400">({{ $sales->total() }} Transaksi)</span>
                     </div>
                     <div class="flex items-center gap-2">
                         <label class="text-[11px] font-medium text-slate-500">Tampilkan:</label>
@@ -145,34 +149,33 @@
                     </div>
                 </div>
 
-                <!-- Mobile Card List (Smartphone) -->
+                <!-- Mobile Simplified List (Smartphone) -->
                 <div class="md:hidden divide-y divide-slate-100">
                     @forelse ($sales as $sale)
-                        <div class="p-4 space-y-2.5">
-                            <div class="flex items-start justify-between gap-2">
-                                <div class="min-w-0">
-                                    <span class="inline-block px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-100 text-slate-700 mb-1">
-                                        {{ $sale->campus->name }}
-                                    </span>
-                                    <div class="text-xs font-bold text-slate-900">{{ $sale->buyer->name }}</div>
-                                    <div class="text-[11px] text-slate-400 mt-0.5">
-                                        {{ $sale->sale_date->translatedFormat('d M Y') }} &bull; {{ $sale->items->count() }} Jenis
-                                    </div>
-                                </div>
-                                <div class="text-right shrink-0">
-                                    <div class="font-mono font-bold text-sm text-emerald-600">Rp {{ number_format($sale->total_amount, 0, ',', '.') }}</div>
-                                    <div class="font-mono text-xs font-semibold text-slate-700 mt-0.5">{{ number_format($sale->total_weight, 1) }} kg</div>
-                                </div>
-                            </div>
-                            <div class="flex items-center justify-between pt-1.5 border-t border-slate-100">
-                                <span class="text-[11px] text-slate-500 truncate">Petugas: {{ $sale->creator?->name ?? 'Sistem' }}</span>
-                                <div class="flex items-center gap-1">
-                                    <button wire:click="viewSale({{ $sale->id }})" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100">Detail</button>
-                                    @if ($canCreate)
-                                        <button @click="showEditModal = true; $wire.openEditModal({{ $sale->id }})" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-amber-700 bg-amber-50 hover:bg-amber-100">Edit</button>
-                                        <button @click="deleteModal = true; $wire.confirmDelete({{ $sale->id }})" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100">Hapus</button>
+                        <div class="px-4 py-3 flex items-center justify-between gap-3">
+                            <div class="min-w-0 flex-1">
+                                <p class="text-sm font-semibold text-slate-900 truncate">{{ $sale->buyer->name }}</p>
+                                <p class="text-[11px] text-slate-500 mt-0.5 truncate">
+                                    {{ $sale->sale_date->translatedFormat('d M Y') }}
+                                    @if ($isSuperAdmin)
+                                        &bull; {{ $sale->campus->name }}
                                     @endif
+                                </p>
+                            </div>
+                            <div class="shrink-0 flex items-center gap-2.5">
+                                <div class="text-right whitespace-nowrap">
+                                    <span class="font-mono text-xs font-bold text-emerald-600 block">Rp {{ number_format($sale->total_amount, 0, ',', '.') }}</span>
+                                    <span class="font-mono text-[10px] text-slate-500 block">{{ number_format($sale->total_weight, 1, ',', '.') }} kg</span>
                                 </div>
+                                <button wire:click="viewSale({{ $sale->id }})"
+                                        type="button"
+                                        aria-label="Lihat detail penjualan"
+                                        class="w-10 h-10 inline-flex items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-600 hover:text-emerald-600 hover:bg-emerald-50 transition cursor-pointer">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                    </svg>
+                                </button>
                             </div>
                         </div>
                     @empty
@@ -183,7 +186,7 @@
                 </div>
 
                 <div class="hidden md:block overflow-x-auto overflow-y-auto max-h-[540px] sidebar-scroll">
-                    <table class="w-full text-left border-collapse text-xs table-fixed">
+                    <table class="w-full min-w-[780px] text-left border-collapse text-xs table-fixed">
                         <thead class="sticky top-0 z-10 bg-slate-50/95 backdrop-blur-[2px] shadow-xs border-b border-slate-200">
                             <tr class="text-slate-500 font-semibold uppercase tracking-wider text-[11px]">
                                 <th class="py-3 px-3 w-[14%]">Tanggal</th>
@@ -332,14 +335,14 @@
 
                             <!-- Items Matrix -->
                             <div>
-                                <div class="flex items-center justify-between mb-2">
+                                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                                     <div>
                                         <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700">Rincian Jenis Sampah Terjual</h4>
                                         <p class="text-[11px] text-slate-500">Masukkan bobot aktual terjual (kg) dan harga kesepakatan per kg.</p>
                                     </div>
                                     <div class="text-right">
                                         <span class="text-xs font-bold text-slate-700">Total Nilai: </span>
-                                        <span class="font-mono text-sm font-bold text-emerald-600">Rp {{ number_format($this->totalSaleAmount, 0, ',', '.') }}</span>
+                                        <span class="font-mono text-sm font-bold text-emerald-600 whitespace-nowrap">Rp {{ number_format($this->totalSaleAmount, 0, ',', '.') }}</span>
                                     </div>
                                 </div>
 
@@ -379,7 +382,7 @@
                                                         <span class="font-mono">{{ number_format($item['available_stock_kg'], 1, ',', '.') }} kg</span>
                                                     </div>
                                                 </div>
-                                                <div class="grid grid-cols-3 gap-2 items-end sm:contents">
+                                                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 items-end sm:contents">
                                                     <div class="sm:col-span-3">
                                                         <label class="sm:hidden block text-[10px] font-semibold text-slate-500 mb-0.5">Berat (kg)</label>
                                                         <input type="number" step="0.01" min="0" max="{{ $item['available_stock_kg'] }}"
@@ -411,9 +414,9 @@
                                                                wire:input="updateSubtotal({{ $index }})"
                                                                class="w-full text-right font-mono text-xs rounded-lg border-slate-300 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500 py-1.5">
                                                     </div>
-                                                    <div class="sm:col-span-3 text-right font-mono font-bold text-xs text-slate-800 pb-1.5 sm:pb-0">
-                                                        <span class="sm:hidden block text-[10px] font-sans font-semibold text-slate-500 mb-0.5">Subtotal</span>
-                                                        Rp {{ number_format($item['subtotal'] ?? 0, 0, ',', '.') }}
+                                                    <div class="col-span-2 sm:col-span-3 text-right font-mono font-bold text-xs text-slate-800 pb-1.5 sm:pb-0 flex items-center justify-between sm:block">
+                                                        <span class="sm:hidden text-[10px] font-sans font-semibold text-slate-500">Subtotal:</span>
+                                                        <span>Rp {{ number_format($item['subtotal'] ?? 0, 0, ',', '.') }}</span>
                                                     </div>
                                                 </div>
                                             </div>
@@ -430,14 +433,14 @@
                             </div>
 
                             <!-- Actions -->
-                            <div class="flex items-center justify-end gap-3 pt-3 border-t border-slate-100">
-                                <button type="button" @click="showModal = false; $wire.closeCreateModal()" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg transition cursor-pointer">
+                            <div class="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2.5 pt-3 border-t border-slate-100">
+                                <button type="button" @click="showModal = false; $wire.closeCreateModal()" class="w-full sm:w-auto min-h-[40px] inline-flex items-center justify-center px-4 py-2 text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg transition cursor-pointer">
                                     Batal
                                 </button>
                                 <button type="submit" 
                                         wire:loading.attr="disabled"
-                                        class="px-5 py-2.5 text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg shadow-sm shadow-emerald-600/20 transition active:scale-95 cursor-pointer disabled:opacity-50">
-                                    <span wire:loading.remove wire:target="saveSale">Simpan Transaksi & Kredit Kas</span>
+                                        class="w-full sm:w-auto min-h-[40px] inline-flex items-center justify-center px-5 py-2 text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg shadow-sm shadow-emerald-600/20 transition active:scale-95 cursor-pointer disabled:opacity-50">
+                                    <span wire:loading.remove wire:target="saveSale">Simpan Penjualan</span>
                                     <span wire:loading wire:target="saveSale">Menyimpan...</span>
                                 </button>
                             </div>
@@ -516,14 +519,14 @@
 
                             <!-- Items Matrix -->
                             <div>
-                                <div class="flex items-center justify-between mb-2">
+                                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                                     <div>
                                         <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700">Rincian Jenis Sampah Terjual</h4>
                                         <p class="text-[11px] text-slate-500">Sesuaikan bobot aktual terjual (kg) dan harga kesepakatan per kg.</p>
                                     </div>
                                     <div class="text-right">
                                         <span class="text-xs font-bold text-slate-700">Total Nilai Baru: </span>
-                                        <span class="font-mono text-sm font-bold text-emerald-600">Rp {{ number_format($this->totalEditSaleAmount, 0, ',', '.') }}</span>
+                                        <span class="font-mono text-sm font-bold text-emerald-600 whitespace-nowrap">Rp {{ number_format($this->totalEditSaleAmount, 0, ',', '.') }}</span>
                                     </div>
                                 </div>
 
@@ -552,44 +555,49 @@
                                         </div>
 
                                         @foreach ($editItems as $index => $item)
-                                            <div class="grid grid-cols-12 gap-2 px-3 py-2.5 items-center hover:bg-slate-50/50 transition">
-                                                <div class="col-span-4">
+                                            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 px-3 py-2.5 items-center hover:bg-slate-50/50 transition">
+                                                <div class="sm:col-span-4">
                                                     <div class="text-xs font-semibold text-slate-800">{{ $item['waste_name'] }}</div>
                                                     <div class="inline-flex items-center gap-1 px-1.5 py-0.5 mt-1 rounded bg-emerald-50 text-[10px] font-semibold text-emerald-800 border border-emerald-200/60" title="Sisa TPS + Terjual di transaksi ini">
                                                         <span>Maks:</span>
                                                         <span class="font-mono">{{ number_format($item['available_stock_kg'], 1, ',', '.') }} kg</span>
                                                     </div>
                                                 </div>
-                                                <div class="col-span-3">
-                                                    <input type="number" step="0.01" min="0" max="{{ $item['available_stock_kg'] }}"
-                                                           wire:model="editItems.{{ $index }}.weight_kg" 
-                                                           wire:input="updateEditSubtotal({{ $index }})"
-                                                           x-on:input="
-                                                               let maxVal = {{ (float) $item['available_stock_kg'] }};
-                                                               let val = parseFloat($el.value);
-                                                               if (!isNaN(val) && val > maxVal) {
-                                                                   $el.value = maxVal;
-                                                                   $wire.set('editItems.{{ $index }}.weight_kg', maxVal);
-                                                                   $wire.updateEditSubtotal({{ $index }});
-                                                                   window.dispatchEvent(new CustomEvent('top-alert', {
-                                                                       detail: { message: 'Bobot ' + @js($item['waste_name']) + ' disesuaikan ke maksimal (' + maxVal.toLocaleString('id-ID') + ' kg)', type: 'warning' }
-                                                                   }));
-                                                               }
-                                                           "
-                                                           placeholder="0.0" 
-                                                           class="w-full text-right font-mono text-xs rounded-lg border-slate-300 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500 py-1.5">
-                                                    @error("editItems.{$index}.weight_kg")
-                                                        <span class="block text-rose-500 text-[10px] mt-0.5">{{ $message }}</span>
-                                                    @enderror
-                                                </div>
-                                                <div class="col-span-2">
-                                                    <input type="number" step="any" min="0" 
-                                                           wire:model="editItems.{{ $index }}.price_per_kg" 
-                                                           wire:input="updateEditSubtotal({{ $index }})"
-                                                           class="w-full text-right font-mono text-xs rounded-lg border-slate-300 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500 py-1.5">
-                                                </div>
-                                                <div class="col-span-3 text-right font-mono font-bold text-xs text-slate-800">
-                                                    Rp {{ number_format($item['subtotal'] ?? 0, 0, ',', '.') }}
+                                                <div class="grid grid-cols-2 sm:contents gap-2 items-end">
+                                                    <div class="sm:col-span-3">
+                                                        <label class="sm:hidden block text-[10px] font-semibold text-slate-500 mb-0.5">Berat (kg)</label>
+                                                        <input type="number" step="0.01" min="0" max="{{ $item['available_stock_kg'] }}"
+                                                               wire:model="editItems.{{ $index }}.weight_kg" 
+                                                               wire:input="updateEditSubtotal({{ $index }})"
+                                                               x-on:input="
+                                                                   let maxVal = {{ (float) $item['available_stock_kg'] }};
+                                                                   let val = parseFloat($el.value);
+                                                                   if (!isNaN(val) && val > maxVal) {
+                                                                       $el.value = maxVal;
+                                                                       $wire.set('editItems.{{ $index }}.weight_kg', maxVal);
+                                                                       $wire.updateEditSubtotal({{ $index }});
+                                                                       window.dispatchEvent(new CustomEvent('top-alert', {
+                                                                           detail: { message: 'Bobot ' + @js($item['waste_name']) + ' disesuaikan ke maksimal (' + maxVal.toLocaleString('id-ID') + ' kg)', type: 'warning' }
+                                                                       }));
+                                                                   }
+                                                               "
+                                                               placeholder="0.0" 
+                                                               class="w-full text-right font-mono text-xs rounded-lg border-slate-300 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500 py-1.5">
+                                                        @error("editItems.{$index}.weight_kg")
+                                                            <span class="block text-rose-500 text-[10px] mt-0.5">{{ $message }}</span>
+                                                        @enderror
+                                                    </div>
+                                                    <div class="sm:col-span-2">
+                                                        <label class="sm:hidden block text-[10px] font-semibold text-slate-500 mb-0.5">Harga / kg</label>
+                                                        <input type="number" step="any" min="0" 
+                                                               wire:model="editItems.{{ $index }}.price_per_kg" 
+                                                               wire:input="updateEditSubtotal({{ $index }})"
+                                                               class="w-full text-right font-mono text-xs rounded-lg border-slate-300 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500 py-1.5">
+                                                    </div>
+                                                    <div class="col-span-2 sm:col-span-3 text-right font-mono font-bold text-xs text-slate-800 flex items-center justify-between sm:block">
+                                                        <span class="sm:hidden text-[10px] font-sans font-semibold text-slate-500">Subtotal:</span>
+                                                        <span>Rp {{ number_format($item['subtotal'] ?? 0, 0, ',', '.') }}</span>
+                                                    </div>
                                                 </div>
                                             </div>
                                         @endforeach
@@ -598,13 +606,13 @@
                             </div>
 
                             <!-- Total Pendapatan Kredit Preview Card -->
-                            <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200/60 flex items-center justify-between">
+                            <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200/60 flex flex-wrap items-center justify-between gap-2">
                                 <div>
                                     <span class="text-xs font-bold text-emerald-900">Total Kredit Pemasukan Penjualan:</span>
                                     <p class="text-[11px] text-emerald-700 mt-0.5">Otomatis disinkronkan ke Buku Kas saat disimpan</p>
                                 </div>
-                                <div class="text-right">
-                                    <span class="font-mono text-lg font-bold text-emerald-700">Rp {{ number_format(floatval($this->totalEditSaleAmount), 0, ',', '.') }}</span>
+                                <div class="text-right shrink-0">
+                                    <span class="font-mono text-lg font-bold text-emerald-700 whitespace-nowrap">Rp {{ number_format(floatval($this->totalEditSaleAmount), 0, ',', '.') }}</span>
                                 </div>
                             </div>
 
@@ -616,15 +624,14 @@
                             </div>
 
                             <!-- Actions -->
-                            <div class="flex items-center justify-end gap-3 pt-3 border-t border-slate-100">
-                                <button type="button" @click="showEditModal = false; $wire.closeEditModal()" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg transition cursor-pointer">
+                            <div class="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2.5 pt-3 border-t border-slate-100">
+                                <button type="button" @click="showEditModal = false; $wire.closeEditModal()" class="w-full sm:w-auto min-h-[40px] inline-flex items-center justify-center px-4 py-2 text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg transition cursor-pointer">
                                     Batal
                                 </button>
                                 <button type="submit" 
                                         wire:loading.attr="disabled"
-                                        class="px-5 py-2.5 text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg shadow-sm shadow-emerald-600/20 transition active:scale-95 cursor-pointer disabled:opacity-50"
-                                        style="background-color: #059669; color: #ffffff;">
-                                    <span wire:loading.remove wire:target="updateSale">Simpan Perubahan Penjualan</span>
+                                        class="w-full sm:w-auto min-h-[40px] inline-flex items-center justify-center px-5 py-2 text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg shadow-sm shadow-emerald-600/20 transition active:scale-95 cursor-pointer disabled:opacity-50">
+                                    <span wire:loading.remove wire:target="updateSale">Simpan Perubahan</span>
                                     <span wire:loading wire:target="updateSale">Menyimpan...</span>
                                 </button>
                             </div>
@@ -663,11 +670,11 @@
                             </ul>
                         </div>
 
-                        <div class="flex items-center justify-center gap-3 mt-6">
-                            <button type="button" @click="deleteModal = false; $wire.cancelDelete()" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-xs font-semibold text-slate-800 transition text-center cursor-pointer">
+                        <div class="flex flex-col-reverse sm:flex-row items-center justify-center gap-2.5 mt-6">
+                            <button type="button" @click="deleteModal = false; $wire.cancelDelete()" class="w-full min-h-[40px] inline-flex items-center justify-center py-2 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-xs font-semibold text-slate-800 transition text-center cursor-pointer">
                                 Batal
                             </button>
-                            <button type="button" wire:click="deleteSale" class="w-full py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm shadow-rose-600/20 transition active:scale-95 cursor-pointer" style="background-color: #e11d48; color: #ffffff;">
+                            <button type="button" wire:click="deleteSale" class="w-full min-h-[40px] inline-flex items-center justify-center py-2 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm shadow-rose-600/20 transition active:scale-95 cursor-pointer">
                                 Ya, Hapus Penjualan
                             </button>
                         </div>
@@ -678,14 +685,15 @@
             <!-- Modal Detail Transaksi Penjualan (Teleported to Body) -->
             @if ($viewSaleId && $selectedSale)
                 <template x-teleport="body">
-                    <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm animate-fadeIn"
+                    <div class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/50 backdrop-blur-sm animate-fadeIn"
                          x-data
+                         @click.self="$wire.closeViewModal()"
                          @keydown.escape.window="$wire.closeViewModal()">
-                        <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+                        <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
                             <!-- Header Modal Detail -->
-                            <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between sticky top-0 bg-white z-10">
-                                <div>
-                                    <div class="flex items-center gap-2">
+                            <div class="px-4 sm:px-6 py-4 border-b border-slate-100 flex items-center justify-between gap-2 bg-white shrink-0">
+                                <div class="min-w-0">
+                                    <div class="flex flex-wrap items-center gap-2">
                                         <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-sky-100 text-sky-800">
                                             FAKTUR #SALE-{{ str_pad($selectedSale->id, 5, '0', STR_PAD_LEFT) }}
                                         </span>
@@ -693,26 +701,26 @@
                                             {{ $selectedSale->sale_date->translatedFormat('d F Y') }}
                                         </span>
                                     </div>
-                                    <h3 class="text-base font-bold text-slate-900 mt-1">Rincian Transaksi Penjualan</h3>
+                                    <h3 class="text-base font-bold text-slate-900 mt-1 truncate">Rincian Transaksi Penjualan</h3>
                                 </div>
-                                <button wire:click="closeViewModal" type="button" class="p-1.5 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-100 transition cursor-pointer">
+                                <button wire:click="closeViewModal" type="button" aria-label="Tutup" class="min-w-[36px] min-h-[36px] inline-flex items-center justify-center text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-100 transition cursor-pointer shrink-0">
                                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                                 </button>
                             </div>
 
                             <!-- Body Modal Detail -->
-                            <div class="p-6 space-y-5">
+                            <div class="p-4 sm:p-6 space-y-5 overflow-y-auto flex-1">
                                 <!-- Kartu Highlight -->
-                                <div class="grid grid-cols-2 gap-3">
-                                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/60">
+                                <div class="grid grid-cols-2 gap-2.5 sm:gap-3">
+                                    <div class="p-3 sm:p-3.5 rounded-xl bg-slate-50 border border-slate-200/60">
                                         <span class="text-[11px] font-medium text-slate-500">Total Berat Terjual</span>
-                                        <div class="font-mono text-xl font-bold text-slate-900 mt-0.5">
+                                        <div class="font-mono text-base sm:text-xl font-bold text-slate-900 mt-0.5">
                                             {{ number_format($selectedSale->total_weight, 1, ',', '.') }} <span class="text-xs font-sans font-normal text-slate-500">kg</span>
                                         </div>
                                     </div>
-                                    <div class="p-3.5 rounded-xl bg-emerald-50/60 border border-emerald-200/60">
-                                        <span class="text-[11px] font-medium text-emerald-700">Total Pendapatan (Kredit Kas)</span>
-                                        <div class="font-mono text-xl font-bold text-emerald-700 mt-0.5">
+                                    <div class="p-3 sm:p-3.5 rounded-xl bg-emerald-50/60 border border-emerald-200/60">
+                                        <span class="text-[11px] font-medium text-emerald-700">Total Pendapatan</span>
+                                        <div class="font-mono text-base sm:text-xl font-bold text-emerald-700 mt-0.5 whitespace-nowrap">
                                             Rp {{ number_format($selectedSale->total_amount, 0, ',', '.') }}
                                         </div>
                                     </div>
@@ -720,12 +728,12 @@
 
                                 <!-- Info Pembeli & Lokasi -->
                                 <div class="rounded-xl border border-slate-200 divide-y divide-slate-100 overflow-hidden text-xs">
-                                    <div class="px-4 py-3 flex justify-between bg-slate-50/50">
-                                        <span class="text-slate-500 font-medium">Kampus Asal</span>
-                                        <span class="font-semibold text-slate-800">{{ $selectedSale->campus->name }}</span>
+                                    <div class="px-3.5 sm:px-4 py-3 flex items-center justify-between gap-2 bg-slate-50/50">
+                                        <span class="text-slate-500 font-medium shrink-0">Kampus Asal</span>
+                                        <span class="font-semibold text-slate-800 text-right">{{ $selectedSale->campus->name }}</span>
                                     </div>
-                                    <div class="px-4 py-3 flex justify-between">
-                                        <span class="text-slate-500 font-medium">Pembeli / Pengepul Mitra</span>
+                                    <div class="px-3.5 sm:px-4 py-3 flex items-center justify-between gap-2">
+                                        <span class="text-slate-500 font-medium shrink-0">Mitra Pembeli</span>
                                         <div class="text-right">
                                             <span class="font-semibold text-slate-800">{{ $selectedSale->buyer->name }}</span>
                                             @if ($selectedSale->buyer->phone)
@@ -733,14 +741,14 @@
                                             @endif
                                         </div>
                                     </div>
-                                    <div class="px-4 py-3 flex justify-between bg-slate-50/50">
-                                        <span class="text-slate-500 font-medium">Petugas Pencatat</span>
-                                        <span class="text-slate-700">{{ $selectedSale->creator?->name ?? 'Sistem' }} ({{ $selectedSale->created_at->format('d/m/Y H:i') }} WIB)</span>
+                                    <div class="px-3.5 sm:px-4 py-3 flex items-center justify-between gap-2 bg-slate-50/50">
+                                        <span class="text-slate-500 font-medium shrink-0">Petugas</span>
+                                        <span class="text-slate-700 text-right">{{ $selectedSale->creator?->name ?? 'Sistem' }} ({{ $selectedSale->created_at->format('d/m/Y H:i') }} WIB)</span>
                                     </div>
-                                    <div class="px-4 py-3 flex justify-between">
-                                        <span class="text-slate-500 font-medium">Status Buku Kas</span>
+                                    <div class="px-3.5 sm:px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+                                        <span class="text-slate-500 font-medium shrink-0">Status Buku Kas</span>
                                         <span class="inline-flex items-center gap-1 font-semibold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded text-[10px]">
-                                            Terkredit Otomatis (Pemasukan Kampus)
+                                            Terkredit Otomatis
                                         </span>
                                     </div>
                                 </div>
@@ -748,8 +756,8 @@
                                 <!-- Tabel Granular Rincian Item Terjual -->
                                 <div>
                                     <h4 class="text-xs font-bold text-slate-800 mb-2">Item Sampah Terpilah</h4>
-                                    <div class="rounded-xl border border-slate-200 overflow-hidden">
-                                        <table class="w-full text-left text-xs">
+                                    <div class="rounded-xl border border-slate-200 overflow-x-auto">
+                                        <table class="w-full min-w-[440px] text-left text-xs">
                                             <thead class="bg-slate-50 text-[10px] uppercase font-bold text-slate-500 border-b border-slate-200">
                                                 <tr>
                                                     <th class="py-2.5 px-3">Jenis Sampah</th>
@@ -805,8 +813,22 @@
                             </div>
 
                             <!-- Footer Modal Detail -->
-                            <div class="px-6 py-3 border-t border-slate-100 flex items-center justify-end bg-slate-50/50">
-                                <button wire:click="closeViewModal" type="button" class="px-4 py-2 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-50 transition cursor-pointer">
+                            <div class="px-4 sm:px-6 py-3 border-t border-slate-100 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-2 bg-slate-50/50 shrink-0">
+                                @if ($canCreate)
+                                    <div class="grid grid-cols-2 sm:flex items-center gap-2 w-full sm:w-auto">
+                                        <button type="button"
+                                                @click="$wire.closeViewModal(); showEditModal = true; $wire.openEditModal({{ $selectedSale->id }})"
+                                                class="min-h-[40px] inline-flex items-center justify-center px-3.5 py-2 rounded-lg border border-amber-200 bg-amber-50 text-xs font-semibold text-amber-700 hover:bg-amber-100 transition cursor-pointer">
+                                            Edit
+                                        </button>
+                                        <button type="button"
+                                                @click="$wire.closeViewModal(); deleteModal = true; $wire.confirmDelete({{ $selectedSale->id }})"
+                                                class="min-h-[40px] inline-flex items-center justify-center px-3.5 py-2 rounded-lg border border-rose-200 bg-rose-50 text-xs font-semibold text-rose-700 hover:bg-rose-100 transition cursor-pointer">
+                                            Hapus
+                                        </button>
+                                    </div>
+                                @endif
+                                <button wire:click="closeViewModal" type="button" class="w-full sm:w-auto min-h-[40px] inline-flex items-center justify-center px-4 py-2 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-50 transition cursor-pointer sm:ml-auto">
                                     Tutup
                                 </button>
                             </div>

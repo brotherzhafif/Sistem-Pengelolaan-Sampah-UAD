@@ -69,7 +69,11 @@
     <!-- Header Survei UAD (Clean Modern Header) -->
     <div class="text-center bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-2xl p-6 sm:p-8 shadow-xl border border-slate-700/50 relative overflow-hidden">
         <div class="absolute -right-8 -bottom-8 w-44 h-44 bg-emerald-500/10 rounded-full blur-2xl pointer-events-none"></div>
-        <div class="text-4xl mb-3">♻️</div>
+        <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 flex items-center justify-center mx-auto mb-3">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+        </div>
         <h1 class="text-xl sm:text-2xl font-black tracking-tight text-white mb-2">
             Survei Pemilahan Sampah Kampus
         </h1>
@@ -112,8 +116,15 @@
 
     <!-- Stepper Navigation & Progress Bar -->
     @if(!$isSubmitted)
-        <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-2xs space-y-3">
-            <div class="grid grid-cols-7 gap-1 text-center text-[10px] sm:text-xs font-semibold">
+        <div class="bg-white rounded-xl p-3.5 sm:p-4 border border-slate-200 shadow-2xs space-y-2.5 sm:space-y-3">
+            {{-- Mobile Compact Stepper Header --}}
+            <div class="sm:hidden flex items-center justify-between text-xs">
+                <span class="font-bold text-emerald-700" x-text="['', '1. Demografi', '2. Knowledge', '3. Attitude', '4. Practice', '5. Kepuasan', '6. Fasilitas', '7. Review'][curStep] || ''"></span>
+                <span class="font-mono text-[11px] font-semibold text-slate-500" x-text="`Langkah ${curStep} / 7`"></span>
+            </div>
+
+            {{-- Desktop 7-Step Label Grid --}}
+            <div class="hidden sm:grid sm:grid-cols-7 gap-1 text-center text-xs font-semibold">
                 <div class="transition-colors truncate" :class="curStep === 1 ? 'text-emerald-700 font-bold' : (curStep > 1 ? 'text-emerald-600' : 'text-slate-400')">
                     1. Demografi
                 </div>
@@ -184,8 +195,8 @@
                         <button type="button" 
                                 @click="setRole('{{ $key }}')"
                                 :class="role === '{{ $key }}' ? 'border-emerald-600 bg-emerald-50 text-emerald-800 font-bold ring-2 ring-emerald-500/20' : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'"
-                                class="px-3.5 py-2.5 rounded-xl border text-xs text-center transition flex items-center justify-center gap-2 cursor-pointer">
-                            <span class="w-2.5 h-2.5 rounded-full" :class="role === '{{ $key }}' ? 'bg-emerald-600' : 'bg-slate-300'"></span>
+                                class="px-3.5 py-2.5 rounded-xl border text-xs text-center transition flex items-center justify-center gap-2 cursor-pointer min-h-[44px]">
+                            <span class="w-2.5 h-2.5 rounded-full shrink-0" :class="role === '{{ $key }}' ? 'bg-emerald-600' : 'bg-slate-300'"></span>
                             <span>{{ $lbl }}</span>
                         </button>
                     @endforeach
@@ -296,7 +307,7 @@
         <div class="pt-4 border-t border-slate-100 flex justify-end">
             <button type="button" 
                     wire:click="nextStep"
-                    class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition flex items-center gap-2 cursor-pointer">
+                    class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition inline-flex items-center justify-center gap-2 cursor-pointer min-h-[44px]">
                 <span>Lanjut ke Pengetahuan (Knowledge)</span>
             </button>
         </div>
@@ -353,11 +364,11 @@
             @endforeach
         </div>
 
-        <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
-            <button type="button" wire:click="prevStep" class="px-5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition cursor-pointer">
+        <div class="pt-4 border-t border-slate-100 flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-2.5">
+            <button type="button" wire:click="prevStep" class="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition inline-flex items-center justify-center cursor-pointer min-h-[44px]">
                 &larr; Kembali
             </button>
-            <button type="button" wire:click="nextStep" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition flex items-center gap-2 cursor-pointer">
+            <button type="button" wire:click="nextStep" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition inline-flex items-center justify-center gap-2 cursor-pointer min-h-[44px]">
                 <span>Lanjut ke Sikap (Attitude)</span>
             </button>
         </div>
@@ -406,7 +417,7 @@
                             <button type="button" 
                                     @click="setA({{ $idx }}, {{ $score }})"
                                     :class="a[{{ $idx }}] === {{ $score }} ? 'border-emerald-600 bg-emerald-50 text-emerald-800 font-bold ring-2 ring-emerald-500/20' : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300'"
-                                    class="py-2.5 px-1 sm:px-2 rounded-xl border text-center transition flex flex-col items-center justify-center gap-1 cursor-pointer">
+                                    class="py-2.5 px-1 sm:px-2 rounded-xl border text-center transition flex flex-col items-center justify-center gap-1 cursor-pointer min-h-[44px]">
                                 <span class="font-mono text-sm sm:text-base font-bold">{{ $score }}</span>
                                 <span class="text-[9px] sm:text-[10px] leading-tight text-center">{{ $labels[0] }}</span>
                             </button>
@@ -416,11 +427,11 @@
             @endforeach
         </div>
 
-        <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
-            <button type="button" wire:click="prevStep" class="px-5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition cursor-pointer">
+        <div class="pt-4 border-t border-slate-100 flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-2.5">
+            <button type="button" wire:click="prevStep" class="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition inline-flex items-center justify-center cursor-pointer min-h-[44px]">
                 &larr; Kembali
             </button>
-            <button type="button" wire:click="nextStep" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition flex items-center gap-2 cursor-pointer">
+            <button type="button" wire:click="nextStep" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition inline-flex items-center justify-center gap-2 cursor-pointer min-h-[44px]">
                 <span>Lanjut ke Perilaku (Practice)</span>
             </button>
         </div>
@@ -469,7 +480,7 @@
                             <button type="button" 
                                     @click="setP({{ $idx }}, {{ $score }})"
                                     :class="p[{{ $idx }}] === {{ $score }} ? 'border-emerald-600 bg-emerald-50 text-emerald-800 font-bold ring-2 ring-emerald-500/20' : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300'"
-                                    class="py-2.5 px-1 sm:px-2 rounded-xl border text-center transition flex flex-col items-center justify-center gap-1 cursor-pointer">
+                                    class="py-2.5 px-1 sm:px-2 rounded-xl border text-center transition flex flex-col items-center justify-center gap-1 cursor-pointer min-h-[44px]">
                                 <span class="font-mono text-sm sm:text-base font-bold">{{ $score }}</span>
                                 <span class="text-[9px] sm:text-[10px] leading-tight text-center">{{ $labels[0] }}</span>
                             </button>
@@ -479,11 +490,11 @@
             @endforeach
         </div>
 
-        <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
-            <button type="button" wire:click="prevStep" class="px-5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition cursor-pointer">
+        <div class="pt-4 border-t border-slate-100 flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-2.5">
+            <button type="button" wire:click="prevStep" class="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition inline-flex items-center justify-center cursor-pointer min-h-[44px]">
                 &larr; Kembali
             </button>
-            <button type="button" wire:click="nextStep" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition flex items-center gap-2 cursor-pointer">
+            <button type="button" wire:click="nextStep" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition inline-flex items-center justify-center gap-2 cursor-pointer min-h-[44px]">
                 <span>Lanjut ke Kepuasan (Satisfaction)</span>
             </button>
         </div>
@@ -531,7 +542,7 @@
                             <button type="button" 
                                     @click="setS({{ $idx }}, {{ $score }})"
                                     :class="s[{{ $idx }}] === {{ $score }} ? 'border-emerald-600 bg-emerald-50 text-emerald-800 font-bold ring-2 ring-emerald-500/20' : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300'"
-                                    class="py-2.5 px-1 sm:px-2 rounded-xl border text-center transition flex flex-col items-center justify-center gap-1 cursor-pointer">
+                                    class="py-2.5 px-1 sm:px-2 rounded-xl border text-center transition flex flex-col items-center justify-center gap-1 cursor-pointer min-h-[44px]">
                                 <span class="font-mono text-sm sm:text-base font-bold">{{ $score }}</span>
                                 <span class="text-[9px] sm:text-[10px] leading-tight text-center">{{ $labels[0] }}</span>
                             </button>
@@ -541,11 +552,11 @@
             @endforeach
         </div>
 
-        <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
-            <button type="button" wire:click="prevStep" class="px-5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition cursor-pointer">
+        <div class="pt-4 border-t border-slate-100 flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-2.5">
+            <button type="button" wire:click="prevStep" class="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition inline-flex items-center justify-center cursor-pointer min-h-[44px]">
                 &larr; Kembali
             </button>
-            <button type="button" wire:click="nextStep" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition flex items-center gap-2 cursor-pointer">
+            <button type="button" wire:click="nextStep" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition inline-flex items-center justify-center gap-2 cursor-pointer min-h-[44px]">
                 <span>Lanjut ke Fasilitas & Hambatan</span>
             </button>
         </div>
@@ -655,12 +666,12 @@
             </div>
         </div>
 
-        <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
-            <button type="button" wire:click="prevStep" class="px-5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition cursor-pointer">
+        <div class="pt-4 border-t border-slate-100 flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-2.5">
+            <button type="button" wire:click="prevStep" class="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition inline-flex items-center justify-center cursor-pointer min-h-[44px]">
                 &larr; Kembali
             </button>
-            <button type="button" wire:click="nextStep" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition flex items-center gap-2 cursor-pointer">
-                <span>Review & Kirim</span>
+            <button type="button" wire:click="nextStep" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition inline-flex items-center justify-center gap-2 cursor-pointer min-h-[44px]">
+                <span>Review &amp; Kirim</span>
             </button>
         </div>
     </div>
@@ -668,7 +679,11 @@
     <!-- ═══ STEP 7: REVIEW & KONFIRMASI ═══ -->
     <div x-show="curStep === 7" x-cloak class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-2xs space-y-6">
         <div class="text-center p-6 bg-emerald-50 border border-emerald-200/80 rounded-2xl space-y-2">
-            <div class="text-3xl">✅</div>
+            <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+            </div>
             <h3 class="text-base sm:text-lg font-bold text-emerald-900">Survei Siap Dikirim</h3>
             <p class="text-xs text-slate-600 max-w-md mx-auto">
                 Periksa kembali data Anda. Seluruh 33 pertanyaan telah terisi. Jawaban Anda akan membantu percepatan kampus hijau ramah lingkungan di UAD.
@@ -752,15 +767,15 @@
             </div>
         </div>
 
-        <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
-            <button type="button" wire:click="prevStep" class="px-5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition cursor-pointer">
+        <div class="pt-4 border-t border-slate-100 flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-2.5">
+            <button type="button" wire:click="prevStep" class="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition inline-flex items-center justify-center cursor-pointer min-h-[44px]">
                 &larr; Cek Jawaban Sebelumnya
             </button>
             <button type="button" 
                     wire:click="submitSurvey"
                     wire:loading.attr="disabled"
                     @if($deviceAlreadySubmitted) disabled @endif
-                    class="px-8 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black shadow-md shadow-emerald-600/20 transition flex items-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+                    class="w-full sm:w-auto px-8 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black shadow-md shadow-emerald-600/20 transition inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed min-h-[44px]">
                 <span wire:loading.remove>
                     @if($deviceAlreadySubmitted)
                         Perangkat Telah Mengisi Hari Ini
@@ -777,7 +792,11 @@
     <div x-show="curStep === 8" x-cloak class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-2xs space-y-6 text-center">
         @if($submittedSurvey)
             <div class="max-w-md mx-auto space-y-3">
-                <div class="text-5xl">🎉</div>
+                <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                </div>
                 <h2 class="text-xl sm:text-2xl font-black text-slate-900">Terima Kasih Banyak!</h2>
                 <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
                     Jawaban Anda telah berhasil dicatat. Kontribusi Anda sangat bernilai dalam mewujudkan kampus Universitas Ahmad Dahlan yang mandiri dan bersih.

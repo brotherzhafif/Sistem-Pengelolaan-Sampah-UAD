@@ -4,37 +4,37 @@
     <x-slot name="header">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div>
-                <h2 class="font-bold text-xl text-slate-900 tracking-tight">Laporan & Ekspor</h2>
-                <p class="text-xs text-slate-500 mt-0.5">{{ $selectedCampusName }} &bull; Periode: {{ $selectedPeriodLabel }}</p>
+                <h2 class="font-bold text-lg sm:text-xl text-slate-900 tracking-tight">Laporan & Ekspor</h2>
+                <p class="hidden sm:block text-xs text-slate-500 mt-0.5">{{ $selectedCampusName }} &bull; Periode: {{ $selectedPeriodLabel }}</p>
             </div>
             
             <!-- Quick Export Buttons in Header Slot (META UI/UX) -->
-            <div class="flex items-center gap-2">
+            <div class="grid grid-cols-2 sm:flex sm:items-center gap-2 w-full sm:w-auto">
                 <a href="{{ route('reports.export.excel', ['type' => $activeTab, 'campus_id' => $filterCampusId, 'date_from' => $filterDateFrom, 'date_to' => $filterDateTo]) }}"
-                   class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm shadow-emerald-600/20 transition active:scale-95 cursor-pointer">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                   class="inline-flex items-center justify-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm shadow-emerald-600/20 transition active:scale-95 cursor-pointer min-h-[40px]">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                     </svg>
-                    <span>Ekspor Excel (.xlsx)</span>
+                    <span>Ekspor Excel</span>
                 </a>
                 <a href="{{ route('reports.export.pdf', ['type' => $activeTab, 'campus_id' => $filterCampusId, 'date_from' => $filterDateFrom, 'date_to' => $filterDateTo]) }}"
                    target="_blank"
-                   class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 shadow-sm transition active:scale-95 cursor-pointer">
-                    <svg class="w-4 h-4 text-rose-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                   class="inline-flex items-center justify-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 shadow-sm transition active:scale-95 cursor-pointer min-h-[40px]">
+                    <svg class="w-4 h-4 text-rose-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
                     </svg>
-                    <span>Ekspor PDF (.pdf)</span>
+                    <span>Ekspor PDF</span>
                 </a>
             </div>
         </div>
     </x-slot>
 
-    <div class="py-6">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+    <div class="py-5 sm:py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5 sm:space-y-6">
 
             <!-- 1. Top Control Bar: Filters & Period Selector -->
             <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1.5">Periode Laporan</label>
                         <select wire:model.live="presetPeriod" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-medium text-slate-800 bg-slate-50/50 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500">
@@ -65,22 +65,24 @@
                 </div>
 
                 @if($presetPeriod === 'custom')
-                    <div class="flex items-center gap-2 mt-3 pt-3 border-t border-slate-100 text-xs">
-                        <span class="text-slate-500 font-medium">Rentang Tanggal:</span>
-                        <input type="date" wire:model.live="filterDateFrom" class="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs text-slate-800">
-                        <span class="text-slate-400">s/d</span>
-                        <input type="date" wire:model.live="filterDateTo" class="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs text-slate-800">
+                    <div class="mt-3 pt-3 border-t border-slate-100 text-xs">
+                        <span class="block sm:inline text-slate-500 font-medium mb-1.5 sm:mb-0 sm:mr-2">Rentang Tanggal:</span>
+                        <div class="grid grid-cols-2 sm:inline-flex sm:items-center gap-2">
+                            <input type="date" wire:model.live="filterDateFrom" class="w-full sm:w-auto px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs text-slate-800">
+                            <span class="hidden sm:inline text-slate-400">s/d</span>
+                            <input type="date" wire:model.live="filterDateTo" class="w-full sm:w-auto px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs text-slate-800">
+                        </div>
                     </div>
                 @endif
             </div>
 
-            <!-- 2. Clean Modern Tab Bar: 6 Canonical Tabs with High-Quality SVG Icons (NO RAW EMOJIS) -->
-            <div class="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
+            <!-- 2. Clean Modern Tab Bar: 7 Canonical Tabs with High-Quality SVG Icons -->
+            <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-1 scrollbar-none">
                 <!-- Tab 1: Penimbangan -->
                 <button type="button"
                         wire:click="setTab('weighing')"
-                        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold transition cursor-pointer border whitespace-nowrap {{ $activeTab === 'weighing' ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm shadow-emerald-600/25' : 'bg-white text-slate-600 hover:text-slate-900 hover:bg-slate-50 border-slate-200' }}">
-                    <svg class="w-4 h-4 {{ $activeTab === 'weighing' ? 'text-white' : 'text-slate-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        class="shrink-0 inline-flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl text-xs font-semibold transition cursor-pointer border whitespace-nowrap {{ $activeTab === 'weighing' ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm shadow-emerald-600/25' : 'bg-white text-slate-600 hover:text-slate-900 hover:bg-slate-50 border-slate-200' }}">
+                    <svg class="w-4 h-4 shrink-0 {{ $activeTab === 'weighing' ? 'text-white' : 'text-slate-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3" />
                     </svg>
                     <span>Penimbangan</span>
@@ -89,8 +91,8 @@
                 <!-- Tab 2: Penjualan -->
                 <button type="button"
                         wire:click="setTab('sales')"
-                        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold transition cursor-pointer border whitespace-nowrap {{ $activeTab === 'sales' ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm shadow-emerald-600/25' : 'bg-white text-slate-600 hover:text-slate-900 hover:bg-slate-50 border-slate-200' }}">
-                    <svg class="w-4 h-4 {{ $activeTab === 'sales' ? 'text-white' : 'text-slate-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        class="shrink-0 inline-flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl text-xs font-semibold transition cursor-pointer border whitespace-nowrap {{ $activeTab === 'sales' ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm shadow-emerald-600/25' : 'bg-white text-slate-600 hover:text-slate-900 hover:bg-slate-50 border-slate-200' }}">
+                    <svg class="w-4 h-4 shrink-0 {{ $activeTab === 'sales' ? 'text-white' : 'text-slate-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
                     <span>Penjualan</span>
@@ -99,8 +101,8 @@
                 <!-- Tab 3: Pengangkutan -->
                 <button type="button"
                         wire:click="setTab('pickups')"
-                        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold transition cursor-pointer border whitespace-nowrap {{ $activeTab === 'pickups' ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm shadow-emerald-600/25' : 'bg-white text-slate-600 hover:text-slate-900 hover:bg-slate-50 border-slate-200' }}">
-                    <svg class="w-4 h-4 {{ $activeTab === 'pickups' ? 'text-white' : 'text-slate-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        class="shrink-0 inline-flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl text-xs font-semibold transition cursor-pointer border whitespace-nowrap {{ $activeTab === 'pickups' ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm shadow-emerald-600/25' : 'bg-white text-slate-600 hover:text-slate-900 hover:bg-slate-50 border-slate-200' }}">
+                    <svg class="w-4 h-4 shrink-0 {{ $activeTab === 'pickups' ? 'text-white' : 'text-slate-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8h4.586a1 1 0 01.707.293l2.414 2.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h2" />
                     </svg>
                     <span>Pengangkutan</span>
@@ -109,8 +111,8 @@
                 <!-- Tab 3B: Pengolahan Organik -->
                 <button type="button"
                         wire:click="setTab('processing')"
-                        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold transition cursor-pointer border whitespace-nowrap {{ $activeTab === 'processing' ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm shadow-emerald-600/25' : 'bg-white text-slate-600 hover:text-slate-900 hover:bg-slate-50 border-slate-200' }}">
-                    <svg class="w-4 h-4 {{ $activeTab === 'processing' ? 'text-white' : 'text-slate-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        class="shrink-0 inline-flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl text-xs font-semibold transition cursor-pointer border whitespace-nowrap {{ $activeTab === 'processing' ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm shadow-emerald-600/25' : 'bg-white text-slate-600 hover:text-slate-900 hover:bg-slate-50 border-slate-200' }}">
+                    <svg class="w-4 h-4 shrink-0 {{ $activeTab === 'processing' ? 'text-white' : 'text-slate-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
                     </svg>
                     <span>Pengolahan Organik</span>
@@ -119,8 +121,8 @@
                 <!-- Tab 4: Keuangan -->
                 <button type="button"
                         wire:click="setTab('finance')"
-                        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold transition cursor-pointer border whitespace-nowrap {{ $activeTab === 'finance' ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm shadow-emerald-600/25' : 'bg-white text-slate-600 hover:text-slate-900 hover:bg-slate-50 border-slate-200' }}">
-                    <svg class="w-4 h-4 {{ $activeTab === 'finance' ? 'text-white' : 'text-slate-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        class="shrink-0 inline-flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl text-xs font-semibold transition cursor-pointer border whitespace-nowrap {{ $activeTab === 'finance' ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm shadow-emerald-600/25' : 'bg-white text-slate-600 hover:text-slate-900 hover:bg-slate-50 border-slate-200' }}">
+                    <svg class="w-4 h-4 shrink-0 {{ $activeTab === 'finance' ? 'text-white' : 'text-slate-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
                     </svg>
                     <span>Keuangan</span>
@@ -129,8 +131,8 @@
                 <!-- Tab 5: Persentase -->
                 <button type="button"
                         wire:click="setTab('persen')"
-                        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold transition cursor-pointer border whitespace-nowrap {{ $activeTab === 'persen' ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm shadow-emerald-600/25' : 'bg-white text-slate-600 hover:text-slate-900 hover:bg-slate-50 border-slate-200' }}">
-                    <svg class="w-4 h-4 {{ $activeTab === 'persen' ? 'text-white' : 'text-slate-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        class="shrink-0 inline-flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl text-xs font-semibold transition cursor-pointer border whitespace-nowrap {{ $activeTab === 'persen' ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm shadow-emerald-600/25' : 'bg-white text-slate-600 hover:text-slate-900 hover:bg-slate-50 border-slate-200' }}">
+                    <svg class="w-4 h-4 shrink-0 {{ $activeTab === 'persen' ? 'text-white' : 'text-slate-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z" />
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z" />
                     </svg>
@@ -140,8 +142,8 @@
                 <!-- Tab 6: KAP -->
                 <button type="button"
                         wire:click="setTab('kap')"
-                        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold transition cursor-pointer border whitespace-nowrap {{ $activeTab === 'kap' ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm shadow-emerald-600/25' : 'bg-white text-slate-600 hover:text-slate-900 hover:bg-slate-50 border-slate-200' }}">
-                    <svg class="w-4 h-4 {{ $activeTab === 'kap' ? 'text-white' : 'text-slate-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        class="shrink-0 inline-flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl text-xs font-semibold transition cursor-pointer border whitespace-nowrap {{ $activeTab === 'kap' ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm shadow-emerald-600/25' : 'bg-white text-slate-600 hover:text-slate-900 hover:bg-slate-50 border-slate-200' }}">
+                    <svg class="w-4 h-4 shrink-0 {{ $activeTab === 'kap' ? 'text-white' : 'text-slate-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222" />
                     </svg>
                     <span>KAP</span>
@@ -152,59 +154,59 @@
             <!-- TAB 1: PENIMBANGAN (weighing)                                 -->
             <!-- ══════════════════════════════════════════════════════════════ -->
             @if ($activeTab === 'weighing')
-                <div class="space-y-6">
+                <div class="space-y-5 sm:space-y-6">
                     <!-- 4 Metric Cards -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm relative overflow-hidden">
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                        <div class="bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-5 shadow-sm relative overflow-hidden">
                             <div class="absolute top-0 left-0 right-0 h-1 bg-sky-500"></div>
-                            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Sesi</span>
-                            <div class="mt-2 flex items-baseline gap-1.5">
-                                <span class="text-2xl font-bold font-mono text-slate-900">{{ number_format($tabData['total_sessions'] ?? 0, 0, ',', '.') }}</span>
-                                <span class="text-xs text-slate-500">sesi</span>
+                            <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-400">Total Sesi</span>
+                            <div class="mt-1.5 sm:mt-2 flex items-baseline gap-1.5">
+                                <span class="text-xl sm:text-2xl font-bold font-mono text-slate-900">{{ number_format($tabData['total_sessions'] ?? 0, 0, ',', '.') }}</span>
+                                <span class="text-[11px] sm:text-xs text-slate-500">sesi</span>
                             </div>
-                            <p class="text-[11px] text-slate-400 mt-1">Pencatatan penimbangan aktif</p>
+                            <p class="hidden sm:block text-[11px] text-slate-400 mt-1">Pencatatan penimbangan aktif</p>
                         </div>
 
-                        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm relative overflow-hidden">
+                        <div class="bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-5 shadow-sm relative overflow-hidden">
                             <div class="absolute top-0 left-0 right-0 h-1 bg-emerald-500"></div>
-                            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Berat</span>
-                            <div class="mt-2 flex items-baseline gap-1.5">
-                                <span class="text-2xl font-bold font-mono text-emerald-600">{{ number_format($tabData['total_kg'] ?? 0, 1, ',', '.') }}</span>
-                                <span class="text-xs text-slate-500">kg masuk</span>
+                            <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-400">Total Berat</span>
+                            <div class="mt-1.5 sm:mt-2 flex items-baseline gap-1.5">
+                                <span class="text-xl sm:text-2xl font-bold font-mono text-emerald-600">{{ number_format($tabData['total_kg'] ?? 0, 1, ',', '.') }}</span>
+                                <span class="text-[11px] sm:text-xs text-slate-500">kg</span>
                             </div>
-                            <p class="text-[11px] text-slate-400 mt-1">{{ number_format(($tabData['total_kg'] ?? 0) / 1000, 2, ',', '.') }} ton sampah terkumpul</p>
+                            <p class="hidden sm:block text-[11px] text-slate-400 mt-1">{{ number_format(($tabData['total_kg'] ?? 0) / 1000, 2, ',', '.') }} ton sampah terkumpul</p>
                         </div>
 
-                        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm relative overflow-hidden">
+                        <div class="bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-5 shadow-sm relative overflow-hidden">
                             <div class="absolute top-0 left-0 right-0 h-1 bg-teal-500"></div>
-                            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Volume</span>
-                            <div class="mt-2 flex items-baseline gap-1.5">
-                                <span class="text-2xl font-bold font-mono text-teal-600">{{ number_format($tabData['total_m3'] ?? 0, 1, ',', '.') }}</span>
-                                <span class="text-xs text-slate-500">m³</span>
+                            <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-400">Total Volume</span>
+                            <div class="mt-1.5 sm:mt-2 flex items-baseline gap-1.5">
+                                <span class="text-xl sm:text-2xl font-bold font-mono text-teal-600">{{ number_format($tabData['total_m3'] ?? 0, 1, ',', '.') }}</span>
+                                <span class="text-[11px] sm:text-xs text-slate-500">m³</span>
                             </div>
-                            <p class="text-[11px] text-slate-400 mt-1">Estimasi densitas timbunan</p>
+                            <p class="hidden sm:block text-[11px] text-slate-400 mt-1">Estimasi densitas timbunan</p>
                         </div>
 
-                        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm relative overflow-hidden">
+                        <div class="bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-5 shadow-sm relative overflow-hidden">
                             <div class="absolute top-0 left-0 right-0 h-1 bg-amber-500"></div>
-                            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Rata-rata / Hari</span>
-                            <div class="mt-2 flex items-baseline gap-1.5">
-                                <span class="text-2xl font-bold font-mono text-amber-600">{{ number_format($tabData['avg_per_day'] ?? 0, 1, ',', '.') }}</span>
-                                <span class="text-xs text-slate-500">kg/hari</span>
+                            <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-400">Rata-rata / Hari</span>
+                            <div class="mt-1.5 sm:mt-2 flex items-baseline gap-1.5">
+                                <span class="text-xl sm:text-2xl font-bold font-mono text-amber-600">{{ number_format($tabData['avg_per_day'] ?? 0, 1, ',', '.') }}</span>
+                                <span class="text-[11px] sm:text-xs text-slate-500">kg/hari</span>
                             </div>
-                            <p class="text-[11px] text-slate-400 mt-1">Berdasarkan hari aktif operasional</p>
+                            <p class="hidden sm:block text-[11px] text-slate-400 mt-1">Berdasarkan hari aktif operasional</p>
                         </div>
                     </div>
 
                     <!-- Responsive Full-Width & Full-Height SVG Area/Line Chart -->
-                    <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm">
-                        <div class="flex items-center justify-between mb-4">
+                    <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 shadow-sm">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
                             <div>
-                                <h3 class="text-sm font-bold text-slate-900">Tren Bobot Sampah Masuk Harian (Real Data)</h3>
-                                <p class="text-xs text-slate-400 mt-0.5">{{ $selectedPeriodLabel }} &bull; {{ $selectedCampusName }}</p>
+                                <h3 class="text-sm font-bold text-slate-900">Tren Bobot Sampah Masuk Harian</h3>
+                                <p class="hidden sm:block text-xs text-slate-400 mt-0.5">{{ $selectedPeriodLabel }} &bull; {{ $selectedCampusName }}</p>
                             </div>
                             <div class="flex items-center gap-2">
-                                <span class="inline-flex items-center gap-1.5 text-xs text-emerald-700 font-semibold px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200">
+                                <span class="inline-flex items-center gap-1.5 text-[11px] sm:text-xs text-emerald-700 font-semibold px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200">
                                     <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
                                     <span>Bobot Aktual (kg)</span>
                                 </span>
@@ -238,7 +240,7 @@
                                          x-transition:leave-start="opacity-100 scale-100"
                                          x-transition:leave-end="opacity-0 scale-95"
                                          class="absolute z-30 pointer-events-none -translate-x-1/2 -translate-y-full mb-3 pb-2"
-                                         :style="activePt ? `left: ${Math.max(10, Math.min(90, activePt.x))}%; top: ${activePt.y}%;` : ''">
+                                         :style="activePt ? `left: ${Math.max(20, Math.min(80, activePt.x))}%; top: ${activePt.y}%;` : ''">
                                         <div class="relative bg-slate-900/95 backdrop-blur-sm text-white rounded-xl shadow-xl px-3.5 py-2 text-xs border border-slate-700/80 whitespace-nowrap">
                                             <div class="flex items-center gap-1.5 text-slate-300 text-[10px] font-medium border-b border-slate-800 pb-1 mb-1">
                                                 <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -345,8 +347,23 @@
                                     <h3 class="text-sm font-bold text-slate-900">Rekap per Kategori Sampah</h3>
                                     <span class="text-xs text-slate-400">{{ count($tabData['category_recap'] ?? []) }} Jenis</span>
                                 </div>
-                                <div class="overflow-x-auto">
-                                    <table class="w-full text-left text-xs table-fixed">
+                                {{-- Mobile Compact List --}}
+                                <div class="md:hidden divide-y divide-slate-100">
+                                    @forelse($tabData['category_recap'] ?? [] as $row)
+                                        <div class="px-4 py-3 flex items-center justify-between gap-3">
+                                            <div class="min-w-0">
+                                                <div class="font-semibold text-sm text-slate-900 truncate">{{ $row['name'] }}</div>
+                                                <div class="text-xs text-slate-400 mt-0.5">{{ number_format($row['pct'], 1) }}% komposisi</div>
+                                            </div>
+                                            <div class="shrink-0 font-mono text-sm font-bold text-emerald-700">{{ number_format($row['kg'], 1, ',', '.') }} kg</div>
+                                        </div>
+                                    @empty
+                                        <div class="px-4 py-6 text-center text-xs text-slate-400">Belum ada data kategori.</div>
+                                    @endforelse
+                                </div>
+                                {{-- Desktop Table --}}
+                                <div class="hidden md:block overflow-x-auto">
+                                    <table class="w-full min-w-[540px] text-left text-xs table-fixed">
                                         <thead class="bg-slate-50 text-slate-500 font-semibold uppercase tracking-wider text-[11px] border-b border-slate-100">
                                             <tr>
                                                 <th class="py-3 px-3 w-[30%]">Kategori</th>
@@ -385,8 +402,23 @@
                                     <h3 class="text-sm font-bold text-slate-900">Rekap per Sumber Sampah</h3>
                                     <span class="text-xs text-slate-400">Top {{ count($tabData['source_recap'] ?? []) }} Titik Sumber</span>
                                 </div>
-                                <div class="overflow-x-auto">
-                                    <table class="w-full text-left text-xs table-fixed">
+                                {{-- Mobile Compact List --}}
+                                <div class="md:hidden divide-y divide-slate-100">
+                                    @forelse($tabData['source_recap'] ?? [] as $row)
+                                        <div class="px-4 py-3 flex items-center justify-between gap-3">
+                                            <div class="min-w-0">
+                                                <div class="font-semibold text-sm text-slate-900 truncate">{{ $row['name'] }}</div>
+                                                <div class="text-xs text-slate-400 mt-0.5">{{ $row['sessions'] }} kali &bull; {{ number_format($row['pct'], 1) }}%</div>
+                                            </div>
+                                            <div class="shrink-0 font-mono text-sm font-bold text-slate-800">{{ number_format($row['kg'], 1, ',', '.') }} kg</div>
+                                        </div>
+                                    @empty
+                                        <div class="px-4 py-6 text-center text-xs text-slate-400">Belum ada data sumber.</div>
+                                    @endforelse
+                                </div>
+                                {{-- Desktop Table --}}
+                                <div class="hidden md:block overflow-x-auto">
+                                    <table class="w-full min-w-[540px] text-left text-xs table-fixed">
                                         <thead class="bg-slate-50 text-slate-500 font-semibold uppercase tracking-wider text-[11px] border-b border-slate-100">
                                             <tr>
                                                 <th class="py-3 px-3 w-[34%]">Titik Sumber</th>
@@ -428,8 +460,37 @@
                             </div>
                         </div>
 
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-left text-xs border-collapse table-fixed">
+                        {{-- Mobile Compact List --}}
+                        <div class="md:hidden divide-y divide-slate-100">
+                            @forelse($items as $session)
+                                <div class="px-4 py-3 flex items-center justify-between gap-3">
+                                    <div class="min-w-0 flex-1">
+                                        <div class="font-semibold text-sm text-slate-900 truncate">{{ $session->wasteSource?->name ?? 'Titik Kampus Umum' }}</div>
+                                        <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-0.5 text-xs text-slate-500">
+                                            <span>{{ $session->weigh_date ? $session->weigh_date->translatedFormat('d M Y') : '-' }}</span>
+                                            <span>&bull;</span>
+                                            <span class="font-mono font-bold text-emerald-700">{{ number_format($session->total_weight, 1, ',', '.') }} kg</span>
+                                        </div>
+                                    </div>
+                                    <button wire:click="viewSession({{ $session->id }})"
+                                            type="button"
+                                            title="Lihat Rincian Sesi Timbang"
+                                            aria-label="Lihat Rincian Sesi Timbang"
+                                            class="w-9 h-9 inline-flex items-center justify-center rounded-xl text-slate-500 hover:text-emerald-700 bg-slate-50 hover:bg-emerald-50 border border-slate-200 transition-colors cursor-pointer shrink-0">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                        </svg>
+                                    </button>
+                                </div>
+                            @empty
+                                <div class="px-4 py-8 text-center text-xs text-slate-400">Belum ada catatan penimbangan pada periode ini.</div>
+                            @endforelse
+                        </div>
+
+                        {{-- Desktop Table --}}
+                        <div class="hidden md:block overflow-x-auto">
+                            <table class="w-full min-w-[720px] text-left text-xs border-collapse table-fixed">
                                 <thead class="bg-slate-50/75 border-b border-slate-200 text-slate-500 font-semibold uppercase tracking-wider text-[11px]">
                                     <tr>
                                         <th class="py-3 px-3 w-[15%]">Tanggal</th>
@@ -500,54 +561,54 @@
             <!-- TAB 2: PENJUALAN (sales)                                      -->
             <!-- ══════════════════════════════════════════════════════════════ -->
             @elseif ($activeTab === 'sales')
-                <div class="space-y-6">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm relative overflow-hidden">
+                <div class="space-y-5 sm:space-y-6">
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                        <div class="bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-5 shadow-sm relative overflow-hidden">
                             <div class="absolute top-0 left-0 right-0 h-1 bg-emerald-500"></div>
-                            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Pemasukan</span>
-                            <div class="mt-2 flex items-baseline gap-1.5">
-                                <span class="text-2xl font-bold font-mono text-emerald-600">Rp {{ number_format($tabData['total_revenue'] ?? 0, 0, ',', '.') }}</span>
+                            <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-400">Total Pemasukan</span>
+                            <div class="mt-1.5 sm:mt-2 flex items-baseline gap-1">
+                                <span class="text-base sm:text-2xl font-bold font-mono text-emerald-600 truncate">Rp {{ number_format($tabData['total_revenue'] ?? 0, 0, ',', '.') }}</span>
                             </div>
-                            <p class="text-[11px] text-slate-400 mt-1">Penerimaan kas dari penjualan sampah</p>
+                            <p class="hidden sm:block text-[11px] text-slate-400 mt-1">Penerimaan kas dari penjualan sampah</p>
                         </div>
 
-                        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm relative overflow-hidden">
+                        <div class="bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-5 shadow-sm relative overflow-hidden">
                             <div class="absolute top-0 left-0 right-0 h-1 bg-sky-500"></div>
-                            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Volume Terjual</span>
-                            <div class="mt-2 flex items-baseline gap-1.5">
-                                <span class="text-2xl font-bold font-mono text-slate-900">{{ number_format($tabData['total_weight'] ?? 0, 1, ',', '.') }}</span>
-                                <span class="text-xs text-slate-500">kg</span>
+                            <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-400">Volume Terjual</span>
+                            <div class="mt-1.5 sm:mt-2 flex items-baseline gap-1.5">
+                                <span class="text-xl sm:text-2xl font-bold font-mono text-slate-900">{{ number_format($tabData['total_weight'] ?? 0, 1, ',', '.') }}</span>
+                                <span class="text-[11px] sm:text-xs text-slate-500">kg</span>
                             </div>
-                            <p class="text-[11px] text-slate-400 mt-1">Total anorganik tersalurkan</p>
+                            <p class="hidden sm:block text-[11px] text-slate-400 mt-1">Total anorganik tersalurkan</p>
                         </div>
 
-                        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm relative overflow-hidden">
+                        <div class="bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-5 shadow-sm relative overflow-hidden">
                             <div class="absolute top-0 left-0 right-0 h-1 bg-indigo-500"></div>
-                            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Transaksi</span>
-                            <div class="mt-2 flex items-baseline gap-1.5">
-                                <span class="text-2xl font-bold font-mono text-slate-900">{{ $tabData['total_count'] ?? 0 }}</span>
-                                <span class="text-xs text-slate-500">kali penjualan</span>
+                            <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-400">Transaksi</span>
+                            <div class="mt-1.5 sm:mt-2 flex items-baseline gap-1.5">
+                                <span class="text-xl sm:text-2xl font-bold font-mono text-slate-900">{{ $tabData['total_count'] ?? 0 }}</span>
+                                <span class="text-[11px] sm:text-xs text-slate-500">kali</span>
                             </div>
-                            <p class="text-[11px] text-slate-400 mt-1">Transaksi nota tervalidasi</p>
+                            <p class="hidden sm:block text-[11px] text-slate-400 mt-1">Transaksi nota tervalidasi</p>
                         </div>
 
-                        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm relative overflow-hidden">
+                        <div class="bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-5 shadow-sm relative overflow-hidden">
                             <div class="absolute top-0 left-0 right-0 h-1 bg-amber-500"></div>
-                            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Avg Harga Jual</span>
-                            <div class="mt-2 flex items-baseline gap-1.5">
-                                <span class="text-2xl font-bold font-mono text-amber-600">Rp {{ number_format($tabData['avg_price'] ?? 0, 0, ',', '.') }}</span>
-                                <span class="text-xs text-slate-500">/kg</span>
+                            <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-400">Avg Harga Jual</span>
+                            <div class="mt-1.5 sm:mt-2 flex items-baseline gap-1">
+                                <span class="text-base sm:text-2xl font-bold font-mono text-amber-600">Rp {{ number_format($tabData['avg_price'] ?? 0, 0, ',', '.') }}</span>
+                                <span class="text-[11px] sm:text-xs text-slate-500">/kg</span>
                             </div>
-                            <p class="text-[11px] text-slate-400 mt-1">Indeks rata-rata nilai ekonomi</p>
+                            <p class="hidden sm:block text-[11px] text-slate-400 mt-1">Indeks rata-rata nilai ekonomi</p>
                         </div>
                     </div>
 
                     <!-- Penjualan per Kategori Sampah Breakdown Bars (Full Width) -->
-                    <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm">
+                    <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 shadow-sm">
                         <div class="flex items-center justify-between mb-4">
                             <div>
                                 <h3 class="text-sm font-bold text-slate-900">Penjualan per Kategori Sampah</h3>
-                                <p class="text-xs text-slate-400 mt-0.5">Distribusi penerimaan kas dan volume berdasarkan material anorganik</p>
+                                <p class="hidden sm:block text-xs text-slate-400 mt-0.5">Distribusi penerimaan kas dan volume berdasarkan material anorganik</p>
                             </div>
                         </div>
 
@@ -560,14 +621,14 @@
                                     $pct = round(($cRev / $totRev) * 100, 1);
                                 @endphp
                                 <div>
-                                    <div class="flex items-center justify-between text-xs mb-1.5">
-                                        <div class="flex items-center gap-2">
-                                            <span class="font-semibold text-slate-800">{{ $cName }}</span>
+                                    <div class="flex flex-wrap items-center justify-between gap-1 text-xs mb-1.5">
+                                        <div class="flex items-center gap-1.5 min-w-0">
+                                            <span class="font-semibold text-slate-800 truncate">{{ $cName }}</span>
                                             @if($cKg > 0)
-                                                <span class="text-slate-400 font-mono">({{ number_format($cKg, 1) }} kg)</span>
+                                                <span class="text-slate-400 font-mono shrink-0">({{ number_format($cKg, 1) }} kg)</span>
                                             @endif
                                         </div>
-                                        <div class="flex items-center gap-2 font-mono">
+                                        <div class="flex items-center gap-1.5 font-mono shrink-0">
                                             <span class="font-bold text-emerald-700">Rp {{ number_format($cRev, 0, ',', '.') }}</span>
                                             <span class="text-slate-400">({{ $pct }}%)</span>
                                         </div>
@@ -584,14 +645,42 @@
 
                     <!-- Riwayat Penjualan Table (Uniform with sales/index.blade.php) -->
                     <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
-                        <div class="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between">
+                        <div class="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between gap-2">
                             <h3 class="text-sm font-bold text-slate-900">Riwayat Penjualan Sampah</h3>
-                            <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">
-                                ({{ $items->total() }} Transaksi Terdata)
+                            <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 shrink-0">
+                                {{ $items->total() }} Transaksi
                             </span>
                         </div>
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-left text-xs border-collapse table-fixed">
+                        {{-- Mobile Compact List --}}
+                        <div class="md:hidden divide-y divide-slate-100">
+                            @forelse($items as $sale)
+                                <div class="px-4 py-3 flex items-center justify-between gap-3">
+                                    <div class="min-w-0 flex-1">
+                                        <div class="font-semibold text-sm text-slate-900 truncate">{{ $sale->buyer?->name ?? '-' }}</div>
+                                        <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-0.5 text-xs text-slate-500">
+                                            <span>{{ $sale->sale_date ? $sale->sale_date->translatedFormat('d M Y') : '-' }}</span>
+                                            <span>&bull;</span>
+                                            <span class="font-mono font-bold text-emerald-600">Rp {{ number_format($sale->total_amount, 0, ',', '.') }}</span>
+                                        </div>
+                                    </div>
+                                    <button wire:click="viewSale({{ $sale->id }})"
+                                            type="button"
+                                            title="Lihat Rincian Penjualan"
+                                            aria-label="Lihat Rincian Penjualan"
+                                            class="w-9 h-9 inline-flex items-center justify-center rounded-xl text-slate-500 hover:text-emerald-700 bg-slate-50 hover:bg-emerald-50 border border-slate-200 transition cursor-pointer shrink-0">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                        </svg>
+                                    </button>
+                                </div>
+                            @empty
+                                <div class="px-4 py-8 text-center text-xs text-slate-400">Belum ada transaksi penjualan pada periode ini.</div>
+                            @endforelse
+                        </div>
+                        {{-- Desktop Table --}}
+                        <div class="hidden md:block overflow-x-auto">
+                            <table class="w-full min-w-[760px] text-left text-xs border-collapse table-fixed">
                                 <thead class="bg-slate-50/75 border-b border-slate-200 text-slate-500 font-semibold uppercase tracking-wider text-[11px]">
                                     <tr>
                                         <th class="py-3 px-3 w-[14%]">Tanggal</th>
@@ -662,56 +751,74 @@
             <!-- TAB 3: PENGANGKUTAN (pickups)                                 -->
             <!-- ══════════════════════════════════════════════════════════════ -->
             @elseif ($activeTab === 'pickups')
-                <div class="space-y-6">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm relative overflow-hidden">
+                <div class="space-y-5 sm:space-y-6">
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                        <div class="bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-5 shadow-sm relative overflow-hidden">
                             <div class="absolute top-0 left-0 right-0 h-1 bg-amber-500"></div>
-                            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Diangkut</span>
-                            <div class="mt-2 flex items-baseline gap-1.5">
-                                <span class="text-2xl font-bold font-mono text-slate-900">{{ number_format($tabData['total_kg'] ?? 0, 1, ',', '.') }}</span>
-                                <span class="text-xs text-slate-500">kg</span>
+                            <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-400">Total Diangkut</span>
+                            <div class="mt-1.5 sm:mt-2 flex items-baseline gap-1.5">
+                                <span class="text-xl sm:text-2xl font-bold font-mono text-slate-900">{{ number_format($tabData['total_kg'] ?? 0, 1, ',', '.') }}</span>
+                                <span class="text-[11px] sm:text-xs text-slate-500">kg</span>
                             </div>
-                            <p class="text-[11px] text-slate-400 mt-1">Volume residu ke TPA</p>
+                            <p class="hidden sm:block text-[11px] text-slate-400 mt-1">Volume residu ke TPA</p>
                         </div>
 
-                        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm relative overflow-hidden">
+                        <div class="bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-5 shadow-sm relative overflow-hidden">
                             <div class="absolute top-0 left-0 right-0 h-1 bg-rose-500"></div>
-                            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Biaya Angkut</span>
-                            <div class="mt-2 flex items-baseline gap-1.5">
-                                <span class="text-2xl font-bold font-mono text-rose-600">Rp {{ number_format($tabData['total_cost'] ?? 0, 0, ',', '.') }}</span>
+                            <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-400">Total Biaya Angkut</span>
+                            <div class="mt-1.5 sm:mt-2 flex items-baseline gap-1">
+                                <span class="text-base sm:text-2xl font-bold font-mono text-rose-600 truncate">Rp {{ number_format($tabData['total_cost'] ?? 0, 0, ',', '.') }}</span>
                             </div>
-                            <p class="text-[11px] text-slate-400 mt-1">Biaya pengeluaran kas ritase</p>
+                            <p class="hidden sm:block text-[11px] text-slate-400 mt-1">Biaya pengeluaran kas ritase</p>
                         </div>
 
-                        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm relative overflow-hidden">
+                        <div class="bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-5 shadow-sm relative overflow-hidden">
                             <div class="absolute top-0 left-0 right-0 h-1 bg-sky-500"></div>
-                            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Frekuensi Ritase</span>
-                            <div class="mt-2 flex items-baseline gap-1.5">
-                                <span class="text-2xl font-bold font-mono text-slate-900">{{ $tabData['total_trips'] ?? 0 }}</span>
-                                <span class="text-xs text-slate-500">rit</span>
+                            <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-400">Frekuensi Ritase</span>
+                            <div class="mt-1.5 sm:mt-2 flex items-baseline gap-1.5">
+                                <span class="text-xl sm:text-2xl font-bold font-mono text-slate-900">{{ $tabData['total_trips'] ?? 0 }}</span>
+                                <span class="text-[11px] sm:text-xs text-slate-500">rit</span>
                             </div>
-                            <p class="text-[11px] text-slate-400 mt-1">Armada pengangkutan beroperasi</p>
+                            <p class="hidden sm:block text-[11px] text-slate-400 mt-1">Armada pengangkutan beroperasi</p>
                         </div>
 
-                        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm relative overflow-hidden">
+                        <div class="bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-5 shadow-sm relative overflow-hidden">
                             <div class="absolute top-0 left-0 right-0 h-1 bg-indigo-500"></div>
-                            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Avg Biaya / Kg</span>
-                            <div class="mt-2 flex items-baseline gap-1.5">
-                                <span class="text-2xl font-bold font-mono text-indigo-600">Rp {{ number_format($tabData['avg_cost_kg'] ?? 0, 0, ',', '.') }}</span>
-                                <span class="text-xs text-slate-500">/kg</span>
+                            <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-400">Avg Biaya / Kg</span>
+                            <div class="mt-1.5 sm:mt-2 flex items-baseline gap-1">
+                                <span class="text-base sm:text-2xl font-bold font-mono text-indigo-600">Rp {{ number_format($tabData['avg_cost_kg'] ?? 0, 0, ',', '.') }}</span>
+                                <span class="text-[11px] sm:text-xs text-slate-500">/kg</span>
                             </div>
-                            <p class="text-[11px] text-slate-400 mt-1">Tarif efektif armada vendor</p>
+                            <p class="hidden sm:block text-[11px] text-slate-400 mt-1">Tarif efektif armada vendor</p>
                         </div>
                     </div>
 
                     <!-- Perbandingan Vendor Table -->
                     <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
-                        <div class="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between">
-                            <h3 class="text-sm font-bold text-slate-900">Perbandingan Vendor Pengangkut Residu</h3>
-                            <span class="text-xs text-slate-400">{{ count($tabData['vendor_comparison'] ?? []) }} Vendor</span>
+                        <div class="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between gap-2">
+                            <h3 class="text-sm font-bold text-slate-900">Perbandingan Vendor Pengangkut</h3>
+                            <span class="text-xs text-slate-400 shrink-0">{{ count($tabData['vendor_comparison'] ?? []) }} Vendor</span>
                         </div>
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-left text-xs table-fixed">
+                        {{-- Mobile Compact List --}}
+                        <div class="md:hidden divide-y divide-slate-100">
+                            @forelse($tabData['vendor_comparison'] ?? [] as $v)
+                                <div class="px-4 py-3 flex items-center justify-between gap-3">
+                                    <div class="min-w-0">
+                                        <div class="font-semibold text-sm text-slate-900 truncate">{{ $v['name'] }}</div>
+                                        <div class="text-xs text-slate-400 mt-0.5">{{ $v['count'] }} rit &bull; {{ number_format($v['kg'], 1, ',', '.') }} kg</div>
+                                    </div>
+                                    <div class="shrink-0 text-right">
+                                        <div class="font-mono text-sm font-bold text-rose-600">Rp {{ number_format($v['cost'], 0, ',', '.') }}</div>
+                                        <div class="text-[11px] text-slate-400">{{ number_format($v['pct'], 1) }}%</div>
+                                    </div>
+                                </div>
+                            @empty
+                                <div class="px-4 py-6 text-center text-xs text-slate-400">Belum ada data pengangkutan vendor.</div>
+                            @endforelse
+                        </div>
+                        {{-- Desktop Table --}}
+                        <div class="hidden md:block overflow-x-auto">
+                            <table class="w-full min-w-[600px] text-left text-xs table-fixed">
                                 <thead class="bg-slate-50 text-slate-500 font-semibold uppercase tracking-wider text-[11px] border-b border-slate-100">
                                     <tr>
                                         <th class="py-3 px-3 w-[26%]">Nama Vendor</th>
@@ -743,14 +850,42 @@
 
                     <!-- Riwayat Pengangkutan Table (Uniform with pickups/index.blade.php) -->
                     <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
-                        <div class="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between">
+                        <div class="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between gap-2">
                             <h3 class="text-sm font-bold text-slate-900">Riwayat Pengangkutan Residu</h3>
-                            <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">
-                                ({{ $items->total() }} Log Pengangkutan Terdata)
+                            <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 shrink-0">
+                                {{ $items->total() }} Log
                             </span>
                         </div>
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-left text-xs border-collapse table-fixed">
+                        {{-- Mobile Compact List --}}
+                        <div class="md:hidden divide-y divide-slate-100">
+                            @forelse($items as $p)
+                                <div class="px-4 py-3 flex items-center justify-between gap-3">
+                                    <div class="min-w-0 flex-1">
+                                        <div class="font-semibold text-sm text-slate-900 truncate">{{ $p->vendor?->name ?? '-' }}</div>
+                                        <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-0.5 text-xs text-slate-500">
+                                            <span>{{ $p->pickup_date ? $p->pickup_date->translatedFormat('d M Y') : '-' }}</span>
+                                            <span>&bull;</span>
+                                            <span class="font-mono font-bold text-slate-800">{{ number_format($p->volume_kg, 1, ',', '.') }} kg</span>
+                                        </div>
+                                    </div>
+                                    <button wire:click="viewPickup({{ $p->id }})"
+                                            type="button"
+                                            title="Lihat Rincian Pengangkutan"
+                                            aria-label="Lihat Rincian Pengangkutan"
+                                            class="w-9 h-9 inline-flex items-center justify-center rounded-xl text-slate-500 hover:text-emerald-700 bg-slate-50 hover:bg-emerald-50 border border-slate-200 transition cursor-pointer shrink-0">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                        </svg>
+                                    </button>
+                                </div>
+                            @empty
+                                <div class="px-4 py-8 text-center text-xs text-slate-400">Belum ada catatan ritase pengangkutan pada periode ini.</div>
+                            @endforelse
+                        </div>
+                        {{-- Desktop Table --}}
+                        <div class="hidden md:block overflow-x-auto">
+                            <table class="w-full min-w-[780px] text-left text-xs border-collapse table-fixed">
                                 <thead class="bg-slate-50/75 border-b border-slate-200 text-slate-500 font-semibold uppercase tracking-wider text-[11px]">
                                     <tr>
                                         <th class="py-3 px-3 w-[14%]">Tanggal</th>
@@ -825,53 +960,53 @@
             <!-- TAB 4: KEUANGAN (finance)                                     -->
             <!-- ══════════════════════════════════════════════════════════════ -->
             @elseif ($activeTab === 'finance')
-                <div class="space-y-6">
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm relative overflow-hidden">
+                <div class="space-y-5 sm:space-y-6">
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
+                        <div class="bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-5 shadow-sm relative overflow-hidden">
                             <div class="absolute top-0 left-0 right-0 h-1 bg-emerald-500"></div>
-                            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Pemasukan (Kredit)</span>
-                            <div class="mt-2 flex items-baseline gap-1.5">
-                                <span class="text-2xl font-bold font-mono text-emerald-600">Rp {{ number_format($tabData['total_kredit'] ?? 0, 0, ',', '.') }}</span>
+                            <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-400">Pemasukan (Kredit)</span>
+                            <div class="mt-1.5 sm:mt-2 flex items-baseline gap-1">
+                                <span class="text-base sm:text-2xl font-bold font-mono text-emerald-600 truncate">Rp {{ number_format($tabData['total_kredit'] ?? 0, 0, ',', '.') }}</span>
                             </div>
-                            <p class="text-[11px] text-slate-400 mt-1">Penjualan sampah & hasil daur ulang</p>
+                            <p class="hidden sm:block text-[11px] text-slate-400 mt-1">Penjualan sampah & hasil daur ulang</p>
                         </div>
 
-                        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm relative overflow-hidden">
+                        <div class="bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-5 shadow-sm relative overflow-hidden">
                             <div class="absolute top-0 left-0 right-0 h-1 bg-rose-500"></div>
-                            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Pengeluaran (Debet)</span>
-                            <div class="mt-2 flex items-baseline gap-1.5">
-                                <span class="text-2xl font-bold font-mono text-rose-600">Rp {{ number_format($tabData['total_debet'] ?? 0, 0, ',', '.') }}</span>
+                            <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-400">Pengeluaran (Debet)</span>
+                            <div class="mt-1.5 sm:mt-2 flex items-baseline gap-1">
+                                <span class="text-base sm:text-2xl font-bold font-mono text-rose-600 truncate">Rp {{ number_format($tabData['total_debet'] ?? 0, 0, ',', '.') }}</span>
                             </div>
-                            <p class="text-[11px] text-slate-400 mt-1">Biaya angkut, upah & sarana TPS</p>
+                            <p class="hidden sm:block text-[11px] text-slate-400 mt-1">Biaya angkut, upah & sarana TPS</p>
                         </div>
 
-                        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm relative overflow-hidden">
+                        <div class="col-span-2 sm:col-span-1 bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-5 shadow-sm relative overflow-hidden">
                             <div class="absolute top-0 left-0 right-0 h-1 {{ ($tabData['saldo_bersih'] ?? 0) >= 0 ? 'bg-sky-500' : 'bg-rose-500' }}"></div>
-                            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Surplus / Defisit Periode</span>
-                            <div class="mt-2 flex items-baseline gap-1.5">
-                                <span class="text-2xl font-bold font-mono {{ ($tabData['saldo_bersih'] ?? 0) >= 0 ? 'text-sky-600' : 'text-rose-600' }}">
+                            <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-400">Surplus / Defisit Periode</span>
+                            <div class="mt-1.5 sm:mt-2 flex items-baseline gap-1">
+                                <span class="text-lg sm:text-2xl font-bold font-mono {{ ($tabData['saldo_bersih'] ?? 0) >= 0 ? 'text-sky-600' : 'text-rose-600' }}">
                                     Rp {{ number_format($tabData['saldo_bersih'] ?? 0, 0, ',', '.') }}
                                 </span>
                             </div>
-                            <p class="text-[11px] text-slate-400 mt-1">Net arus kas operasional</p>
+                            <p class="hidden sm:block text-[11px] text-slate-400 mt-1">Net arus kas operasional</p>
                         </div>
                     </div>
 
                     <!-- Komposisi Pengeluaran Bars (Full Width) -->
-                    <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm">
+                    <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 shadow-sm">
                         <div class="flex items-center justify-between mb-4">
                             <div>
                                 <h3 class="text-sm font-bold text-slate-900">Komposisi Pengeluaran Operasional TPS3R</h3>
-                                <p class="text-xs text-slate-400 mt-0.5">Rincian alokasi biaya debet kas operasional</p>
+                                <p class="hidden sm:block text-xs text-slate-400 mt-0.5">Rincian alokasi biaya debet kas operasional</p>
                             </div>
                         </div>
 
                         <div class="space-y-4">
                             @forelse($tabData['expense_composition'] ?? [] as $exp)
                                 <div>
-                                    <div class="flex items-center justify-between text-xs mb-1.5">
+                                    <div class="flex flex-wrap items-center justify-between gap-1 text-xs mb-1.5">
                                         <span class="font-semibold text-slate-800">{{ $exp['label'] }}</span>
-                                        <div class="flex items-center gap-2 font-mono">
+                                        <div class="flex items-center gap-1.5 font-mono shrink-0">
                                             <span class="font-bold text-rose-600">Rp {{ number_format($exp['nominal'], 0, ',', '.') }}</span>
                                             <span class="text-slate-400">({{ $exp['pct'] }}%)</span>
                                         </div>
@@ -888,14 +1023,44 @@
 
                     <!-- Arus Kas Harian Table -->
                     <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
-                        <div class="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between">
+                        <div class="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between gap-2">
                             <h3 class="text-sm font-bold text-slate-900">Buku Kas & Mutasi Harian</h3>
-                            <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">
-                                Total: {{ $items->total() }} Transaksi
+                            <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 shrink-0">
+                                {{ $items->total() }} Transaksi
                             </span>
                         </div>
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-left text-xs border-collapse table-fixed">
+                        {{-- Mobile Compact List --}}
+                        <div class="md:hidden divide-y divide-slate-100">
+                            @forelse($items as $row)
+                                <div class="px-4 py-3 flex items-center justify-between gap-3">
+                                    <div class="min-w-0 flex-1">
+                                        <div class="font-semibold text-sm text-slate-900 truncate">{{ $row->keterangan }}</div>
+                                        <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-0.5 text-xs text-slate-500">
+                                            <span>{{ $row->tanggal ? $row->tanggal->translatedFormat('d M Y') : '-' }}</span>
+                                            <span>&bull;</span>
+                                            <span class="font-mono font-bold {{ $row->jenis === 'K' ? 'text-emerald-600' : 'text-rose-600' }}">
+                                                {{ $row->jenis === 'K' ? '+' : '-' }}Rp {{ number_format($row->nominal, 0, ',', '.') }}
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <button wire:click="viewKeuangan({{ $row->id }})"
+                                            type="button"
+                                            title="Lihat Rincian Mutasi Kas"
+                                            aria-label="Lihat Rincian Mutasi Kas"
+                                            class="w-9 h-9 inline-flex items-center justify-center rounded-xl text-slate-500 hover:text-emerald-700 bg-slate-50 hover:bg-emerald-50 border border-slate-200 transition cursor-pointer shrink-0">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                        </svg>
+                                    </button>
+                                </div>
+                            @empty
+                                <div class="px-4 py-8 text-center text-xs text-slate-400">Belum ada mutasi arus kas pada periode ini.</div>
+                            @endforelse
+                        </div>
+                        {{-- Desktop Table --}}
+                        <div class="hidden md:block overflow-x-auto">
+                            <table class="w-full min-w-[780px] text-left text-xs border-collapse table-fixed">
                                 <thead class="bg-slate-50/75 border-b border-slate-200 text-slate-500 font-semibold uppercase tracking-wider text-[11px]">
                                     <tr>
                                         <th class="py-3 px-3 w-[14%]">Tanggal</th>
@@ -966,47 +1131,47 @@
             <!-- TAB 4B: PENGOLAHAN ORGANIK (processing)                        -->
             <!-- ══════════════════════════════════════════════════════════════ -->
             @elseif ($activeTab === 'processing')
-                <div class="space-y-6">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm relative overflow-hidden">
+                <div class="space-y-5 sm:space-y-6">
+                    <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+                        <div class="bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-5 shadow-sm relative overflow-hidden">
                             <div class="absolute top-0 left-0 right-0 h-1 bg-teal-500"></div>
-                            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Organik Diolah Mandiri</span>
-                            <div class="mt-2 flex items-baseline gap-1.5">
-                                <span class="text-2xl font-bold font-mono text-teal-700">{{ number_format($tabData['total_input_kg'] ?? 0, 1, ',', '.') }}</span>
-                                <span class="text-xs text-slate-500">kg</span>
+                            <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-400">Organik Diolah Mandiri</span>
+                            <div class="mt-1.5 sm:mt-2 flex items-baseline gap-1.5">
+                                <span class="text-xl sm:text-2xl font-bold font-mono text-teal-700">{{ number_format($tabData['total_input_kg'] ?? 0, 1, ',', '.') }}</span>
+                                <span class="text-[11px] sm:text-xs text-slate-500">kg</span>
                             </div>
-                            <p class="text-[11px] text-slate-400 mt-1">Total bahan organik yang dikelola sendiri</p>
+                            <p class="hidden sm:block text-[11px] text-slate-400 mt-1">Total bahan organik yang dikelola sendiri</p>
                         </div>
 
-                        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm relative overflow-hidden">
+                        <div class="bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-5 shadow-sm relative overflow-hidden">
                             <div class="absolute top-0 left-0 right-0 h-1 bg-emerald-500"></div>
-                            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Hasil Olah</span>
-                            <div class="mt-2 flex items-baseline gap-1.5">
-                                <span class="text-2xl font-bold font-mono text-emerald-700">{{ number_format($tabData['total_output_kg'] ?? 0, 1, ',', '.') }}</span>
-                                <span class="text-xs text-slate-500">kg</span>
+                            <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-400">Total Hasil Olah</span>
+                            <div class="mt-1.5 sm:mt-2 flex items-baseline gap-1.5">
+                                <span class="text-xl sm:text-2xl font-bold font-mono text-emerald-700">{{ number_format($tabData['total_output_kg'] ?? 0, 1, ',', '.') }}</span>
+                                <span class="text-[11px] sm:text-xs text-slate-500">kg</span>
                             </div>
-                            <p class="text-[11px] text-slate-400 mt-1">Akumulasi pupuk, pakan & produk olah</p>
+                            <p class="hidden sm:block text-[11px] text-slate-400 mt-1">Akumulasi pupuk, pakan & produk olah</p>
                         </div>
 
-                        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm relative overflow-hidden">
+                        <div class="col-span-2 lg:col-span-1 bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-5 shadow-sm relative overflow-hidden">
                             <div class="absolute top-0 left-0 right-0 h-1 bg-sky-500"></div>
-                            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Frekuensi Pengolahan</span>
-                            <div class="mt-2 flex items-baseline gap-1.5">
-                                <span class="text-2xl font-bold font-mono text-slate-900">{{ $tabData['total_batches'] ?? 0 }}</span>
-                                <span class="text-xs text-slate-500">pencatatan</span>
+                            <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-400">Frekuensi Pengolahan</span>
+                            <div class="mt-1.5 sm:mt-2 flex items-baseline gap-1.5">
+                                <span class="text-xl sm:text-2xl font-bold font-mono text-slate-900">{{ $tabData['total_batches'] ?? 0 }}</span>
+                                <span class="text-[11px] sm:text-xs text-slate-500">pencatatan</span>
                             </div>
-                            <p class="text-[11px] text-slate-400 mt-1">Batch pengolahan organik tercatat</p>
+                            <p class="hidden sm:block text-[11px] text-slate-400 mt-1">Batch pengolahan organik tercatat</p>
                         </div>
                     </div>
 
                     @if (!empty($tabData['by_category']))
-                        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+                        <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm">
                             <h3 class="text-sm font-bold text-slate-900 mb-3">Rincian Hasil Olah per Kategori Master</h3>
-                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3">
                                 @foreach ($tabData['by_category'] as $catRow)
-                                    <div class="p-3.5 rounded-xl bg-teal-50/60 border border-teal-100 flex items-center justify-between">
-                                        <span class="text-xs font-semibold text-teal-900">{{ $catRow['category_name'] }}</span>
-                                        <span class="font-mono text-sm font-bold text-teal-700">{{ number_format($catRow['total_output_kg'], 1, ',', '.') }} kg</span>
+                                    <div class="p-3 sm:p-3.5 rounded-xl bg-teal-50/60 border border-teal-100 flex items-center justify-between gap-2">
+                                        <span class="text-xs font-semibold text-teal-900 truncate">{{ $catRow['category_name'] }}</span>
+                                        <span class="font-mono text-sm font-bold text-teal-700 shrink-0">{{ number_format($catRow['total_output_kg'], 1, ',', '.') }} kg</span>
                                     </div>
                                 @endforeach
                             </div>
@@ -1014,14 +1179,42 @@
                     @endif
 
                     <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
-                        <div class="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between">
-                            <h3 class="text-sm font-bold text-slate-900">Riwayat Pengolahan Sampah Organik</h3>
-                            <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">
-                                ({{ $items->total() }} Pencatatan Terdata)
+                        <div class="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between gap-2">
+                            <h3 class="text-sm font-bold text-slate-900">Riwayat Pengolahan Organik</h3>
+                            <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 shrink-0">
+                                {{ $items->total() }} Batch
                             </span>
                         </div>
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-left text-xs border-collapse">
+                        {{-- Mobile Compact List --}}
+                        <div class="md:hidden divide-y divide-slate-100">
+                            @forelse ($items as $proc)
+                                <div class="px-4 py-3 flex items-center justify-between gap-3">
+                                    <div class="min-w-0 flex-1">
+                                        <div class="font-semibold text-sm text-slate-900 truncate">{{ $proc->outputCategory?->name ?? 'Olahan Organik' }}</div>
+                                        <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-0.5 text-xs text-slate-500">
+                                            <span>{{ $proc->process_date ? $proc->process_date->translatedFormat('d M Y') : '-' }}</span>
+                                            <span>&bull;</span>
+                                            <span class="font-mono font-bold text-teal-700">{{ number_format($proc->output_weight_kg, 1, ',', '.') }} kg</span>
+                                        </div>
+                                    </div>
+                                    <button wire:click="viewProcessing({{ $proc->id }})"
+                                            type="button"
+                                            title="Lihat Rincian Pengolahan"
+                                            aria-label="Lihat Rincian Pengolahan"
+                                            class="w-9 h-9 inline-flex items-center justify-center rounded-xl text-slate-500 hover:text-teal-700 bg-slate-50 hover:bg-teal-50 border border-slate-200 transition cursor-pointer shrink-0">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                        </svg>
+                                    </button>
+                                </div>
+                            @empty
+                                <div class="px-4 py-8 text-center text-xs text-slate-400">Belum ada transaksi pengolahan organik pada periode ini.</div>
+                            @endforelse
+                        </div>
+                        {{-- Desktop Table --}}
+                        <div class="hidden md:block overflow-x-auto">
+                            <table class="w-full min-w-[780px] text-left text-xs border-collapse">
                                 <thead class="bg-slate-50/75 border-b border-slate-200 text-slate-500 font-semibold uppercase tracking-wider text-[11px]">
                                     <tr>
                                         <th class="py-3 px-4">Tanggal</th>
@@ -1031,6 +1224,7 @@
                                         <th class="py-3 px-4">Diolah Jadi</th>
                                         <th class="py-3 px-4 text-right">Berat Hasil</th>
                                         <th class="py-3 px-4">Petugas</th>
+                                        <th class="py-3 px-4 text-center">Aksi</th>
                                     </tr>
                                 </thead>
                                 <tbody class="divide-y divide-slate-100 text-slate-700">
@@ -1059,9 +1253,20 @@
                                                 {{ number_format($proc->output_weight_kg, 1, ',', '.') }} kg
                                             </td>
                                             <td class="py-2.5 px-4 text-slate-500 text-[11px]">{{ $proc->creator?->name ?? '-' }}</td>
+                                            <td class="py-2.5 px-4 text-center">
+                                                <button wire:click="viewProcessing({{ $proc->id }})"
+                                                        type="button"
+                                                        title="Lihat Rincian Pengolahan"
+                                                        class="p-1.5 text-slate-400 hover:text-teal-600 rounded-lg hover:bg-teal-50 transition cursor-pointer">
+                                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                                    </svg>
+                                                </button>
+                                            </td>
                                         </tr>
                                     @empty
-                                        <tr><td colspan="7" class="text-center py-6 text-slate-400">Belum ada transaksi pengolahan organik pada periode ini.</td></tr>
+                                        <tr><td colspan="8" class="text-center py-6 text-slate-400">Belum ada transaksi pengolahan organik pada periode ini.</td></tr>
                                     @endforelse
                                 </tbody>
                             </table>
@@ -1076,55 +1281,55 @@
             <!-- TAB 5: PERSENTASE (persen)                                    -->
             <!-- ══════════════════════════════════════════════════════════════ -->
             @elseif ($activeTab === 'persen')
-                <div class="space-y-6">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm relative overflow-hidden">
+                <div class="space-y-5 sm:space-y-6">
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                        <div class="bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-5 shadow-sm relative overflow-hidden">
                             <div class="absolute top-0 left-0 right-0 h-1 bg-teal-500"></div>
-                            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Sampah Terkelola</span>
-                            <div class="mt-2 flex items-baseline gap-1.5">
-                                <span class="text-2xl font-bold font-mono text-teal-700">{{ number_format($tabData['pct_terkelola'] ?? 0, 1, ',', '.') }}%</span>
-                                <span class="text-xs font-mono text-slate-500">({{ number_format($tabData['managed_kg'] ?? 0, 1, ',', '.') }} kg)</span>
+                            <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-400">Sampah Terkelola</span>
+                            <div class="mt-1.5 sm:mt-2 flex flex-wrap items-baseline gap-1">
+                                <span class="text-xl sm:text-2xl font-bold font-mono text-teal-700">{{ number_format($tabData['pct_terkelola'] ?? 0, 1, ',', '.') }}%</span>
+                                <span class="text-[11px] sm:text-xs font-mono text-slate-500">({{ number_format($tabData['managed_kg'] ?? 0, 1, ',', '.') }} kg)</span>
                             </div>
-                            <p class="text-[11px] text-slate-400 mt-1">Dijual + Diolah mandiri (dari total ditangani)</p>
+                            <p class="hidden sm:block text-[11px] text-slate-400 mt-1">Dijual + Diolah mandiri (dari total ditangani)</p>
                         </div>
 
-                        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm relative overflow-hidden">
+                        <div class="bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-5 shadow-sm relative overflow-hidden">
                             <div class="absolute top-0 left-0 right-0 h-1 bg-emerald-500"></div>
-                            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Terjual (Bank Sampah)</span>
-                            <div class="mt-2 flex items-baseline gap-1.5">
-                                <span class="text-2xl font-bold font-mono text-emerald-600">{{ number_format($tabData['sold_kg'] ?? 0, 1, ',', '.') }}</span>
-                                <span class="text-xs text-slate-500">kg</span>
+                            <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-400">Terjual (Bank Sampah)</span>
+                            <div class="mt-1.5 sm:mt-2 flex items-baseline gap-1">
+                                <span class="text-xl sm:text-2xl font-bold font-mono text-emerald-600">{{ number_format($tabData['sold_kg'] ?? 0, 1, ',', '.') }}</span>
+                                <span class="text-[11px] sm:text-xs text-slate-500">kg</span>
                             </div>
-                            <p class="text-[11px] text-slate-400 mt-1">Anorganik terjual ke pengepul mitra</p>
+                            <p class="hidden sm:block text-[11px] text-slate-400 mt-1">Anorganik terjual ke pengepul mitra</p>
                         </div>
 
-                        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm relative overflow-hidden">
+                        <div class="bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-5 shadow-sm relative overflow-hidden">
                             <div class="absolute top-0 left-0 right-0 h-1 bg-sky-500"></div>
-                            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Diolah Mandiri</span>
-                            <div class="mt-2 flex items-baseline gap-1.5">
-                                <span class="text-2xl font-bold font-mono text-sky-700">{{ number_format($tabData['processed_kg'] ?? 0, 1, ',', '.') }}</span>
-                                <span class="text-xs text-slate-500">kg</span>
+                            <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-400">Diolah Mandiri</span>
+                            <div class="mt-1.5 sm:mt-2 flex items-baseline gap-1">
+                                <span class="text-xl sm:text-2xl font-bold font-mono text-sky-700">{{ number_format($tabData['processed_kg'] ?? 0, 1, ',', '.') }}</span>
+                                <span class="text-[11px] sm:text-xs text-slate-500">kg</span>
                             </div>
-                            <p class="text-[11px] text-slate-400 mt-1">Hasil olah: {{ number_format($tabData['processed_output_kg'] ?? 0, 1, ',', '.') }} kg</p>
+                            <p class="hidden sm:block text-[11px] text-slate-400 mt-1">Hasil olah: {{ number_format($tabData['processed_output_kg'] ?? 0, 1, ',', '.') }} kg</p>
                         </div>
 
-                        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm relative overflow-hidden">
+                        <div class="bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-5 shadow-sm relative overflow-hidden">
                             <div class="absolute top-0 left-0 right-0 h-1 bg-amber-500"></div>
-                            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Tidak Terkelola (TPA)</span>
-                            <div class="mt-2 flex items-baseline gap-1.5">
-                                <span class="text-2xl font-bold font-mono text-amber-700">{{ number_format($tabData['pct_tidak_terkelola'] ?? 0, 1, ',', '.') }}%</span>
-                                <span class="text-xs font-mono text-slate-500">({{ number_format($tabData['unmanaged_kg'] ?? 0, 1, ',', '.') }} kg)</span>
+                            <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-400">Tidak Terkelola (TPA)</span>
+                            <div class="mt-1.5 sm:mt-2 flex flex-wrap items-baseline gap-1">
+                                <span class="text-xl sm:text-2xl font-bold font-mono text-amber-700">{{ number_format($tabData['pct_tidak_terkelola'] ?? 0, 1, ',', '.') }}%</span>
+                                <span class="text-[11px] sm:text-xs font-mono text-slate-500">({{ number_format($tabData['unmanaged_kg'] ?? 0, 1, ',', '.') }} kg)</span>
                             </div>
-                            <p class="text-[11px] text-slate-400 mt-1">Total diangkut armada ke TPA</p>
+                            <p class="hidden sm:block text-[11px] text-slate-400 mt-1">Total diangkut armada ke TPA</p>
                         </div>
                     </div>
 
                     <!-- Responsive Full-Width YoY Residual Waste Reduction Chart -->
-                    <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+                    <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 shadow-sm">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 mb-4 sm:mb-5">
                             <div>
                                 <h3 class="text-sm font-bold text-slate-900">Tren Persentase Residu (Year-over-Year)</h3>
-                                <p class="text-xs text-slate-400 mt-0.5">Penurunan rasio residu sampah kampus menuju standar kampus lestari &lt; 10%</p>
+                                <p class="hidden sm:block text-xs text-slate-400 mt-0.5">Penurunan rasio residu sampah kampus menuju standar kampus lestari &lt; 10%</p>
                             </div>
                             <div class="flex flex-wrap items-center gap-3 text-xs">
                                 <div class="flex items-center gap-1.5">
@@ -1158,7 +1363,7 @@
                                  x-transition:leave-start="opacity-100 scale-100"
                                  x-transition:leave-end="opacity-0 scale-95"
                                  class="absolute z-30 pointer-events-none -translate-x-1/2 -translate-y-full mb-3 pb-2"
-                                 :style="activeResidu ? `left: ${activeResidu.x}%; top: ${activeResidu.y}%;` : ''">
+                                 :style="activeResidu ? `left: ${Math.min(Math.max(activeResidu.x, 22), 78)}%; top: ${activeResidu.y}%;` : ''">
                                 <div class="relative bg-slate-900/95 backdrop-blur-sm text-white rounded-xl shadow-xl px-3.5 py-2 text-xs border border-slate-700/80 whitespace-nowrap min-w-[180px]">
                                     <div class="flex items-center justify-between gap-3">
                                         <span class="text-[10px] text-slate-300 font-medium" x-text="activeResidu ? activeResidu.label : ''"></span>
@@ -1259,12 +1464,30 @@
 
                     <!-- Perbandingan Antar Kampus Matrix Table -->
                     <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
-                        <div class="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between">
-                            <h3 class="text-sm font-bold text-slate-900">Perbandingan Matriks Pengelolaan Antar Kampus</h3>
-                            <span class="text-xs text-slate-400">Kampus 1 s.d. 6 UAD</span>
+                        <div class="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between gap-2">
+                            <h3 class="text-sm font-bold text-slate-900">Perbandingan Antar Kampus</h3>
+                            <span class="text-xs text-slate-400 shrink-0">Kampus 1 s.d. 6 UAD</span>
                         </div>
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-left text-xs">
+                        {{-- Mobile Compact List --}}
+                        <div class="md:hidden divide-y divide-slate-100">
+                            @foreach($tabData['campus_rows'] ?? [] as $crow)
+                                <div class="px-4 py-3 flex items-center justify-between gap-3 {{ $campusId == $crow['id'] ? 'bg-emerald-50/50' : '' }}">
+                                    <div class="min-w-0">
+                                        <div class="font-bold text-sm text-slate-900 truncate">{{ $crow['name'] }}</div>
+                                        <div class="text-xs text-slate-500 mt-0.5">
+                                            Terkelola <span class="font-mono font-semibold text-teal-700">{{ number_format($crow['pct_terkelola'] ?? 0, 1) }}%</span>
+                                            &bull; TPA <span class="font-mono font-semibold text-amber-700">{{ number_format($crow['pct_tidak_terkelola'] ?? 0, 1) }}%</span>
+                                        </div>
+                                    </div>
+                                    <div class="shrink-0 text-right font-mono text-xs font-bold {{ $crow['saldo'] >= 0 ? 'text-slate-900' : 'text-rose-600' }}">
+                                        Rp {{ number_format($crow['saldo'], 0, ',', '.') }}
+                                    </div>
+                                </div>
+                            @endforeach
+                        </div>
+                        {{-- Desktop Table --}}
+                        <div class="hidden md:block overflow-x-auto">
+                            <table class="w-full min-w-[780px] text-left text-xs">
                                 <thead class="bg-slate-50 text-slate-500 font-semibold uppercase tracking-wider text-[11px] border-b border-slate-100">
                                     <tr>
                                         <th class="py-3 px-3">Kampus</th>
@@ -1319,45 +1542,45 @@
             <!-- TAB 6: KAP (kap)                                              -->
             <!-- ══════════════════════════════════════════════════════════════ -->
             @elseif ($activeTab === 'kap')
-                <div class="space-y-6">
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm relative overflow-hidden">
+                <div class="space-y-5 sm:space-y-6">
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
+                        <div class="bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-5 shadow-sm relative overflow-hidden">
                             <div class="absolute top-0 left-0 right-0 h-1 bg-sky-500"></div>
-                            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Responden</span>
-                            <div class="mt-2 flex items-baseline gap-1.5">
-                                <span class="text-2xl font-bold font-mono text-slate-900">{{ $tabData['respondent_count'] ?? 0 }}</span>
-                                <span class="text-xs text-slate-500">civitas</span>
+                            <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-400">Total Responden</span>
+                            <div class="mt-1.5 sm:mt-2 flex items-baseline gap-1.5">
+                                <span class="text-xl sm:text-2xl font-bold font-mono text-slate-900">{{ $tabData['respondent_count'] ?? 0 }}</span>
+                                <span class="text-[11px] sm:text-xs text-slate-500">civitas</span>
                             </div>
-                            <p class="text-[11px] text-slate-400 mt-1">Skor Rata-rata: {{ number_format($tabData['overall_avg'] ?? 0, 1) }}/100</p>
+                            <p class="hidden sm:block text-[11px] text-slate-400 mt-1">Skor Rata-rata: {{ number_format($tabData['overall_avg'] ?? 0, 1) }}/100</p>
                         </div>
 
-                        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm relative overflow-hidden">
+                        <div class="bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-5 shadow-sm relative overflow-hidden">
                             <div class="absolute top-0 left-0 right-0 h-1 bg-emerald-500"></div>
-                            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Pernah Sosialisasi</span>
-                            <div class="mt-2 flex items-baseline gap-1.5">
-                                <span class="text-2xl font-bold font-mono text-emerald-600">{{ $tabData['training_count'] ?? 0 }}</span>
-                                <span class="text-xs text-slate-500">orang ({{ $tabData['training_pct'] ?? 0 }}%)</span>
+                            <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-400">Pernah Sosialisasi</span>
+                            <div class="mt-1.5 sm:mt-2 flex flex-wrap items-baseline gap-1">
+                                <span class="text-xl sm:text-2xl font-bold font-mono text-emerald-600">{{ $tabData['training_count'] ?? 0 }}</span>
+                                <span class="text-[11px] sm:text-xs text-slate-500">({{ $tabData['training_pct'] ?? 0 }}%)</span>
                             </div>
-                            <p class="text-[11px] text-slate-400 mt-1">Telah mengikuti edukasi pilah sampah</p>
+                            <p class="hidden sm:block text-[11px] text-slate-400 mt-1">Telah mengikuti edukasi pilah sampah</p>
                         </div>
 
-                        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm relative overflow-hidden">
+                        <div class="col-span-2 sm:col-span-1 bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-5 shadow-sm relative overflow-hidden">
                             <div class="absolute top-0 left-0 right-0 h-1 bg-teal-500"></div>
-                            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Bersedia Relawan</span>
-                            <div class="mt-2 flex items-baseline gap-1.5">
-                                <span class="text-2xl font-bold font-mono text-teal-600">{{ $tabData['volunteer_count'] ?? 0 }}</span>
-                                <span class="text-xs text-slate-500">orang ({{ $tabData['volunteer_pct'] ?? 0 }}%)</span>
+                            <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-400">Bersedia Relawan</span>
+                            <div class="mt-1.5 sm:mt-2 flex flex-wrap items-baseline gap-1.5">
+                                <span class="text-xl sm:text-2xl font-bold font-mono text-teal-600">{{ $tabData['volunteer_count'] ?? 0 }}</span>
+                                <span class="text-[11px] sm:text-xs text-slate-500">orang ({{ $tabData['volunteer_pct'] ?? 0 }}%)</span>
                             </div>
-                            <p class="text-[11px] text-slate-400 mt-1">Siap berkontribusi program kampus</p>
+                            <p class="hidden sm:block text-[11px] text-slate-400 mt-1">Siap berkontribusi program kampus</p>
                         </div>
                     </div>
 
                     <!-- Responsive Full-Width SVG Bar Chart: Indeks per Konstruk Perilaku (Skala 0 - 100) -->
-                    <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+                    <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 shadow-sm">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 mb-4 sm:mb-5">
                             <div>
                                 <h3 class="text-sm font-bold text-slate-900">Grafik Indeks per Konstruk Perilaku</h3>
-                                <p class="text-xs text-slate-400 mt-0.5">Indeks Komposit 4 Konstruk Sikap &amp; Perilaku Pemilahan (Skala 0–100) • {{ $selectedPeriodLabel }} &bull; {{ $selectedCampusName }}</p>
+                                <p class="hidden sm:block text-xs text-slate-400 mt-0.5">Indeks Komposit 4 Konstruk Sikap &amp; Perilaku Pemilahan (Skala 0–100) • {{ $selectedPeriodLabel }} &bull; {{ $selectedCampusName }}</p>
                             </div>
                             <div class="flex flex-wrap items-center gap-3 text-xs">
                                 <div class="flex items-center gap-1.5">
@@ -1395,7 +1618,7 @@
                                  x-transition:leave-start="opacity-100 scale-100"
                                  x-transition:leave-end="opacity-0 scale-95"
                                  class="absolute z-30 pointer-events-none -translate-x-1/2 -translate-y-full mb-3 pb-2"
-                                 :style="activeBar ? `left: ${activeBar.center_x / 10}%; top: ${(activeBar.bar_y / 240) * 100}%;` : ''">
+                                 :style="activeBar ? `left: ${Math.min(Math.max(activeBar.center_x / 10, 22), 78)}%; top: ${(activeBar.bar_y / 240) * 100}%;` : ''">
                                 <div class="relative bg-slate-900/95 backdrop-blur-sm text-white rounded-xl shadow-xl px-4 py-2.5 text-xs border border-slate-700/80 whitespace-nowrap min-w-[210px]">
                                     <div class="flex items-center justify-between gap-3 border-b border-slate-800 pb-1.5 mb-1.5">
                                         <div class="flex items-center gap-1.5">
@@ -1476,8 +1699,8 @@
                                         ({{ $c['sub'] }})
                                     </text>
 
-                                    <!-- Transparent Hover Rect for Easy Trigger -->
-                                    <rect x="{{ $c['bar_x'] - 15 }}" y="30" width="{{ $c['bar_width'] + 30 }}" height="170" fill="transparent" class="cursor-pointer" @mouseenter="activeBar = {{ json_encode($c) }}" />
+                                    <!-- Transparent Hover/Tap Rect for Easy Trigger -->
+                                    <rect x="{{ $c['bar_x'] - 15 }}" y="30" width="{{ $c['bar_width'] + 30 }}" height="170" fill="transparent" class="cursor-pointer" @mouseenter="activeBar = {{ json_encode($c) }}" @click="activeBar = {{ json_encode($c) }}" />
                                 @endforeach
                             </svg>
                         </div>
@@ -1494,8 +1717,22 @@
                                 </div>
                                 <span class="text-xs text-slate-400 font-medium">Skala 0–100</span>
                             </div>
-                            <div class="overflow-x-auto">
-                                <table class="w-full text-left text-xs table-fixed">
+                            <div class="md:hidden divide-y divide-slate-100">
+                                @foreach($tabData['constructs'] ?? [] as $c)
+                                    <div class="px-4 py-3 flex items-center justify-between gap-3">
+                                        <div class="min-w-0">
+                                            <div class="font-bold text-sm text-slate-900 truncate">{{ $c['name'] }}</div>
+                                            <div class="text-xs text-slate-400 mt-0.5 truncate">{{ $c['sub'] }}</div>
+                                        </div>
+                                        <div class="shrink-0 flex items-center gap-2">
+                                            <span class="font-mono text-sm font-bold text-slate-900">{{ number_format($c['score'], 1) }}</span>
+                                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold border {{ $c['tag_class'] }}">{{ $c['interpretation'] }}</span>
+                                        </div>
+                                    </div>
+                                @endforeach
+                            </div>
+                            <div class="hidden md:block overflow-x-auto">
+                                <table class="w-full min-w-[540px] text-left text-xs table-fixed">
                                     <thead class="bg-slate-50 text-slate-500 font-semibold uppercase tracking-wider text-[11px] border-b border-slate-100">
                                         <tr>
                                             <th class="py-3 px-3.5 w-[30%]">Konstruk</th>
@@ -1563,12 +1800,25 @@
 
                     <!-- Perbandingan KAP Antar Kampus -->
                     <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
-                        <div class="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between">
+                        <div class="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between gap-2">
                             <h3 class="text-sm font-bold text-slate-900">Perbandingan Skor KAP Antar Kampus</h3>
-                            <span class="text-xs text-slate-400">Kampus 1 s.d. 6</span>
+                            <span class="text-xs text-slate-400 shrink-0">Kampus 1 s.d. 6</span>
                         </div>
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-left text-xs table-fixed">
+                        {{-- Mobile Compact List --}}
+                        <div class="md:hidden divide-y divide-slate-100">
+                            @foreach($tabData['campus_kap'] ?? [] as $ck)
+                                <div class="px-4 py-3 flex items-center justify-between gap-3">
+                                    <div class="min-w-0">
+                                        <div class="font-bold text-sm text-slate-900 truncate">{{ $ck['name'] }}</div>
+                                        <div class="text-xs text-slate-400 mt-0.5">{{ $ck['n'] }} responden</div>
+                                    </div>
+                                    <div class="shrink-0 font-mono text-sm font-bold text-emerald-600">{{ number_format($ck['score'], 1) }}</div>
+                                </div>
+                            @endforeach
+                        </div>
+                        {{-- Desktop Table --}}
+                        <div class="hidden md:block overflow-x-auto">
+                            <table class="w-full min-w-[600px] text-left text-xs table-fixed">
                                 <thead class="bg-slate-50 text-slate-500 font-semibold uppercase tracking-wider text-[11px] border-b border-slate-100">
                                     <tr>
                                         <th class="py-3 px-3 w-[25%]">Kampus</th>
@@ -1597,14 +1847,42 @@
 
                     <!-- Riwayat Respons Civitas Detail Table (Uniform with kap/index.blade.php) -->
                     <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
-                        <div class="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between">
-                            <h3 class="text-sm font-bold text-slate-900">Riwayat Respons Civitas Akademika</h3>
-                            <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">
-                                ({{ $items->total() }} Responden Terdata)
+                        <div class="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between gap-2">
+                            <h3 class="text-sm font-bold text-slate-900">Riwayat Respons Civitas</h3>
+                            <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 shrink-0">
+                                {{ $items->total() }} Responden
                             </span>
                         </div>
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-left text-xs border-collapse table-fixed">
+                        {{-- Mobile Compact List --}}
+                        <div class="md:hidden divide-y divide-slate-100">
+                            @forelse($items as $survey)
+                                <div class="px-4 py-3 flex items-center justify-between gap-3">
+                                    <div class="min-w-0 flex-1">
+                                        <div class="font-semibold text-sm text-slate-900 truncate">{{ $survey->respondent_name ?: 'Anonim' }}</div>
+                                        <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-0.5 text-xs text-slate-500">
+                                            <span>{{ $survey->survey_date ? $survey->survey_date->format('d/m/Y') : '-' }}</span>
+                                            <span>&bull;</span>
+                                            <span class="font-mono font-bold text-slate-900">Skor {{ number_format($survey->overall_score, 1) }}</span>
+                                        </div>
+                                    </div>
+                                    <button type="button"
+                                            wire:click="viewSurvey({{ $survey->id }})"
+                                            title="Lihat Rincian Jawaban Responden"
+                                            aria-label="Lihat Rincian Jawaban Responden"
+                                            class="w-9 h-9 inline-flex items-center justify-center rounded-xl text-slate-500 hover:text-emerald-700 bg-slate-50 hover:bg-emerald-50 border border-slate-200 transition cursor-pointer shrink-0">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                        </svg>
+                                    </button>
+                                </div>
+                            @empty
+                                <div class="px-4 py-8 text-center text-xs text-slate-400">Belum ada data respons kuesioner pada periode ini.</div>
+                            @endforelse
+                        </div>
+                        {{-- Desktop Table --}}
+                        <div class="hidden md:block overflow-x-auto">
+                            <table class="w-full min-w-[820px] text-left text-xs border-collapse table-fixed">
                                 <thead class="bg-slate-50/75 border-b border-slate-200 text-slate-500 font-semibold uppercase tracking-wider text-[11px]">
                                     <tr>
                                         <th class="py-3 px-3 w-[11%]">Tanggal</th>
@@ -1695,10 +1973,11 @@
         <template x-teleport="body">
             <div class="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm animate-fadeIn"
                  x-data
+                 @click.self="$wire.closeViewModal()"
                  @keydown.escape.window="$wire.closeViewModal()">
-                <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
                     <!-- Header Modal Detail -->
-                    <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between sticky top-0 bg-white z-10">
+                    <div class="px-5 sm:px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-white shrink-0">
                         <div>
                             <div class="flex items-center gap-2">
                                 <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800 font-mono">
@@ -1718,7 +1997,7 @@
                     </div>
 
                     <!-- Body Modal Detail -->
-                    <div class="p-6 space-y-5">
+                    <div class="p-5 sm:p-6 space-y-5 overflow-y-auto flex-1">
                         <!-- Kartu Highlight -->
                         <div class="grid grid-cols-2 gap-3">
                             <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/60">
@@ -1737,22 +2016,22 @@
 
                         <!-- Info Lokasi & Petugas -->
                         <div class="rounded-xl border border-slate-200 divide-y divide-slate-100 overflow-hidden text-xs">
-                            <div class="px-4 py-2.5 flex justify-between bg-slate-50/50">
-                                <span class="text-slate-500 font-medium">Kampus Asal</span>
-                                <span class="font-semibold text-slate-800">{{ $selectedSession->campus?->name }}</span>
+                            <div class="px-4 py-2.5 flex justify-between gap-3 bg-slate-50/50">
+                                <span class="text-slate-500 font-medium shrink-0">Kampus Asal</span>
+                                <span class="font-semibold text-slate-800 text-right">{{ $selectedSession->campus?->name }}</span>
                             </div>
-                            <div class="px-4 py-2.5 flex justify-between">
-                                <span class="text-slate-500 font-medium">Titik Sumber Pengumpulan</span>
-                                <span class="font-semibold text-slate-800">{{ $selectedSession->wasteSource?->name ?? 'Titik Kampus Umum' }}</span>
+                            <div class="px-4 py-2.5 flex justify-between gap-3">
+                                <span class="text-slate-500 font-medium shrink-0">Titik Sumber Pengumpulan</span>
+                                <span class="font-semibold text-slate-800 text-right">{{ $selectedSession->wasteSource?->name ?? 'Titik Kampus Umum' }}</span>
                             </div>
-                            <div class="px-4 py-2.5 flex justify-between bg-slate-50/50">
-                                <span class="text-slate-500 font-medium">Petugas Pencatat</span>
-                                <span class="font-semibold text-slate-800">{{ $selectedSession->creator?->name ?? 'Petugas TPS' }}</span>
+                            <div class="px-4 py-2.5 flex justify-between gap-3 bg-slate-50/50">
+                                <span class="text-slate-500 font-medium shrink-0">Petugas Pencatat</span>
+                                <span class="font-semibold text-slate-800 text-right">{{ $selectedSession->creator?->name ?? 'Petugas TPS' }}</span>
                             </div>
                             @if ($selectedSession->notes)
-                                <div class="px-4 py-2.5 flex justify-between">
-                                    <span class="text-slate-500 font-medium">Catatan Sesi</span>
-                                    <span class="text-slate-700 italic">{{ $selectedSession->notes }}</span>
+                                <div class="px-4 py-2.5 flex justify-between gap-3">
+                                    <span class="text-slate-500 font-medium shrink-0">Catatan Sesi</span>
+                                    <span class="text-slate-700 italic text-right">{{ $selectedSession->notes }}</span>
                                 </div>
                             @endif
                         </div>
@@ -1760,8 +2039,8 @@
                         <!-- Tabel Breakdown Item -->
                         <div>
                             <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Breakdown Komposisi Item</h4>
-                            <div class="rounded-xl border border-slate-200 overflow-hidden text-xs">
-                                <table class="w-full text-left">
+                            <div class="rounded-xl border border-slate-200 overflow-x-auto text-xs">
+                                <table class="w-full min-w-[440px] text-left">
                                     <thead class="bg-slate-50 text-slate-600 font-bold border-b border-slate-200 text-[11px]">
                                         <tr>
                                             <th class="py-2.5 px-3">Jenis Sampah</th>
@@ -1805,8 +2084,8 @@
                     </div>
 
                     <!-- Footer Modal Detail -->
-                    <div class="px-6 py-3.5 border-t border-slate-100 bg-slate-50/50 flex justify-end">
-                        <button type="button" wire:click="closeViewModal" class="py-2 px-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold shadow-xs transition cursor-pointer">
+                    <div class="px-5 sm:px-6 py-3.5 border-t border-slate-100 bg-slate-50/50 flex justify-end shrink-0">
+                        <button type="button" wire:click="closeViewModal" class="w-full sm:w-auto inline-flex items-center justify-center py-2.5 px-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold shadow-xs transition cursor-pointer min-h-[40px]">
                             Tutup Rincian
                         </button>
                     </div>
@@ -1820,10 +2099,11 @@
         <template x-teleport="body">
             <div class="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm animate-fadeIn"
                  x-data
+                 @click.self="$wire.closeViewModal()"
                  @keydown.escape.window="$wire.closeViewModal()">
-                <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
                     <!-- Header Modal Detail -->
-                    <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between sticky top-0 bg-white z-10">
+                    <div class="px-5 sm:px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-white shrink-0">
                         <div>
                             <div class="flex items-center gap-2">
                                 <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-sky-100 text-sky-800 font-mono">
@@ -1841,7 +2121,7 @@
                     </div>
 
                     <!-- Body Modal Detail -->
-                    <div class="p-6 space-y-5">
+                    <div class="p-5 sm:p-6 space-y-5 overflow-y-auto flex-1">
                         <div class="grid grid-cols-2 gap-3">
                             <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/60">
                                 <span class="text-[11px] font-medium text-slate-500">Total Berat Terjual</span>
@@ -1851,30 +2131,30 @@
                             </div>
                             <div class="p-3.5 rounded-xl bg-emerald-50/60 border border-emerald-200/60">
                                 <span class="text-[11px] font-medium text-emerald-700">Total Nilai Penjualan</span>
-                                <div class="font-mono text-xl font-bold text-emerald-700 mt-0.5">
+                                <div class="font-mono text-lg sm:text-xl font-bold text-emerald-700 mt-0.5 truncate">
                                     Rp {{ number_format($selectedSale->total_amount, 0, ',', '.') }}
                                 </div>
                             </div>
                         </div>
 
                         <div class="rounded-xl border border-slate-200 divide-y divide-slate-100 overflow-hidden text-xs">
-                            <div class="px-4 py-2.5 flex justify-between bg-slate-50/50">
-                                <span class="text-slate-500 font-medium">Kampus Asal</span>
-                                <span class="font-semibold text-slate-800">{{ $selectedSale->campus?->name }}</span>
+                            <div class="px-4 py-2.5 flex justify-between gap-3 bg-slate-50/50">
+                                <span class="text-slate-500 font-medium shrink-0">Kampus Asal</span>
+                                <span class="font-semibold text-slate-800 text-right">{{ $selectedSale->campus?->name }}</span>
                             </div>
-                            <div class="px-4 py-2.5 flex justify-between">
-                                <span class="text-slate-500 font-medium">Pembeli / Pengepul Mitra</span>
-                                <span class="font-semibold text-slate-800">{{ $selectedSale->buyer?->name }}</span>
+                            <div class="px-4 py-2.5 flex justify-between gap-3">
+                                <span class="text-slate-500 font-medium shrink-0">Pembeli / Pengepul Mitra</span>
+                                <span class="font-semibold text-slate-800 text-right">{{ $selectedSale->buyer?->name }}</span>
                             </div>
-                            <div class="px-4 py-2.5 flex justify-between bg-slate-50/50">
-                                <span class="text-slate-500 font-medium">Petugas Pencatat</span>
-                                <span class="font-semibold text-slate-800">{{ $selectedSale->creator?->name ?? 'Petugas TPS' }}</span>
+                            <div class="px-4 py-2.5 flex justify-between gap-3 bg-slate-50/50">
+                                <span class="text-slate-500 font-medium shrink-0">Petugas Pencatat</span>
+                                <span class="font-semibold text-slate-800 text-right">{{ $selectedSale->creator?->name ?? 'Petugas TPS' }}</span>
                             </div>
                         </div>
 
                         <!-- Tabel Items -->
-                        <div class="rounded-xl border border-slate-200 overflow-hidden text-xs">
-                            <table class="w-full text-left">
+                        <div class="rounded-xl border border-slate-200 overflow-x-auto text-xs">
+                            <table class="w-full min-w-[420px] text-left">
                                 <thead class="bg-slate-50 text-slate-600 font-bold border-b border-slate-200 text-[11px]">
                                     <tr>
                                         <th class="py-2.5 px-3">Jenis Sampah</th>
@@ -1897,8 +2177,8 @@
                         </div>
                     </div>
 
-                    <div class="px-6 py-3.5 border-t border-slate-100 bg-slate-50/50 flex justify-end">
-                        <button type="button" wire:click="closeViewModal" class="py-2 px-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold cursor-pointer">
+                    <div class="px-5 sm:px-6 py-3.5 border-t border-slate-100 bg-slate-50/50 flex justify-end shrink-0">
+                        <button type="button" wire:click="closeViewModal" class="w-full sm:w-auto inline-flex items-center justify-center py-2.5 px-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold cursor-pointer min-h-[40px]">
                             Tutup Rincian
                         </button>
                     </div>
@@ -1912,10 +2192,11 @@
         <template x-teleport="body">
             <div class="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm animate-fadeIn"
                  x-data
+                 @click.self="$wire.closeViewModal()"
                  @keydown.escape.window="$wire.closeViewModal()">
-                <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-xl max-h-[90vh] overflow-y-auto">
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-xl max-h-[90vh] flex flex-col overflow-hidden">
                     <!-- Header Modal Detail -->
-                    <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between sticky top-0 bg-white z-10">
+                    <div class="px-5 sm:px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-white shrink-0">
                         <div>
                             <div class="flex items-center gap-2">
                                 <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800 font-mono">
@@ -1933,7 +2214,7 @@
                     </div>
 
                     <!-- Body Modal Detail -->
-                    <div class="p-6 space-y-5">
+                    <div class="p-5 sm:p-6 space-y-5 overflow-y-auto flex-1">
                         <div class="grid grid-cols-2 gap-3">
                             <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/60">
                                 <span class="text-[11px] font-medium text-slate-500">Volume Muatan Terangkut</span>
@@ -1943,38 +2224,38 @@
                             </div>
                             <div class="p-3.5 rounded-xl bg-rose-50/60 border border-rose-200/60">
                                 <span class="text-[11px] font-medium text-rose-600">Total Biaya Operasional</span>
-                                <div class="font-mono text-xl font-bold text-rose-700 mt-0.5">
+                                <div class="font-mono text-lg sm:text-xl font-bold text-rose-700 mt-0.5 truncate">
                                     Rp {{ number_format($selectedPickup->total_cost, 0, ',', '.') }}
                                 </div>
                             </div>
                         </div>
 
                         <div class="rounded-xl border border-slate-200 divide-y divide-slate-100 overflow-hidden text-xs">
-                            <div class="px-4 py-2.5 flex justify-between bg-slate-50/50">
-                                <span class="text-slate-500 font-medium">Kampus Asal</span>
-                                <span class="font-semibold text-slate-800">{{ $selectedPickup->campus?->name }}</span>
+                            <div class="px-4 py-2.5 flex justify-between gap-3 bg-slate-50/50">
+                                <span class="text-slate-500 font-medium shrink-0">Kampus Asal</span>
+                                <span class="font-semibold text-slate-800 text-right">{{ $selectedPickup->campus?->name }}</span>
                             </div>
-                            <div class="px-4 py-2.5 flex justify-between">
-                                <span class="text-slate-500 font-medium">Vendor Pengangkut</span>
-                                <span class="font-semibold text-slate-800">{{ $selectedPickup->vendor?->name }}</span>
+                            <div class="px-4 py-2.5 flex justify-between gap-3">
+                                <span class="text-slate-500 font-medium shrink-0">Vendor Pengangkut</span>
+                                <span class="font-semibold text-slate-800 text-right">{{ $selectedPickup->vendor?->name }}</span>
                             </div>
-                            <div class="px-4 py-2.5 flex justify-between bg-slate-50/50">
-                                <span class="text-slate-500 font-medium">Tarif Satuan</span>
-                                <span class="font-mono font-semibold text-slate-800">Rp {{ number_format($selectedPickup->cost_per_kg, 0, ',', '.') }} /kg</span>
+                            <div class="px-4 py-2.5 flex justify-between gap-3 bg-slate-50/50">
+                                <span class="text-slate-500 font-medium shrink-0">Tarif Satuan</span>
+                                <span class="font-mono font-semibold text-slate-800 text-right">Rp {{ number_format($selectedPickup->cost_per_kg, 0, ',', '.') }} /kg</span>
                             </div>
-                            <div class="px-4 py-2.5 flex justify-between">
-                                <span class="text-slate-500 font-medium">Armada & Pengemudi</span>
-                                <span class="font-semibold text-slate-800">{{ $selectedPickup->driver_name ?: '-' }} ({{ $selectedPickup->vehicle_plate ?: '-' }})</span>
+                            <div class="px-4 py-2.5 flex justify-between gap-3">
+                                <span class="text-slate-500 font-medium shrink-0">Armada &amp; Pengemudi</span>
+                                <span class="font-semibold text-slate-800 text-right">{{ $selectedPickup->driver_name ?: '-' }} ({{ $selectedPickup->vehicle_plate ?: '-' }})</span>
                             </div>
-                            <div class="px-4 py-2.5 flex justify-between bg-slate-50/50">
-                                <span class="text-slate-500 font-medium">Petugas Pencatat</span>
-                                <span class="font-semibold text-slate-800">{{ $selectedPickup->creator?->name ?? 'Petugas TPS' }}</span>
+                            <div class="px-4 py-2.5 flex justify-between gap-3 bg-slate-50/50">
+                                <span class="text-slate-500 font-medium shrink-0">Petugas Pencatat</span>
+                                <span class="font-semibold text-slate-800 text-right">{{ $selectedPickup->creator?->name ?? 'Petugas TPS' }}</span>
                             </div>
                         </div>
                     </div>
 
-                    <div class="px-6 py-3.5 border-t border-slate-100 bg-slate-50/50 flex justify-end">
-                        <button type="button" wire:click="closeViewModal" class="py-2 px-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold cursor-pointer">
+                    <div class="px-5 sm:px-6 py-3.5 border-t border-slate-100 bg-slate-50/50 flex justify-end shrink-0">
+                        <button type="button" wire:click="closeViewModal" class="w-full sm:w-auto inline-flex items-center justify-center py-2.5 px-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold cursor-pointer min-h-[40px]">
                             Tutup Rincian
                         </button>
                     </div>
@@ -1988,10 +2269,11 @@
         <template x-teleport="body">
             <div class="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm animate-fadeIn"
                  x-data
+                 @click.self="$wire.closeViewModal()"
                  @keydown.escape.window="$wire.closeViewModal()">
-                <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
                     <!-- Header Modal Detail -->
-                    <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between sticky top-0 bg-white z-10">
+                    <div class="px-5 sm:px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-white shrink-0">
                         <div>
                             <div class="flex items-center gap-2">
                                 <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800 font-mono">
@@ -2009,7 +2291,7 @@
                     </div>
 
                     <!-- Body Modal Detail -->
-                    <div class="p-6 space-y-5">
+                    <div class="p-5 sm:p-6 space-y-5 overflow-y-auto flex-1">
                         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs">
                             <div class="p-2.5 rounded-xl bg-sky-50 border border-sky-100">
                                 <span class="block text-[10px] text-sky-800 font-semibold uppercase">Knowledge</span>
@@ -2030,29 +2312,29 @@
                         </div>
 
                         <div class="rounded-xl border border-slate-200 divide-y divide-slate-100 overflow-hidden text-xs">
-                            <div class="px-4 py-2.5 flex justify-between bg-slate-50/50">
-                                <span class="text-slate-500 font-medium">Nama Responden</span>
-                                <span class="font-semibold text-slate-800">{{ $selectedSurvey->respondent_name ?: 'Anonim' }}</span>
+                            <div class="px-4 py-2.5 flex justify-between gap-3 bg-slate-50/50">
+                                <span class="text-slate-500 font-medium shrink-0">Nama Responden</span>
+                                <span class="font-semibold text-slate-800 text-right">{{ $selectedSurvey->respondent_name ?: 'Anonim' }}</span>
                             </div>
-                            <div class="px-4 py-2.5 flex justify-between">
-                                <span class="text-slate-500 font-medium">Status / Peran</span>
-                                <span class="font-semibold text-slate-800">{{ $selectedSurvey->role_label }}</span>
+                            <div class="px-4 py-2.5 flex justify-between gap-3">
+                                <span class="text-slate-500 font-medium shrink-0">Status / Peran</span>
+                                <span class="font-semibold text-slate-800 text-right">{{ $selectedSurvey->role_label }}</span>
                             </div>
-                            <div class="px-4 py-2.5 flex justify-between bg-slate-50/50">
-                                <span class="text-slate-500 font-medium">Kampus & Fakultas / Unit</span>
-                                <span class="font-semibold text-slate-800">{{ $selectedSurvey->campus?->name }} - {{ $selectedSurvey->faculty_unit }}</span>
+                            <div class="px-4 py-2.5 flex justify-between gap-3 bg-slate-50/50">
+                                <span class="text-slate-500 font-medium shrink-0">Kampus &amp; Fakultas / Unit</span>
+                                <span class="font-semibold text-slate-800 text-right">{{ $selectedSurvey->campus?->name }} - {{ $selectedSurvey->faculty_unit }}</span>
                             </div>
                             @if ($selectedSurvey->feedback)
-                                <div class="px-4 py-2.5 flex justify-between">
-                                    <span class="text-slate-500 font-medium">Masukan & Saran</span>
-                                    <span class="text-slate-700 italic max-w-sm text-right">{{ $selectedSurvey->feedback }}</span>
+                                <div class="px-4 py-2.5 flex justify-between gap-3">
+                                    <span class="text-slate-500 font-medium shrink-0">Masukan &amp; Saran</span>
+                                    <span class="text-slate-700 italic text-right">{{ $selectedSurvey->feedback }}</span>
                                 </div>
                             @endif
                         </div>
                     </div>
 
-                    <div class="px-6 py-3.5 border-t border-slate-100 bg-slate-50/50 flex justify-end">
-                        <button type="button" wire:click="closeViewModal" class="py-2 px-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold cursor-pointer">
+                    <div class="px-5 sm:px-6 py-3.5 border-t border-slate-100 bg-slate-50/50 flex justify-end shrink-0">
+                        <button type="button" wire:click="closeViewModal" class="w-full sm:w-auto inline-flex items-center justify-center py-2.5 px-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold cursor-pointer min-h-[40px]">
                             Tutup Rincian
                         </button>
                     </div>
@@ -2066,23 +2348,24 @@
         <template x-teleport="body">
             <div class="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm animate-fadeIn"
                  x-data
+                 @click.self="$wire.closeViewModal()"
                  @keydown.escape.window="$wire.closeViewModal()">
-                <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-lg overflow-hidden">
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden">
                     <!-- Header Modal Detail -->
-                    <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
-                        <div class="flex items-center gap-2">
+                    <div class="px-5 sm:px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50 shrink-0">
+                        <div class="flex flex-wrap items-center gap-2">
                             <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-800 font-mono">
                                 MUTASI #KAS-{{ str_pad($selectedKeuangan->id, 5, '0', STR_PAD_LEFT) }}
                             </span>
                             <h3 class="text-sm font-bold text-slate-900">Rincian Transaksi Jurnal Buku Kas</h3>
                         </div>
-                        <button wire:click="closeViewModal" type="button" class="p-1.5 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-100 transition cursor-pointer">
+                        <button wire:click="closeViewModal" type="button" class="p-1.5 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-100 transition cursor-pointer shrink-0">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                         </button>
                     </div>
 
                     <!-- Body Modal Detail -->
-                    <div class="p-6 space-y-4">
+                    <div class="p-5 sm:p-6 space-y-4 overflow-y-auto flex-1">
                         <div class="grid grid-cols-2 gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-100 text-xs">
                             <div>
                                 <span class="text-[11px] text-slate-400 block">Unit Kampus</span>
@@ -2123,16 +2406,115 @@
                             </p>
                         </div>
 
-                        <div class="flex items-center justify-between text-xs text-slate-400 pt-2 border-t border-slate-100">
+                        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 pt-2 border-t border-slate-100">
                             <span>Petugas: <strong class="text-slate-600">{{ $selectedKeuangan->creator?->name ?? 'Petugas TPS' }}</strong></span>
                             <span>Tercatat: {{ $selectedKeuangan->created_at->format('d/m/Y H:i') }} WIB</span>
                         </div>
+                    </div>
 
-                        <div class="pt-3 border-t border-slate-100 flex justify-end">
-                            <button wire:click="closeViewModal" type="button" class="py-2 px-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold cursor-pointer">
-                                Tutup Rincian
-                            </button>
+                    <div class="px-5 sm:px-6 py-3.5 border-t border-slate-100 bg-slate-50/50 flex justify-end shrink-0">
+                        <button wire:click="closeViewModal" type="button" class="w-full sm:w-auto inline-flex items-center justify-center py-2.5 px-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold cursor-pointer min-h-[40px]">
+                            Tutup Rincian
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </template>
+    @endif
+
+    <!-- 6. Modal Detail Pengolahan Organik -->
+    @if ($viewProcessingId && $selectedProcessing)
+        <template x-teleport="body">
+            <div class="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm animate-fadeIn"
+                 x-data
+                 @click.self="$wire.closeViewModal()"
+                 @keydown.escape.window="$wire.closeViewModal()">
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
+                    <!-- Header Modal Detail -->
+                    <div class="px-5 sm:px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-white shrink-0">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-teal-100 text-teal-800 font-mono">
+                                    OLAH #PROC-{{ str_pad($selectedProcessing->id, 5, '0', STR_PAD_LEFT) }}
+                                </span>
+                                <span class="text-xs text-slate-400 font-medium">
+                                    {{ $selectedProcessing->process_date ? $selectedProcessing->process_date->translatedFormat('d F Y') : '-' }}
+                                </span>
+                            </div>
+                            <h3 class="text-base font-bold text-slate-900 mt-1">Rincian Pengolahan Sampah Organik</h3>
                         </div>
+                        <button wire:click="closeViewModal" type="button" class="p-1.5 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-100 transition cursor-pointer">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                        </button>
+                    </div>
+
+                    <!-- Body Modal Detail -->
+                    <div class="p-5 sm:p-6 space-y-5 overflow-y-auto flex-1">
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/60">
+                                <span class="text-[11px] font-medium text-slate-500">Total Input Organik</span>
+                                <div class="font-mono text-xl font-bold text-slate-900 mt-0.5">
+                                    {{ number_format($selectedProcessing->input_weight_kg, 1, ',', '.') }} <span class="text-xs font-sans font-normal text-slate-500">kg</span>
+                                </div>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-teal-50/70 border border-teal-200/60">
+                                <span class="text-[11px] font-medium text-teal-700">Hasil Olahan</span>
+                                <div class="font-mono text-xl font-bold text-teal-700 mt-0.5">
+                                    {{ number_format($selectedProcessing->output_weight_kg, 1, ',', '.') }} <span class="text-xs font-sans font-normal text-teal-600">kg</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="rounded-xl border border-slate-200 divide-y divide-slate-100 overflow-hidden text-xs">
+                            <div class="px-4 py-2.5 flex justify-between gap-3 bg-slate-50/50">
+                                <span class="text-slate-500 font-medium shrink-0">Kampus Asal</span>
+                                <span class="font-semibold text-slate-800 text-right">{{ $selectedProcessing->campus?->name ?? '-' }}</span>
+                            </div>
+                            <div class="px-4 py-2.5 flex justify-between gap-3">
+                                <span class="text-slate-500 font-medium shrink-0">Kategori Hasil Olah</span>
+                                <span class="font-semibold text-teal-700 text-right">{{ $selectedProcessing->outputCategory?->name ?? '-' }}</span>
+                            </div>
+                            <div class="px-4 py-2.5 flex justify-between gap-3 bg-slate-50/50">
+                                <span class="text-slate-500 font-medium shrink-0">Petugas Pencatat</span>
+                                <span class="font-semibold text-slate-800 text-right">{{ $selectedProcessing->creator?->name ?? 'Petugas TPS' }}</span>
+                            </div>
+                            @if ($selectedProcessing->notes)
+                                <div class="px-4 py-2.5 flex justify-between gap-3">
+                                    <span class="text-slate-500 font-medium shrink-0">Catatan</span>
+                                    <span class="text-slate-700 italic text-right">{{ $selectedProcessing->notes }}</span>
+                                </div>
+                            @endif
+                        </div>
+
+                        <div>
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Bahan Organik yang Diolah</h4>
+                            <div class="rounded-xl border border-slate-200 overflow-x-auto text-xs">
+                                <table class="w-full min-w-[340px] text-left">
+                                    <thead class="bg-slate-50 text-slate-600 font-bold border-b border-slate-200 text-[11px]">
+                                        <tr>
+                                            <th class="py-2.5 px-3">Jenis Sampah Organik</th>
+                                            <th class="py-2.5 px-3 text-right">Berat (kg)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-100 text-slate-700">
+                                        @forelse ($selectedProcessing->items as $pItem)
+                                            <tr>
+                                                <td class="py-2.5 px-3 font-semibold">{{ $pItem->wasteType?->name ?? '-' }}</td>
+                                                <td class="py-2.5 px-3 text-right font-mono font-bold text-slate-900">{{ number_format($pItem->weight_kg, 1, ',', '.') }} kg</td>
+                                            </tr>
+                                        @empty
+                                            <tr><td colspan="2" class="py-4 text-center text-slate-400">Tidak ada rincian bahan.</td></tr>
+                                        @endforelse
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="px-5 sm:px-6 py-3.5 border-t border-slate-100 bg-slate-50/50 flex justify-end shrink-0">
+                        <button type="button" wire:click="closeViewModal" class="w-full sm:w-auto inline-flex items-center justify-center py-2.5 px-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold cursor-pointer min-h-[40px]">
+                            Tutup Rincian
+                        </button>
                     </div>
                 </div>
             </div>

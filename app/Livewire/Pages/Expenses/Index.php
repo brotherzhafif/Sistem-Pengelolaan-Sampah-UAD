@@ -23,6 +23,11 @@ class Index extends Component
     public string $filterDateTo = '';
     public int $perPage = 10;
 
+    public function updatingSelectedCampusId(): void { $this->resetPage(); }
+    public function updatingFilterCategoryId(): void { $this->resetPage(); }
+    public function updatingFilterDateFrom(): void { $this->resetPage(); }
+    public function updatingFilterDateTo(): void { $this->resetPage(); }
+
     public function updatingPerPage(): void
     {
         $this->resetPage();
@@ -141,6 +146,11 @@ class Index extends Component
     public function viewExpense(int $id): void
     {
         $this->viewExpenseId = $id;
+    }
+
+    public function closeViewModal(): void
+    {
+        $this->viewExpenseId = null;
     }
 
     public function openEditModal(int $id): void

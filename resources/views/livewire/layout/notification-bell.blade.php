@@ -1,6 +1,6 @@
 <div>
 @if($totalAlerts > 0)
-<div class="fixed bottom-6 right-6 sm:bottom-8 sm:right-8 z-40" 
+<div class="fixed bottom-4 right-4 sm:bottom-8 sm:right-8 z-40" 
      x-data="{ notifOpen: false }" 
      @click.outside="notifOpen = false"
      @keydown.escape.window="notifOpen = false">
@@ -32,7 +32,7 @@
          x-transition:leave="transition ease-in duration-150"
          x-transition:leave-start="opacity-100 scale-100 translate-y-0"
          x-transition:leave-end="opacity-0 scale-95 translate-y-2"
-         class="absolute right-0 bottom-full mb-3 w-80 sm:w-96 rounded-2xl bg-white/95 backdrop-blur-md shadow-2xl border border-slate-200/90 z-50 overflow-hidden divide-y divide-slate-100">
+         class="absolute right-0 bottom-full mb-3 w-[calc(100vw-2rem)] max-w-sm rounded-2xl bg-white/95 backdrop-blur-md shadow-2xl border border-slate-200/90 z-50 overflow-hidden divide-y divide-slate-100">
         
         <!-- Header Popup -->
         <div class="p-3.5 bg-slate-50/90 flex items-center justify-between border-b border-slate-100">
