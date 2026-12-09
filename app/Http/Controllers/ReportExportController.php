@@ -185,7 +185,7 @@ class ReportExportController extends Controller
 
             case 'finance':
                 $data['title'] = 'LAPORAN REKAPITULASI BUKU KAS OPERASIONAL TPS';
-                $query = Keuangan::with('campus')
+                $query = Keuangan::with(['campus', 'expense.category'])
                     ->when($campusId, fn($q) => $q->where('campus_id', $campusId))
                     ->when($dateFrom, fn($q) => $q->whereDate('transaction_date', '>=', $dateFrom))
                     ->when($dateTo, fn($q) => $q->whereDate('transaction_date', '<=', $dateTo))
@@ -208,7 +208,7 @@ class ReportExportController extends Controller
                         'date' => Carbon::parse($trx->tanggal)->format('d/m/Y'),
                         'campus' => $trx->campus?->name ?? '-',
                         'jenis' => $trx->jenis === 'K' ? 'Kredit (Masuk)' : 'Debet (Keluar)',
-                        'sumber' => ucfirst(str_replace('_', ' ', $trx->sumber)),
+                        'sumber' => ucfirst(str_replace('_', ' ', $trx->sumber)) . ($trx->expense_category_name ? ' - ' . $trx->expense_category_name : ''),
                         'keterangan' => $trx->keterangan ?: '-',
                         'debet' => $trx->jenis === 'D' ? (float) $trx->nominal : 0,
                         'kredit' => $trx->jenis === 'K' ? (float) $trx->nominal : 0,
@@ -562,7 +562,7 @@ class ReportExportController extends Controller
                     fputcsv($handle, []);
                     fputcsv($handle, ['No', 'Tanggal', 'Unit Kampus', 'Jenis Arus', 'Kategori Sumber', 'Keterangan Transaksi', 'Debet (Keluar Rp)', 'Kredit (Masuk Rp)']);
 
-                    $records = Keuangan::with('campus')
+                    $records = Keuangan::with(['campus', 'expense.category'])
                         ->when($campusId, fn($q) => $q->where('campus_id', $campusId))
                         ->when($dateFrom, fn($q) => $q->whereDate('transaction_date', '>=', $dateFrom))
                         ->when($dateTo, fn($q) => $q->whereDate('transaction_date', '<=', $dateTo))
@@ -584,7 +584,7 @@ class ReportExportController extends Controller
                             Carbon::parse($trx->tanggal)->format('Y-m-d'),
                             $trx->campus?->name ?? '-',
                             $trx->jenis === 'K' ? 'Kredit (Penerimaan)' : 'Debet (Pengeluaran)',
-                            ucfirst(str_replace('_', ' ', $trx->sumber)),
+                            ucfirst(str_replace('_', ' ', $trx->sumber)) . ($trx->expense_category_name ? ' - ' . $trx->expense_category_name : ''),
                             $trx->keterangan ?: '-',
                             $debet,
                             $kredit,

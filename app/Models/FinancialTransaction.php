@@ -40,6 +40,16 @@ class FinancialTransaction extends Model
         return $this->belongsTo(User::class, 'created_by');
     }
 
+    public function expense(): BelongsTo
+    {
+        return $this->belongsTo(Expense::class, 'ref_id');
+    }
+
+    public function isOperationalSource(): bool
+    {
+        return in_array(strtolower((string) $this->source), ['operational', 'operasional'], true);
+    }
+
     /**
      * Scope query berdasarkan ID Kampus.
      */
@@ -99,7 +109,7 @@ class FinancialTransaction extends Model
      */
     public static function getDetailedTransaction(int $id): ?self
     {
-        return static::with(['campus', 'creator'])->find($id);
+        return static::with(['campus', 'creator', 'expense.category'])->find($id);
     }
 
     /**
@@ -119,7 +129,7 @@ class FinancialTransaction extends Model
             default => $source
         };
 
-        return static::with(['campus', 'creator'])
+        return static::with(['campus', 'creator', 'expense.category'])
             ->when($campusId, fn($q) => $q->where('campus_id', $campusId))
             ->when($dateFrom, fn($q) => $q->whereDate('transaction_date', '>=', $dateFrom))
             ->when($dateTo, fn($q) => $q->whereDate('transaction_date', '<=', $dateTo))
@@ -221,7 +231,41 @@ class FinancialTransaction extends Model
     public function getJenisAttribute() { return in_array($this->type, ['credit', 'K', 'kredit']) ? 'K' : 'D'; }
     public function getSumberAttribute() { return $this->source; }
     public function getNominalAttribute() { return $this->amount; }
-    public function getKeteranganAttribute() { return $this->description; }
+    public function getKeteranganAttribute() { return $this->display_description; }
+
+    public function getDisplayDescriptionAttribute(): string
+    {
+        $desc = trim((string) $this->description);
+        if ($desc === '') {
+            return '';
+        }
+
+        if ($this->isOperationalSource()) {
+            $stripped = preg_replace('/^Pengeluaran Operasional\s*\[[^\]]+\]\s*:\s*/i', '', $desc);
+            if ($stripped !== null) {
+                return trim($stripped);
+            }
+        }
+
+        return $desc;
+    }
+
+    public function getExpenseCategoryNameAttribute(): ?string
+    {
+        if (!$this->isOperationalSource()) {
+            return null;
+        }
+
+        if ($this->ref_id && $this->expense?->category?->name) {
+            return $this->expense->category->name;
+        }
+
+        if (preg_match('/^Pengeluaran Operasional\s*\[([^\]]+)\]\s*:/i', trim((string) $this->description), $matches)) {
+            return trim($matches[1]);
+        }
+
+        return null;
+    }
 
     /**
      * Memeriksa keterikatan data transaksi kas dengan modul transaksi asal.

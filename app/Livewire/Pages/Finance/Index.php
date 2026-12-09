@@ -157,7 +157,7 @@ class Index extends Component
         $this->editCampusId = $tx->campus_id;
         $this->editDate = $tx->transaction_date ? $tx->transaction_date->format('Y-m-d') : Carbon::today()->format('Y-m-d');
         $this->editAmount = (string) (float) $tx->amount;
-        $this->editDescription = (string) ($tx->description ?? '');
+        $this->editDescription = $tx->display_description;
         $this->editSource = (string) $tx->source;
         $this->editType = (string) $tx->type;
         $this->editBindingInfo = $tx->getBindingInfo();
@@ -215,7 +215,7 @@ class Index extends Component
     {
         $tx = Keuangan::find($id);
         $this->deleteTransactionId = $id;
-        $this->deleteTransactionDesc = $tx ? ($tx->description ?: 'Transaksi #' . $tx->id . ' (Rp ' . number_format($tx->amount, 0, ',', '.') . ')') : '';
+        $this->deleteTransactionDesc = $tx ? ($tx->display_description ?: 'Transaksi #' . $tx->id . ' (Rp ' . number_format($tx->amount, 0, ',', '.') . ')') : '';
         $this->deleteBindingInfo = $tx ? $tx->getBindingInfo() : null;
         $this->showDeleteModal = true;
     }

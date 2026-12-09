@@ -159,14 +159,13 @@ class Expense extends Model
     {
         static::created(function (Expense $expense) {
             if ($expense->amount > 0) {
-                $categoryName = $expense->category?->name ?? 'Operasional Umum';
                 Keuangan::recordTransaction(
                     campusId: $expense->campus_id,
                     date: $expense->expense_date,
                     jenis: 'D', // Debet = Pengeluaran / Biaya
                     sumber: 'operasional',
                     nominal: (float) $expense->amount,
-                    keterangan: 'Pengeluaran Operasional [' . $categoryName . ']: ' . ($expense->description ?: 'Tanpa keterangan'),
+                    keterangan: $expense->description ?: 'Tanpa keterangan',
                     refId: $expense->id,
                     createdBy: $expense->created_by
                 );

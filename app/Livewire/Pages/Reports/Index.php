@@ -186,7 +186,7 @@ class Index extends Component
             : null;
 
         $selectedKeuangan = $this->viewKeuanganId
-            ? Keuangan::with(['campus', 'creator'])->find($this->viewKeuanganId)
+            ? Keuangan::with(['campus', 'creator', 'expense.category'])->find($this->viewKeuanganId)
             : null;
         $selectedProcessing = $this->viewProcessingId
             ? OrganicProcessing::with(['campus', 'creator', 'outputCategory', 'items.wasteType'])->find($this->viewProcessingId)
@@ -436,7 +436,7 @@ class Index extends Component
                 ->when($this->filterDateTo, fn($q) => $q->whereDate('transaction_date', '<=', $this->filterDateTo));
 
             $pagedData = (clone $baseQuery)
-                ->with(['campus', 'creator'])
+                ->with(['campus', 'creator', 'expense.category'])
                 ->orderBy('transaction_date', 'desc')
                 ->orderBy('id', 'desc')
                 ->paginate(8);

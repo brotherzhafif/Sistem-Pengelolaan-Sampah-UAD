@@ -153,8 +153,7 @@ class ExpenseController extends Controller
 
             // Sinkronisasi Transaksi Keuangan Buku Kas (Debet)
             $ft = FinancialTransaction::where('source', 'operational')->where('ref_id', $expense->id)->first();
-            $categoryName = ExpenseCategory::find($categoryId)?->name ?? 'Operasional Umum';
-            $ftDesc = 'Pengeluaran Operasional [' . $categoryName . ']: ' . ($cleanDesc ?: 'Tanpa keterangan');
+            $ftDesc = $cleanDesc ?: 'Tanpa keterangan';
 
             if ($ft) {
                 $ft->update([

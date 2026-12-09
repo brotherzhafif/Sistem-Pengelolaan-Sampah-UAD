@@ -1037,6 +1037,10 @@
                                         <div class="font-semibold text-sm text-slate-900 truncate">{{ $row->keterangan }}</div>
                                         <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-0.5 text-xs text-slate-500">
                                             <span>{{ $row->tanggal ? $row->tanggal->translatedFormat('d M Y') : '-' }}</span>
+                                            @if ($row->expense_category_name)
+                                                <span>&bull;</span>
+                                                <span class="text-slate-600 font-medium">{{ $row->expense_category_name }}</span>
+                                            @endif
                                             <span>&bull;</span>
                                             <span class="font-mono font-bold {{ $row->jenis === 'K' ? 'text-emerald-600' : 'text-rose-600' }}">
                                                 {{ $row->jenis === 'K' ? '+' : '-' }}Rp {{ number_format($row->nominal, 0, ',', '.') }}
@@ -1081,7 +1085,12 @@
                                             </td>
                                             <td class="py-2.5 px-3">
                                                 <div class="font-semibold text-slate-900 truncate">{{ $row->campus?->name ?? '-' }}</div>
-                                                <div class="text-[10px] text-slate-500 capitalize mt-0.5 truncate">{{ str_replace('_', ' ', $row->sumber) }}</div>
+                                                <div class="text-[10px] text-slate-500 capitalize mt-0.5 truncate">
+                                                    {{ str_replace('_', ' ', $row->sumber) }}
+                                                    @if ($row->expense_category_name)
+                                                        <span class="text-slate-400">&bull; {{ $row->expense_category_name }}</span>
+                                                    @endif
+                                                </div>
                                             </td>
                                             <td class="py-2.5 px-3">
                                                 @if ($row->jenis === 'K')
@@ -2385,6 +2394,12 @@
                                 <span class="text-[11px] text-slate-400 block">Sumber Transaksi</span>
                                 <span class="font-bold text-slate-800 capitalize">{{ str_replace('_', ' ', $selectedKeuangan->sumber) }}</span>
                             </div>
+                            @if ($selectedKeuangan->expense_category_name)
+                                <div class="col-span-2">
+                                    <span class="text-[11px] text-slate-400 block">Kategori Pengeluaran</span>
+                                    <span class="font-bold text-slate-900">{{ $selectedKeuangan->expense_category_name }}</span>
+                                </div>
+                            @endif
                         </div>
 
                         <div class="p-3.5 rounded-xl border {{ $selectedKeuangan->jenis === 'K' ? 'border-emerald-200 bg-emerald-50/40' : 'border-rose-200 bg-rose-50/40' }}">

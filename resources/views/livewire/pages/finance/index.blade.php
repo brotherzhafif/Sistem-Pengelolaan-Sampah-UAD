@@ -202,10 +202,15 @@
                             <div class="px-4 py-3 flex items-center justify-between gap-3">
                                 <div class="min-w-0 flex-1">
                                     <p class="text-sm font-semibold text-slate-900 truncate">{{ $entry->keterangan ?: ucfirst(str_replace('_', ' ', $entry->sumber)) }}</p>
-                                    <div class="flex items-center gap-1.5 mt-1">
+                                    <div class="flex flex-wrap items-center gap-1.5 mt-1">
                                         <span class="px-1.5 py-0.5 rounded text-[10px] font-bold {{ $entry->jenis === 'K' ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700' }}">
                                             {{ $entry->jenis === 'K' ? 'Kredit' : 'Debet' }}
                                         </span>
+                                        @if ($entry->expense_category_name)
+                                            <span class="px-1.5 py-0.5 rounded text-[10px] font-medium bg-slate-100 text-slate-600 truncate max-w-[130px]">
+                                                {{ $entry->expense_category_name }}
+                                            </span>
+                                        @endif
                                         <span class="text-[11px] text-slate-500 truncate">{{ $entry->tanggal->format('d M Y') }}</span>
                                     </div>
                                 </div>
@@ -255,8 +260,11 @@
                                             <span class="inline-block px-1.5 py-0.5 rounded text-[10px] font-semibold bg-slate-100 text-slate-700 truncate max-w-full" title="{{ $entry->campus->name }}">
                                                 {{ $entry->campus->name }}
                                             </span>
-                                            <div class="text-[10px] text-slate-500 capitalize mt-0.5 font-medium truncate" title="{{ str_replace('_', ' ', $entry->sumber) }}">
+                                            <div class="text-[10px] text-slate-500 capitalize mt-0.5 font-medium truncate" title="{{ str_replace('_', ' ', $entry->sumber) }}{{ $entry->expense_category_name ? ' - ' . $entry->expense_category_name : '' }}">
                                                 {{ str_replace('_', ' ', $entry->sumber) }}
+                                                @if ($entry->expense_category_name)
+                                                    <span class="text-slate-400 font-normal">&bull; {{ $entry->expense_category_name }}</span>
+                                                @endif
                                             </div>
                                         </td>
                                         <td class="py-2.5 px-2 truncate">
@@ -589,6 +597,12 @@
                                         <span class="text-[11px] text-slate-400 block">Sumber Transaksi</span>
                                         <span class="font-bold text-slate-800 capitalize">{{ str_replace('_', ' ', $detailedTransaction->sumber) }}</span>
                                     </div>
+                                    @if ($detailedTransaction->expense_category_name)
+                                        <div class="sm:col-span-2">
+                                            <span class="text-[11px] text-slate-400 block">Kategori Pengeluaran</span>
+                                            <span class="font-bold text-slate-900">{{ $detailedTransaction->expense_category_name }}</span>
+                                        </div>
+                                    @endif
                                 </div>
 
                                 <div class="p-3.5 rounded-xl border {{ $detailedTransaction->jenis === 'K' ? 'border-emerald-200 bg-emerald-50/40' : 'border-rose-200 bg-rose-50/40' }}">
