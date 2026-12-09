@@ -10,6 +10,11 @@
     }
 }
 
+select:not([multiple]) {
+    padding-right: 2.25rem !important;
+    background-position: right 0.55rem center;
+}
+
 [x-cloak] {
     display: none !important;
 }

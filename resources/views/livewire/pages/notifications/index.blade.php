@@ -39,7 +39,10 @@
                     </svg>
                 </div>
                 <div class="min-w-0">
-                    <p class="text-[11px] text-slate-500 font-medium truncate">Peringatan / Kritis</p>
+                    <p class="text-[11px] text-slate-500 font-medium truncate">
+                        <span class="sm:hidden">Peringatan</span>
+                        <span class="hidden sm:inline">Peringatan / Kritis</span>
+                    </p>
                     <p class="text-xl sm:text-2xl font-black text-slate-900 leading-tight">{{ $dangerCount + $warningCount }}</p>
                     <p class="hidden sm:block text-[10px] text-slate-400">{{ $dangerCount }} kritis &bull; {{ $warningCount }} peringatan</p>
                 </div>

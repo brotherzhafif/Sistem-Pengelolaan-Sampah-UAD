@@ -35,16 +35,17 @@
          class="absolute right-0 bottom-full mb-3 w-[calc(100vw-2rem)] max-w-sm rounded-2xl bg-white/95 backdrop-blur-md shadow-2xl border border-slate-200/90 z-50 overflow-hidden divide-y divide-slate-100">
         
         <!-- Header Popup -->
-        <div class="p-3.5 bg-slate-50/90 flex items-center justify-between border-b border-slate-100">
-            <div class="flex items-center gap-2">
-                <span class="text-xs font-bold text-slate-900">Peringatan Operasional</span>
-                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700">
-                    {{ $totalAlerts }} Peringatan
+        <div class="px-3.5 py-3 bg-slate-50/90 flex items-center justify-between gap-2 border-b border-slate-100">
+            <div class="flex items-center gap-1.5 min-w-0">
+                <span class="text-xs font-bold text-slate-900 truncate">Peringatan Operasional</span>
+                <span class="inline-flex items-center justify-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700 whitespace-nowrap shrink-0 leading-tight">
+                    <span class="sm:hidden">{{ $totalAlerts }}</span>
+                    <span class="hidden sm:inline">{{ $totalAlerts }} Peringatan</span>
                 </span>
             </div>
             <a href="{{ route('notifications') }}"
                @click="notifOpen = false"
-               class="text-[10px] text-emerald-600 hover:text-emerald-700 font-semibold transition">
+               class="text-[11px] text-emerald-600 hover:text-emerald-700 font-semibold transition whitespace-nowrap shrink-0">
                 Lihat Semua
             </a>
         </div>

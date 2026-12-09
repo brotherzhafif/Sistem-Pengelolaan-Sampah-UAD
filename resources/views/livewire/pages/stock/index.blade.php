@@ -128,7 +128,7 @@
                     </div>
 
                     <div class="grid grid-cols-2 sm:flex items-center gap-2 w-full sm:w-auto">
-                        <select wire:model.live="filterCategory" aria-label="Filter Kategori" class="w-full sm:w-auto text-xs font-medium border-slate-200 rounded-lg px-2.5 py-2 sm:py-1.5 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
+                        <select wire:model.live="filterCategory" aria-label="Filter Kategori" class="w-full sm:w-auto sm:min-w-[145px] text-xs font-medium border-slate-200 rounded-lg px-2.5 py-2 sm:py-1.5 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
                             <option value="all">Semua Kategori</option>
                             <option value="Organik">Organik</option>
                             <option value="Anorganik">Anorganik</option>
@@ -136,7 +136,7 @@
                             <option value="B3">B3</option>
                         </select>
 
-                        <select wire:model.live="filterSellable" aria-label="Filter Status" class="w-full sm:w-auto text-xs font-medium border-slate-200 rounded-lg px-2.5 py-2 sm:py-1.5 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
+                        <select wire:model.live="filterSellable" aria-label="Filter Status" class="w-full sm:w-auto sm:min-w-[145px] text-xs font-medium border-slate-200 rounded-lg px-2.5 py-2 sm:py-1.5 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
                             <option value="all">Semua Status</option>
                             <option value="sellable">Siap Jual</option>
                             <option value="non_sellable">Non-Komersial</option>

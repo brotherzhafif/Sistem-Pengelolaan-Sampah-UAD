@@ -851,11 +851,13 @@
                             <div class="p-6 text-center text-xs text-slate-400">Belum ada riwayat pengeluaran operasional.</div>
                         @endforelse
                     </div>
-                    <div class="p-3 bg-slate-50/60 border-t border-slate-100 text-center">
-                        <a href="{{ route('expenses') }}" class="inline-flex items-center justify-center text-xs font-semibold text-rose-600 hover:text-rose-700">
-                            Buka Modul Pengeluaran
-                        </a>
-                    </div>
+                    @if ($roleMode !== 'auditor')
+                        <div class="p-3 bg-slate-50/60 border-t border-slate-100 text-center">
+                            <a href="{{ route('expenses') }}" class="inline-flex items-center justify-center text-xs font-semibold text-rose-600 hover:text-rose-700">
+                                Buka Modul Pengeluaran
+                            </a>
+                        </div>
+                    @endif
                 @endif
             </div>
 

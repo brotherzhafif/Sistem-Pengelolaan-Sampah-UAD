@@ -20,7 +20,7 @@ class Sidebar extends Component
     {
         // Hanya Super Admin / Auditor yang bisa berpindah kampus global
         $user = auth()->user();
-        $canSwitch = $user->hasRole(['super_admin', 'Super Admin', 'auditor_pimpinan', 'Auditor / Pimpinan']) || !$user->campus_id;
+        $canSwitch = $user->hasRole(['super_admin', 'Super Admin', 'viewer', 'Viewer', 'auditor_pimpinan', 'Auditor / Pimpinan']) || !$user->campus_id;
         if (!$canSwitch) {
             return;
         }
@@ -45,7 +45,7 @@ class Sidebar extends Component
     public function render()
     {
         $user = auth()->user();
-        $isSuperAdmin = $user->hasRole(['super_admin', 'Super Admin']) || !$user->campus_id;
+        $isSuperAdmin = $user->hasRole(['super_admin', 'Super Admin']);
         $isAuditor = $user->hasRole(['viewer', 'Viewer', 'auditor_pimpinan', 'Auditor / Pimpinan']);
         $isAdminKampus = $user->hasRole(['admin_kampus', 'Admin Kampus', 'koordinator_tps3r', 'Koordinator TPS3R']);
         $isPetugasTps = $user->hasRole(['petugas_tps', 'Petugas TPS', 'operator_timbangan', 'Operator Timbangan']);
