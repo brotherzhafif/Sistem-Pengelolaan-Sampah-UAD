@@ -124,7 +124,7 @@ class Campus extends Model
             if (!$primaryUrl) { $primaryUrl = route('users'); $primaryLabel = 'Lihat Pengguna'; }
         }
         if (WasteSource::where('campus_id', $this->id)->exists()) {
-            $features[] = 'Sumber Sampah (Master Data)';
+            $features[] = 'Sumber Sampah';
             if (!$primaryUrl) { $primaryUrl = route('master-data'); $primaryLabel = 'Lihat Master Data'; }
         }
         if (WeighingSession::where('campus_id', $this->id)->exists()) {

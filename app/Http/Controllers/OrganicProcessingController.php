@@ -65,7 +65,7 @@ class OrganicProcessingController extends Controller
         ], [
             'campus_id.required' => 'Unit kampus wajib dipilih.',
             'process_date.required' => 'Tanggal pengolahan wajib diisi.',
-            'organic_output_category_id.required' => 'Jenis hasil olahan (Master Data) wajib dipilih.',
+            'organic_output_category_id.required' => 'Jenis hasil olahan wajib dipilih.',
             'output_weight_kg.required' => 'Berat hasil setelah diolah wajib diisi.',
             'output_weight_kg.min' => 'Berat hasil setelah diolah minimal 0.01 kg.',
             'items.required' => 'Rincian sampah organik yang diolah wajib diisi.',
@@ -210,7 +210,7 @@ class OrganicProcessingController extends Controller
         ], [
             'campus_id.required' => 'Unit kampus wajib dipilih.',
             'process_date.required' => 'Tanggal pengolahan wajib diisi.',
-            'organic_output_category_id.required' => 'Jenis hasil olahan (Master Data) wajib dipilih.',
+            'organic_output_category_id.required' => 'Jenis hasil olahan wajib dipilih.',
             'output_weight_kg.required' => 'Berat hasil setelah diolah wajib diisi.',
             'output_weight_kg.min' => 'Berat hasil setelah diolah minimal 0.01 kg.',
             'items.required' => 'Rincian sampah organik yang diolah wajib diisi.',

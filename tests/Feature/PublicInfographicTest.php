@@ -127,7 +127,9 @@ class PublicInfographicTest extends TestCase
             ->assertSee('75,0%')
             ->assertSee('20,0')
             ->assertSee('25,0%')
-            ->assertSee('Pupuk 14,0 kg')
+            ->assertSee('14,0 kg')
+            ->assertDontSee('Pupuk 14,0 kg')
+            ->assertDontSee('Master Data')
             ->assertDontSee('Wujudkan Kampus Hijau')
             ->assertDontSee('54.000')
             ->assertDontSee('Rp ');

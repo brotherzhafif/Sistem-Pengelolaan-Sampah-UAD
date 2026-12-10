@@ -145,7 +145,7 @@ class MasterDataSeeder extends Seeder
             ExpenseCategory::firstOrCreate(['name' => $categoryName]);
         }
 
-        // 4b. Seed Contoh Kategori Hasil Pengolahan Organik (Master Data)
+        // 4b. Seed Contoh Kategori Hasil Pengolahan Organik
         $organicOutputs = [
             'Pupuk',
             'Pakan',
