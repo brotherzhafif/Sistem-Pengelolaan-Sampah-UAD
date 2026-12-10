@@ -19,6 +19,56 @@
 
     <div class="py-4 sm:py-6">
         <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 space-y-4 sm:space-y-5">
+            <!-- Filter & Action Toolbar -->
+            <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+                <div class="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 w-full xl:flex-1">
+                    @if ($isSuperAdmin)
+                        <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 w-full sm:flex-1 sm:min-w-[190px]">
+                            <label class="text-[11px] sm:text-xs font-medium text-slate-500 shrink-0">Kampus:</label>
+                            <select wire:model.live="selectedCampusId" class="w-full sm:flex-1 sm:min-w-[165px] text-xs font-medium border-slate-200 rounded-lg pl-3 pr-10 py-2 sm:py-1.5 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
+                                <option value="">Semua Kampus</option>
+                                @foreach ($campuses as $c)
+                                    <option value="{{ $c->id }}">{{ $c->name }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                    @endif
+
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 w-full sm:flex-1 sm:min-w-[190px]">
+                        <label class="text-[11px] sm:text-xs font-medium text-slate-500 shrink-0">Kategori:</label>
+                        <select wire:model.live="filterCategoryId" class="w-full sm:flex-1 sm:min-w-[165px] text-xs font-medium border-slate-200 rounded-lg pl-3 pr-10 py-2 sm:py-1.5 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
+                            <option value="">Semua Kategori</option>
+                            @foreach ($categories as $cat)
+                                <option value="{{ $cat->id }}">{{ $cat->name }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                    <div class="w-full sm:flex-[1.3]">
+                        <span class="block sm:hidden text-[11px] font-medium text-slate-500 mb-1">Rentang Tanggal:</span>
+                        <div class="grid grid-cols-2 sm:flex sm:items-center gap-2 w-full">
+                            <label class="hidden sm:inline text-xs font-medium text-slate-500 shrink-0">Rentang:</label>
+                            <input type="date" wire:model.live="filterDateFrom" aria-label="Tanggal Dari" class="w-full sm:flex-1 sm:min-w-[125px] text-xs border-slate-200 rounded-lg px-2.5 py-2 sm:py-1.5 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
+                            <span class="hidden sm:inline text-xs text-slate-400">s/d</span>
+                            <input type="date" wire:model.live="filterDateTo" aria-label="Tanggal Sampai" class="w-full sm:flex-1 sm:min-w-[125px] text-xs border-slate-200 rounded-lg px-2.5 py-2 sm:py-1.5 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
+                        </div>
+                    </div>
+                </div>
+
+                @if ($canCreate)
+                <div class="w-full sm:w-auto sm:self-end xl:self-auto shrink-0">
+                    <button @click="showModal = true; $wire.openCreateModal()"
+                            type="button"
+                            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2 min-h-[40px] rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold shadow-sm shadow-rose-600/20 transition active:scale-95 cursor-pointer">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                        </svg>
+                        <span>Catat Pengeluaran</span>
+                    </button>
+                </div>
+                @endif
+            </div>
+
             <!-- KPI Metric Cards -->
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
                 <!-- Total Biaya Operasional -->
@@ -90,56 +140,6 @@
                 </div>
             </div>
 
-            <!-- Filter & Action Toolbar -->
-            <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-                <div class="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 w-full lg:w-auto">
-                    @if ($isSuperAdmin)
-                        <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 w-full sm:w-auto">
-                            <label class="text-[11px] sm:text-xs font-medium text-slate-500 shrink-0">Kampus:</label>
-                            <select wire:model.live="selectedCampusId" class="w-full sm:w-auto text-xs font-medium border-slate-200 rounded-lg px-2.5 py-2 sm:py-1.5 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
-                                <option value="">Semua Kampus</option>
-                                @foreach ($campuses as $c)
-                                    <option value="{{ $c->id }}">{{ $c->name }}</option>
-                                @endforeach
-                            </select>
-                        </div>
-                    @endif
-
-                    <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 w-full sm:w-auto">
-                        <label class="text-[11px] sm:text-xs font-medium text-slate-500 shrink-0">Kategori:</label>
-                        <select wire:model.live="filterCategoryId" class="w-full sm:w-auto text-xs font-medium border-slate-200 rounded-lg px-2.5 py-2 sm:py-1.5 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
-                            <option value="">Semua Kategori</option>
-                            @foreach ($categories as $cat)
-                                <option value="{{ $cat->id }}">{{ $cat->name }}</option>
-                            @endforeach
-                        </select>
-                    </div>
-
-                    <div class="w-full sm:w-auto">
-                        <span class="block sm:hidden text-[11px] font-medium text-slate-500 mb-1">Rentang Tanggal:</span>
-                        <div class="grid grid-cols-2 sm:flex sm:items-center gap-2">
-                            <label class="hidden sm:inline text-xs font-medium text-slate-500 shrink-0">Rentang:</label>
-                            <input type="date" wire:model.live="filterDateFrom" aria-label="Tanggal Dari" class="w-full sm:w-auto text-xs border-slate-200 rounded-lg px-2.5 py-2 sm:py-1.5 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
-                            <span class="hidden sm:inline text-xs text-slate-400">s/d</span>
-                            <input type="date" wire:model.live="filterDateTo" aria-label="Tanggal Sampai" class="w-full sm:w-auto text-xs border-slate-200 rounded-lg px-2.5 py-2 sm:py-1.5 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
-                        </div>
-                    </div>
-                </div>
-
-                @if ($canCreate)
-                <div class="w-full lg:w-auto shrink-0">
-                    <button @click="showModal = true; $wire.openCreateModal()"
-                            type="button"
-                            class="w-full lg:w-auto inline-flex items-center justify-center gap-2 px-4 py-2 min-h-[40px] rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold shadow-sm shadow-rose-600/20 transition active:scale-95 cursor-pointer">
-                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
-                        </svg>
-                        <span>Catat Pengeluaran</span>
-                    </button>
-                </div>
-                @endif
-            </div>
-
             <!-- Table Riwayat Pengeluaran Operasional -->
             <div class="relative bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden" id="expenses-table-container">
                 <!-- Independent Table Loading State Indicator -->
@@ -159,9 +159,9 @@
                         <h3 class="font-bold text-sm text-slate-900">Riwayat Pengeluaran</h3>
                         <span class="text-xs text-slate-400">({{ $expenses->total() }} Catatan)</span>
                     </div>
-                    <div class="flex items-center gap-2">
+                    <div class="flex items-center gap-2 ml-auto shrink-0">
                         <label class="text-[11px] font-medium text-slate-500">Tampilkan:</label>
-                        <select wire:model.live="perPage" class="text-xs font-semibold border-slate-200 rounded-lg px-2 py-1 bg-slate-50 text-slate-700 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500 cursor-pointer">
+                        <select wire:model.live="perPage" class="min-w-[96px] text-xs font-semibold border-slate-200 rounded-lg pl-2.5 pr-9 py-1 bg-slate-50 text-slate-700 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500 cursor-pointer">
                             <option value="10">10 data</option>
                             <option value="25">25 data</option>
                             <option value="50">50 data</option>
@@ -306,7 +306,7 @@
                         <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between sticky top-0 bg-white z-10">
                             <div>
                                 <h3 class="text-base font-bold text-slate-900">Catat Pengeluaran Operasional</h3>
-                                <p class="text-xs text-slate-500">Input nota biaya non-angkut (otomatis debet kas)</p>
+                                <p class="hidden sm:block text-xs text-slate-500">Input nota biaya non-angkut (otomatis debet kas)</p>
                             </div>
                             <button @click="showModal = false; $wire.closeCreateModal()" type="button" class="p-1.5 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-100 transition cursor-pointer">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -318,7 +318,7 @@
                             <div>
                                 <label class="block text-xs font-bold text-slate-700 mb-1">Unit Kampus <span class="text-rose-500">*</span></label>
                                 @if ($isSuperAdmin)
-                                    <select wire:model="formCampusId" class="w-full text-xs border-slate-200 rounded-lg px-3 py-2 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-rose-500 focus:border-rose-500">
+                                    <select wire:model="formCampusId" class="w-full text-xs border-slate-200 rounded-lg pl-3 pr-10 py-2 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-rose-500 focus:border-rose-500">
                                         @foreach ($campuses as $campus)
                                             <option value="{{ $campus->id }}">{{ $campus->name }}</option>
                                         @endforeach
@@ -332,7 +332,7 @@
                             <!-- Kategori Pengeluaran -->
                             <div>
                                 <label class="block text-xs font-bold text-slate-700 mb-1">Kategori Biaya Operasional <span class="text-rose-500">*</span></label>
-                                <select wire:model="formCategoryId" class="w-full text-xs border-slate-200 rounded-lg px-3 py-2 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-rose-500 focus:border-rose-500">
+                                <select wire:model="formCategoryId" class="w-full text-xs border-slate-200 rounded-lg pl-3 pr-10 py-2 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-rose-500 focus:border-rose-500">
                                     @foreach ($categories as $cat)
                                         <option value="{{ $cat->id }}">{{ $cat->name }}</option>
                                     @endforeach
@@ -394,7 +394,7 @@
                                         <span class="text-xs font-mono font-normal text-slate-500">#EXP-{{ str_pad($editExpenseId, 5, '0', STR_PAD_LEFT) }}</span>
                                     @endif
                                 </h3>
-                                <p class="text-xs text-slate-500">Perbarui nota biaya operasional dan sinkronkan kas</p>
+                                <p class="hidden sm:block text-xs text-slate-500">Perbarui nota biaya operasional dan sinkronkan kas</p>
                             </div>
                             <button @click="showEditModal = false; $wire.closeEditModal()" type="button" class="p-1.5 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-100 transition cursor-pointer">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -412,7 +412,7 @@
                                             <span class="text-[10px] text-amber-700 font-bold bg-amber-100 px-1.5 py-0.5 rounded border border-amber-200">Terkunci</span>
                                         </div>
                                     @else
-                                        <select wire:model="editCampusId" class="w-full text-xs border-slate-200 rounded-lg px-3 py-2 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
+                                        <select wire:model="editCampusId" class="w-full text-xs border-slate-200 rounded-lg pl-3 pr-10 py-2 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
                                             @foreach ($campuses as $campus)
                                                 <option value="{{ $campus->id }}">{{ $campus->name }}</option>
                                             @endforeach
@@ -432,7 +432,7 @@
                             <!-- Kategori Pengeluaran -->
                             <div>
                                 <label class="block text-xs font-bold text-slate-700 mb-1">Kategori Biaya Operasional <span class="text-rose-500">*</span></label>
-                                <select wire:model="editCategoryId" class="w-full text-xs border-slate-200 rounded-lg px-3 py-2 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
+                                <select wire:model="editCategoryId" class="w-full text-xs border-slate-200 rounded-lg pl-3 pr-10 py-2 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
                                     @foreach ($categories as $cat)
                                         <option value="{{ $cat->id }}">{{ $cat->name }}</option>
                                     @endforeach

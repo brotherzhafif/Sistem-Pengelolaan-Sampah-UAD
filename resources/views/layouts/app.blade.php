@@ -15,6 +15,12 @@
 
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
+        <style>
+            select:not([multiple]) {
+                padding-right: 2.5rem !important;
+                background-position: right 0.55rem center !important;
+            }
+        </style>
     </head>
     <body class="font-sans antialiased bg-[#f5f7fa] text-slate-900 h-dvh overflow-hidden">
         <div class="flex h-dvh overflow-hidden" x-data="{ mobileSidebarOpen: false }" @keydown.escape.window="mobileSidebarOpen = false">

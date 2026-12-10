@@ -16,6 +16,46 @@
 
     <div class="py-4 sm:py-6">
         <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 space-y-4 sm:space-y-5">
+            <!-- Filter & Action Toolbar -->
+            <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm flex flex-col md:flex-row md:items-center gap-3">
+                <div class="grid grid-cols-1 sm:flex sm:flex-wrap sm:items-center gap-2.5 sm:gap-3 w-full md:flex-1">
+                    @if ($isSuperAdmin)
+                        <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 w-full sm:flex-1 sm:min-w-[190px]">
+                            <label class="text-[11px] sm:text-xs font-medium text-slate-500 shrink-0">Kampus:</label>
+                            <select wire:model.live="selectedCampusId" class="w-full sm:flex-1 sm:min-w-[165px] text-xs font-medium border-slate-200 rounded-lg pl-3 pr-10 py-2 sm:py-1.5 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
+                                <option value="">Semua Kampus</option>
+                                @foreach ($campuses as $c)
+                                    <option value="{{ $c->id }}">{{ $c->name }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                    @endif
+
+                    <div class="w-full sm:flex-[1.4]">
+                        <span class="block sm:hidden text-[11px] font-medium text-slate-500 mb-1">Rentang Tanggal:</span>
+                        <div class="grid grid-cols-2 sm:flex sm:items-center gap-2 w-full">
+                            <label class="hidden sm:inline text-xs font-medium text-slate-500 shrink-0">Rentang:</label>
+                            <input type="date" wire:model.live="filterDateFrom" aria-label="Tanggal Dari" class="w-full sm:flex-1 sm:min-w-[125px] text-xs border-slate-200 rounded-lg px-2.5 py-2 sm:py-1.5 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
+                            <span class="hidden sm:inline text-xs text-slate-400">s/d</span>
+                            <input type="date" wire:model.live="filterDateTo" aria-label="Tanggal Sampai" class="w-full sm:flex-1 sm:min-w-[125px] text-xs border-slate-200 rounded-lg px-2.5 py-2 sm:py-1.5 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
+                        </div>
+                    </div>
+                </div>
+
+                @if ($canCreate)
+                <div class="w-full sm:w-auto sm:self-end md:self-auto shrink-0">
+                    <button wire:click="openCreateModal"
+                            type="button"
+                            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2 min-h-[40px] rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold shadow-sm shadow-amber-600/20 transition active:scale-95 cursor-pointer">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                        </svg>
+                        <span>Catat Pengangkutan</span>
+                    </button>
+                </div>
+                @endif
+            </div>
+
             <!-- Metric Cards -->
             <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-4">
                 <!-- Total Biaya Pengangkutan -->
@@ -79,46 +119,6 @@
                 </div>
             </div>
 
-            <!-- Filter & Action Toolbar -->
-            <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3">
-                <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5 sm:gap-3 w-full md:w-auto">
-                    @if ($isSuperAdmin)
-                        <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 w-full sm:w-auto">
-                            <label class="text-[11px] sm:text-xs font-medium text-slate-500 shrink-0">Kampus:</label>
-                            <select wire:model.live="selectedCampusId" class="w-full sm:w-auto text-xs font-medium border-slate-200 rounded-lg px-2.5 py-2 sm:py-1.5 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
-                                <option value="">Semua Kampus</option>
-                                @foreach ($campuses as $c)
-                                    <option value="{{ $c->id }}">{{ $c->name }}</option>
-                                @endforeach
-                            </select>
-                        </div>
-                    @endif
-
-                    <div class="w-full sm:w-auto">
-                        <span class="block sm:hidden text-[11px] font-medium text-slate-500 mb-1">Rentang Tanggal:</span>
-                        <div class="grid grid-cols-2 sm:flex sm:items-center gap-2">
-                            <label class="hidden sm:inline text-xs font-medium text-slate-500 shrink-0">Rentang:</label>
-                            <input type="date" wire:model.live="filterDateFrom" aria-label="Tanggal Dari" class="w-full sm:w-auto text-xs border-slate-200 rounded-lg px-2.5 py-2 sm:py-1.5 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
-                            <span class="hidden sm:inline text-xs text-slate-400">s/d</span>
-                            <input type="date" wire:model.live="filterDateTo" aria-label="Tanggal Sampai" class="w-full sm:w-auto text-xs border-slate-200 rounded-lg px-2.5 py-2 sm:py-1.5 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
-                        </div>
-                    </div>
-                </div>
-
-                @if ($canCreate)
-                <div class="w-full md:w-auto shrink-0">
-                    <button wire:click="openCreateModal"
-                            type="button"
-                            class="w-full md:w-auto inline-flex items-center justify-center gap-2 px-4 py-2 min-h-[40px] rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold shadow-sm shadow-amber-600/20 transition active:scale-95 cursor-pointer">
-                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
-                        </svg>
-                        <span>Catat Pengangkutan</span>
-                    </button>
-                </div>
-                @endif
-            </div>
-
             <!-- Table Riwayat Pengangkutan Residu -->
             <div class="relative bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden" id="pickups-table-container">
                 <!-- Independent Table Loading State Indicator -->
@@ -138,9 +138,9 @@
                         <h3 class="font-bold text-sm text-slate-900">Riwayat Pengangkutan</h3>
                         <span class="text-xs text-slate-400">({{ $pickups->total() }} Log)</span>
                     </div>
-                    <div class="flex items-center gap-2">
+                    <div class="flex items-center gap-2 ml-auto shrink-0">
                         <label class="text-[11px] font-medium text-slate-500">Tampilkan:</label>
-                        <select wire:model.live="perPage" class="text-xs font-semibold border-slate-200 rounded-lg px-2 py-1 bg-slate-50 text-slate-700 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500 cursor-pointer">
+                        <select wire:model.live="perPage" class="min-w-[96px] text-xs font-semibold border-slate-200 rounded-lg pl-2.5 pr-9 py-1 bg-slate-50 text-slate-700 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500 cursor-pointer">
                             <option value="10">10 data</option>
                             <option value="25">25 data</option>
                             <option value="50">50 data</option>
@@ -305,7 +305,7 @@
                         <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between sticky top-0 bg-white z-10">
                             <div>
                                 <h3 class="text-base font-bold text-slate-900">Catat Pengangkutan Residu Sampah</h3>
-                                <p class="text-xs text-slate-500">Catat rincian jenis sampah residu yang diangkut ke TPA oleh vendor mitra</p>
+                                <p class="hidden sm:block text-xs text-slate-500">Catat rincian jenis sampah residu yang diangkut ke TPA oleh vendor mitra</p>
                             </div>
                             <button @click="showModal = false; $wire.closeCreateModal()" type="button" aria-label="Tutup modal" class="p-1.5 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-100 transition cursor-pointer">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -504,7 +504,7 @@
                         <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between sticky top-0 bg-white z-10">
                             <div>
                                 <h3 class="font-bold text-base text-slate-800">Edit Catatan Pengangkutan Residu</h3>
-                                <p class="text-xs text-slate-500 mt-0.5">Penyesuaian rincian jenis muatan residu dan sinkronisasi buku kas otomatis</p>
+                                <p class="hidden sm:block text-xs text-slate-500 mt-0.5">Penyesuaian rincian jenis muatan residu dan sinkronisasi buku kas otomatis</p>
                             </div>
                             <button @click="showEditModal = false; $wire.closeEditModal()" type="button" aria-label="Tutup modal edit" class="text-slate-400 hover:text-slate-600 p-1.5 rounded-lg hover:bg-slate-100 transition cursor-pointer">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>

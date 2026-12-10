@@ -12,6 +12,69 @@
 
     <div class="py-4 sm:py-6">
         <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 space-y-4 sm:space-y-5">
+            <!-- Filter & Search Toolbar -->
+            <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                <div class="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 w-full flex-1">
+                    @if ($isSuperAdmin)
+                        <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 w-full sm:flex-1 sm:min-w-[190px]">
+                            <label class="text-[11px] sm:text-xs font-medium text-slate-500 shrink-0">Kampus:</label>
+                            <select wire:model.live="selectedCampusId" class="w-full sm:flex-1 sm:min-w-[155px] text-xs font-medium border-slate-200 rounded-lg pl-3 pr-10 py-2 sm:py-1.5 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
+                                <option value="">Semua Kampus</option>
+                                @foreach ($campuses as $c)
+                                    <option value="{{ $c->id }}">{{ $c->name }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                    @endif
+
+                    <div class="relative w-full sm:flex-1 sm:min-w-[180px]">
+                        <input type="text"
+                               wire:model.live.debounce.250ms="search"
+                               placeholder="Cari jenis sampah..."
+                               class="w-full text-xs border-slate-200 rounded-lg pl-8 pr-3 py-2 sm:py-1.5 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500 placeholder:text-slate-400">
+                        <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5 sm:top-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:flex items-center gap-2 w-full sm:flex-[1.5]">
+                        <select wire:model.live="filterCategory" aria-label="Filter Kategori" class="w-full sm:flex-1 sm:min-w-[155px] text-xs font-medium border-slate-200 rounded-lg pl-3 pr-10 py-2 sm:py-1.5 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
+                            <option value="all">Semua Kategori</option>
+                            <option value="Organik">Organik</option>
+                            <option value="Anorganik">Anorganik</option>
+                            <option value="Residu">Residu</option>
+                            <option value="B3">B3</option>
+                        </select>
+
+                        <select wire:model.live="filterSellable" aria-label="Filter Status" class="w-full sm:flex-1 sm:min-w-[155px] text-xs font-medium border-slate-200 rounded-lg pl-3 pr-10 py-2 sm:py-1.5 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
+                            <option value="all">Semua Status</option>
+                            <option value="sellable">Siap Jual</option>
+                            <option value="non_sellable">Non-Komersial</option>
+                        </select>
+                    </div>
+
+                    <div class="w-full sm:flex-[1.6]">
+                        <span class="block sm:hidden text-[11px] font-medium text-slate-500 mb-1">Tanggal Penimbangan:</span>
+                        <div class="grid grid-cols-2 sm:flex sm:items-center gap-2 w-full">
+                            <label class="hidden sm:inline text-xs font-medium text-slate-500 shrink-0">Tanggal Timbang:</label>
+                            <input type="date" wire:model.live="filterDateFrom" aria-label="Tanggal Penimbangan Dari" class="w-full sm:flex-1 sm:min-w-[125px] text-xs border-slate-200 rounded-lg px-2.5 py-2 sm:py-1.5 bg-slate-50 text-slate-700 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
+                            <span class="hidden sm:inline text-xs text-slate-400">s/d</span>
+                            <input type="date" wire:model.live="filterDateTo" aria-label="Tanggal Penimbangan Sampai" class="w-full sm:flex-1 sm:min-w-[125px] text-xs border-slate-200 rounded-lg px-2.5 py-2 sm:py-1.5 bg-slate-50 text-slate-700 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
+                        </div>
+                    </div>
+
+                    @if (!empty($search) || $filterCategory !== 'all' || $filterSellable !== 'all' || !empty($filterDateFrom) || !empty($filterDateTo))
+                        <button type="button" wire:click="resetFilters" class="w-full sm:w-auto inline-flex items-center justify-center min-h-[38px] text-xs text-rose-600 hover:text-rose-700 font-semibold px-3 py-1.5 rounded-lg border border-rose-200 bg-rose-50/50 transition hover:bg-rose-50 cursor-pointer">
+                            Reset Filter
+                        </button>
+                    @endif
+                </div>
+
+                <div class="text-xs text-slate-500 font-medium shrink-0 hidden sm:block">
+                    Menampilkan <span class="font-bold text-slate-800">{{ $items->count() }}</span> jenis sampah
+                </div>
+            </div>
+
             <!-- 4 Metric Cards -->
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
                 <!-- 1. Total Akumulasi Timbang -->
@@ -102,69 +165,6 @@
                 </div>
             </div>
 
-            <!-- Filter & Search Toolbar -->
-            <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-                <div class="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3">
-                    @if ($isSuperAdmin)
-                        <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 w-full sm:w-auto">
-                            <label class="text-[11px] sm:text-xs font-medium text-slate-500 shrink-0">Kampus:</label>
-                            <select wire:model.live="selectedCampusId" class="w-full sm:w-auto text-xs font-medium border-slate-200 rounded-lg px-2.5 py-2 sm:py-1.5 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
-                                <option value="">Semua Kampus</option>
-                                @foreach ($campuses as $c)
-                                    <option value="{{ $c->id }}">{{ $c->name }}</option>
-                                @endforeach
-                            </select>
-                        </div>
-                    @endif
-
-                    <div class="relative w-full sm:w-56">
-                        <input type="text"
-                               wire:model.live.debounce.250ms="search"
-                               placeholder="Cari jenis sampah..."
-                               class="w-full text-xs border-slate-200 rounded-lg pl-8 pr-3 py-2 sm:py-1.5 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500 placeholder:text-slate-400">
-                        <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5 sm:top-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-                        </svg>
-                    </div>
-
-                    <div class="grid grid-cols-2 sm:flex items-center gap-2 w-full sm:w-auto">
-                        <select wire:model.live="filterCategory" aria-label="Filter Kategori" class="w-full sm:w-auto sm:min-w-[145px] text-xs font-medium border-slate-200 rounded-lg px-2.5 py-2 sm:py-1.5 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
-                            <option value="all">Semua Kategori</option>
-                            <option value="Organik">Organik</option>
-                            <option value="Anorganik">Anorganik</option>
-                            <option value="Residu">Residu</option>
-                            <option value="B3">B3</option>
-                        </select>
-
-                        <select wire:model.live="filterSellable" aria-label="Filter Status" class="w-full sm:w-auto sm:min-w-[145px] text-xs font-medium border-slate-200 rounded-lg px-2.5 py-2 sm:py-1.5 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
-                            <option value="all">Semua Status</option>
-                            <option value="sellable">Siap Jual</option>
-                            <option value="non_sellable">Non-Komersial</option>
-                        </select>
-                    </div>
-
-                    <div class="w-full sm:w-auto">
-                        <span class="block sm:hidden text-[11px] font-medium text-slate-500 mb-1">Tanggal Penimbangan:</span>
-                        <div class="grid grid-cols-2 sm:flex sm:items-center gap-2">
-                            <label class="hidden sm:inline text-xs font-medium text-slate-500 shrink-0">Tanggal Timbang:</label>
-                            <input type="date" wire:model.live="filterDateFrom" aria-label="Tanggal Penimbangan Dari" class="w-full sm:w-auto text-xs border-slate-200 rounded-lg px-2.5 py-2 sm:py-1.5 bg-slate-50 text-slate-700 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
-                            <span class="hidden sm:inline text-xs text-slate-400">s/d</span>
-                            <input type="date" wire:model.live="filterDateTo" aria-label="Tanggal Penimbangan Sampai" class="w-full sm:w-auto text-xs border-slate-200 rounded-lg px-2.5 py-2 sm:py-1.5 bg-slate-50 text-slate-700 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
-                        </div>
-                    </div>
-
-                    @if (!empty($search) || $filterCategory !== 'all' || $filterSellable !== 'all' || !empty($filterDateFrom) || !empty($filterDateTo))
-                        <button type="button" wire:click="resetFilters" class="w-full sm:w-auto inline-flex items-center justify-center min-h-[38px] text-xs text-rose-600 hover:text-rose-700 font-semibold px-3 py-1.5 rounded-lg border border-rose-200 bg-rose-50/50 transition hover:bg-rose-50 cursor-pointer">
-                            Reset Filter
-                        </button>
-                    @endif
-                </div>
-
-                <div class="text-xs text-slate-500 font-medium shrink-0 hidden sm:block">
-                    Menampilkan <span class="font-bold text-slate-800">{{ $items->count() }}</span> jenis sampah
-                </div>
-            </div>
-
             <!-- Stock Table Container -->
             <div class="relative bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden" id="stock-table-container">
                 <!-- Independent Table Loading State Indicator -->
@@ -184,9 +184,9 @@
                         <h3 class="text-sm font-bold text-slate-800">Daftar Rekapitulasi Stok</h3>
                         <span class="text-xs text-slate-400">({{ $items->total() }} jenis)</span>
                     </div>
-                    <div class="flex items-center gap-2">
+                    <div class="flex items-center gap-2 ml-auto shrink-0">
                         <label class="text-[11px] font-medium text-slate-500">Tampilkan:</label>
-                        <select wire:model.live="perPage" class="text-xs font-semibold border-slate-200 rounded-lg px-2 py-1 bg-slate-50 text-slate-700 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500 cursor-pointer">
+                        <select wire:model.live="perPage" class="min-w-[96px] text-xs font-semibold border-slate-200 rounded-lg pl-2.5 pr-9 py-1 bg-slate-50 text-slate-700 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500 cursor-pointer">
                             <option value="10">10 data</option>
                             <option value="25">25 data</option>
                             <option value="50">50 data</option>
@@ -417,7 +417,7 @@
                 <div class="px-5 sm:px-6 py-4 border-b border-slate-100 flex items-center justify-between gap-2 shrink-0">
                     <div class="min-w-0">
                         <h3 class="text-base font-bold text-slate-900 truncate">Rincian Stok Jenis Sampah</h3>
-                        <p class="text-xs text-slate-500">Informasi penimbangan, penjualan, dan saldo stok</p>
+                        <p class="hidden sm:block text-xs text-slate-500">Informasi penimbangan, penjualan, dan saldo stok</p>
                     </div>
                     <button @click="detailModal = false; $wire.closeDetailModal()" type="button" aria-label="Tutup" class="min-w-[36px] min-h-[36px] inline-flex items-center justify-center text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-100 transition cursor-pointer shrink-0">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>

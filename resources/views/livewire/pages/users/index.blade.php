@@ -41,7 +41,7 @@
                     <!-- Filter Role -->
                     <div>
                         <label class="block text-[11px] font-bold text-slate-600 mb-1">Peran / Role Akses</label>
-                        <select wire:model.live="filterRole" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs text-slate-800 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 bg-white">
+                        <select wire:model.live="filterRole" class="w-full pl-3 pr-10 py-2 rounded-xl border border-slate-200 text-xs text-slate-800 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 bg-white">
                             <option value="">Semua Peran (All Roles)</option>
                             @foreach($roles as $r)
                                 <option value="{{ $r->name }}">{{ $this->getRoleLabel($r->name) }}</option>
@@ -53,7 +53,7 @@
                     <div>
                         <label class="block text-[11px] font-bold text-slate-600 mb-1">Unit Kampus</label>
                         @if ($isSuperAdmin)
-                            <select wire:model.live="filterCampusId" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs text-slate-800 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 bg-white">
+                            <select wire:model.live="filterCampusId" class="w-full pl-3 pr-10 py-2 rounded-xl border border-slate-200 text-xs text-slate-800 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 bg-white">
                                 <option value="">Semua Kampus Unit</option>
                                 @foreach($campuses as $c)
                                     <option value="{{ $c->id }}">{{ $c->name }}</option>
@@ -177,9 +177,9 @@
                         <h3 class="text-xs font-bold text-slate-800 uppercase tracking-wider">Daftar Akun Pengguna</h3>
                         <span class="text-xs text-slate-400">({{ $users->total() }} Akun Terdaftar)</span>
                     </div>
-                    <div class="flex items-center gap-2">
+                    <div class="flex items-center gap-2 ml-auto shrink-0">
                         <label class="text-[11px] font-medium text-slate-500">Tampilkan:</label>
-                        <select wire:model.live="perPage" class="text-xs font-semibold border-slate-200 rounded-lg px-2 py-1 bg-slate-50 text-slate-700 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500 cursor-pointer">
+                        <select wire:model.live="perPage" class="min-w-[96px] text-xs font-semibold border-slate-200 rounded-lg pl-2.5 pr-9 py-1 bg-slate-50 text-slate-700 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500 cursor-pointer">
                             <option value="10">10 data</option>
                             <option value="25">25 data</option>
                             <option value="50">50 data</option>
@@ -423,7 +423,7 @@
                         <h3 class="font-bold text-sm text-slate-900">
                             {{ $editUserId ? 'Ubah Data Pengguna' : 'Tambah Pengguna Baru' }}
                         </h3>
-                        <p class="text-[11px] text-slate-500">Konfigurasi akun dan hak akses pengguna sistem PS2</p>
+                        <p class="hidden sm:block text-[11px] text-slate-500">Konfigurasi akun dan hak akses pengguna sistem PS2</p>
                     </div>
                     <button type="button" @click="formModal = false; $wire.closeFormModal()" class="w-7 h-7 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200 flex items-center justify-center text-sm font-bold">
                         &times;
@@ -463,7 +463,7 @@
                     <!-- Peran / Role -->
                     <div>
                         <label class="block text-xs font-bold text-slate-800 mb-1">Peran / Role Akses <span class="text-rose-500">*</span></label>
-                        <select wire:model.live="selectedRole" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-800 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 bg-white">
+                        <select wire:model.live="selectedRole" class="w-full pl-3.5 pr-10 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-800 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 bg-white">
                             @foreach($formRoles as $r)
                                 <option value="{{ $r->name }}">{{ $this->getRoleLabel($r->name) }}</option>
                             @endforeach
@@ -480,7 +480,7 @@
                         @if($selectedRole !== 'super_admin')
                             <div>
                                 <label class="block text-xs font-bold text-slate-800 mb-1">Unit Kampus Penugasan <span class="text-rose-500">*</span></label>
-                                <select wire:model.defer="selectedCampusId" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-800 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 bg-white">
+                                <select wire:model.defer="selectedCampusId" class="w-full pl-3.5 pr-10 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-800 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 bg-white">
                                     <option value="">Pilih Kampus...</option>
                                     @foreach($campuses as $c)
                                         <option value="{{ $c->id }}">{{ $c->name }}</option>

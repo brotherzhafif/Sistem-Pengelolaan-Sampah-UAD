@@ -15,6 +15,12 @@
 
         <!-- Scripts & Styles -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
+        <style>
+            select:not([multiple]) {
+                padding-right: 2.5rem !important;
+                background-position: right 0.55rem center !important;
+            }
+        </style>
     </head>
     <body class="font-sans text-base-content bg-base-200 min-h-screen antialiased selection:bg-primary selection:text-white">
         <div class="min-h-screen flex flex-col justify-center items-center px-2.5 sm:px-6 py-6 sm:py-8 relative overflow-hidden">

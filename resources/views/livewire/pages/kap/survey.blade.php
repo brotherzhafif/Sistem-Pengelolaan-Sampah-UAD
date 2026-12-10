@@ -173,7 +173,7 @@
                     <span class="text-emerald-700 font-mono">D1</span>
                     <span>Kampus Lokasi Aktivitas Utama <span class="text-rose-500">*</span></span>
                 </label>
-                <select wire:model.defer="campus_id" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-xs text-slate-800 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 bg-white">
+                <select wire:model.defer="campus_id" class="w-full rounded-xl border border-slate-200 pl-3.5 pr-10 py-2.5 text-xs text-slate-800 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 bg-white">
                     <option value="">Pilih Kampus UAD...</option>
                     @foreach($campuses as $campus)
                         <option value="{{ $campus->id }}">
@@ -210,7 +210,7 @@
                     <span class="text-emerald-700 font-mono">D3</span>
                     <span>Fakultas / Unit Kerja <span class="text-rose-500">*</span></span>
                 </label>
-                <select wire:model.defer="faculty_unit" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-xs text-slate-800 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 bg-white">
+                <select wire:model.defer="faculty_unit" class="w-full rounded-xl border border-slate-200 pl-3.5 pr-10 py-2.5 text-xs text-slate-800 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 bg-white">
                     <option value="">Pilih Fakultas / Unit...</option>
                     @foreach($faculties as $fac)
                         <option value="{{ $fac }}">{{ $fac }}</option>

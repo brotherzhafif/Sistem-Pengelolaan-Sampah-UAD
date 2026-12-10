@@ -8,8 +8,8 @@
                 <p class="hidden sm:block text-xs text-slate-500 mt-0.5">{{ $selectedCampusName }} &bull; Periode: {{ $selectedPeriodLabel }}</p>
             </div>
             
-            <!-- Quick Export Buttons in Header Slot (META UI/UX) -->
-            <div class="grid grid-cols-2 sm:flex sm:items-center gap-2 w-full sm:w-auto">
+            <!-- Quick Export Buttons in Header Slot (Desktop) -->
+            <div class="hidden sm:flex sm:items-center gap-2 shrink-0">
                 <a href="{{ route('reports.export.excel', ['type' => $activeTab, 'campus_id' => $filterCampusId, 'date_from' => $filterDateFrom, 'date_to' => $filterDateTo]) }}"
                    class="inline-flex items-center justify-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm shadow-emerald-600/20 transition active:scale-95 cursor-pointer min-h-[40px]">
                     <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -32,12 +32,31 @@
     <div class="py-5 sm:py-6">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5 sm:space-y-6">
 
+            <!-- Quick Export Buttons (Mobile) -->
+            <div class="grid grid-cols-2 gap-2 sm:hidden">
+                <a href="{{ route('reports.export.excel', ['type' => $activeTab, 'campus_id' => $filterCampusId, 'date_from' => $filterDateFrom, 'date_to' => $filterDateTo]) }}"
+                   class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm shadow-emerald-600/20 transition active:scale-95 cursor-pointer min-h-[40px]">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                    <span>Ekspor Excel</span>
+                </a>
+                <a href="{{ route('reports.export.pdf', ['type' => $activeTab, 'campus_id' => $filterCampusId, 'date_from' => $filterDateFrom, 'date_to' => $filterDateTo]) }}"
+                   target="_blank"
+                   class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 shadow-sm transition active:scale-95 cursor-pointer min-h-[40px]">
+                    <svg class="w-4 h-4 text-rose-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                    </svg>
+                    <span>Ekspor PDF</span>
+                </a>
+            </div>
+
             <!-- 1. Top Control Bar: Filters & Period Selector -->
             <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1.5">Periode Laporan</label>
-                        <select wire:model.live="presetPeriod" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-medium text-slate-800 bg-slate-50/50 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500">
+                        <select wire:model.live="presetPeriod" class="w-full pl-3 pr-10 py-2 rounded-xl border border-slate-200 text-xs font-medium text-slate-800 bg-slate-50/50 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500">
                             <option value="this_month">Bulan Ini ({{ \Carbon\Carbon::now()->translatedFormat('F Y') }})</option>
                             <option value="last_month">Bulan Lalu ({{ \Carbon\Carbon::now()->subMonth()->translatedFormat('F Y') }})</option>
                             <option value="q_this">Q{{ \Carbon\Carbon::now()->quarter }} {{ \Carbon\Carbon::now()->year }} (Kuartal Berjalan)</option>
@@ -50,7 +69,7 @@
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1.5">Kampus / Unit Lokasi</label>
                         @if ($isSuperAdmin)
-                            <select wire:model.live="filterCampusId" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-medium text-slate-800 bg-slate-50/50 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500">
+                            <select wire:model.live="filterCampusId" class="w-full pl-3 pr-10 py-2 rounded-xl border border-slate-200 text-xs font-medium text-slate-800 bg-slate-50/50 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500">
                                 <option value="">Semua Kampus (Agregat Universitas)</option>
                                 @foreach($campuses as $c)
                                     <option value="{{ $c->id }}">{{ $c->name }}</option>
@@ -65,12 +84,12 @@
                 </div>
 
                 @if($presetPeriod === 'custom')
-                    <div class="mt-3 pt-3 border-t border-slate-100 text-xs">
-                        <span class="block sm:inline text-slate-500 font-medium mb-1.5 sm:mb-0 sm:mr-2">Rentang Tanggal:</span>
-                        <div class="grid grid-cols-2 sm:inline-flex sm:items-center gap-2">
-                            <input type="date" wire:model.live="filterDateFrom" class="w-full sm:w-auto px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs text-slate-800">
+                    <div class="mt-3 pt-3 border-t border-slate-100 text-xs flex flex-col sm:flex-row sm:items-center gap-2 w-full">
+                        <span class="text-slate-500 font-medium shrink-0">Rentang Tanggal:</span>
+                        <div class="grid grid-cols-2 sm:flex sm:items-center gap-2 w-full sm:flex-1">
+                            <input type="date" wire:model.live="filterDateFrom" class="w-full sm:flex-1 px-2.5 py-2 sm:py-1.5 rounded-lg border border-slate-200 text-xs text-slate-800">
                             <span class="hidden sm:inline text-slate-400">s/d</span>
-                            <input type="date" wire:model.live="filterDateTo" class="w-full sm:w-auto px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs text-slate-800">
+                            <input type="date" wire:model.live="filterDateTo" class="w-full sm:flex-1 px-2.5 py-2 sm:py-1.5 rounded-lg border border-slate-200 text-xs text-slate-800">
                         </div>
                     </div>
                 @endif

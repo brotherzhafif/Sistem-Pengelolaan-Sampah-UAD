@@ -393,17 +393,20 @@
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
                     <!-- Chart Kolom Kiri: Tren Timbulan 7 Hari Terakhir -->
                     <div class="lg:col-span-7 bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-2xs">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
                             <div class="min-w-0">
                                 <h3 class="font-bold text-sm text-slate-900 flex flex-wrap items-center gap-2">
                                     <span>Tren Timbulan Sampah Masuk</span>
-                                    <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-100 text-slate-600 whitespace-nowrap">7 Hari Terakhir</span>
+                                    <span class="hidden sm:inline-flex px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-100 text-slate-600 whitespace-nowrap">7 Hari Terakhir</span>
                                 </h3>
                                 <p class="hidden sm:block text-xs text-slate-500 mt-0.5">Grafik volume bobot sampah masuk harian di TPS Kampus</p>
                             </div>
-                            <span class="text-[11px] font-mono font-bold text-slate-700 bg-slate-50 px-2.5 py-1 rounded-md border border-slate-200 shrink-0 whitespace-nowrap">
-                                Puncak: {{ number_format($maxTrendWeight, 1, ',', '.') }} kg
-                            </span>
+                            <div class="flex items-center justify-between sm:justify-end gap-2 shrink-0">
+                                <span class="sm:hidden px-2 py-1 rounded text-[10px] font-semibold bg-slate-100 text-slate-600 whitespace-nowrap">7 Hari Terakhir</span>
+                                <span class="text-[11px] font-mono font-bold text-slate-700 bg-slate-50 px-2.5 py-1 rounded-md border border-slate-200 shrink-0 whitespace-nowrap">
+                                    Puncak: {{ number_format($maxTrendWeight, 1, ',', '.') }} kg
+                                </span>
+                            </div>
                         </div>
 
                         <div class="pt-9 pb-2">
@@ -438,18 +441,18 @@
                             </div>
                         </div>
 
-                        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
-                            <div class="flex items-center gap-3">
-                                <span class="inline-flex items-center gap-1.5">
-                                    <span class="w-2.5 h-2.5 rounded-xs bg-emerald-500"></span>
+                        <div class="mt-4 pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-[11px] text-slate-500">
+                            <div class="flex items-center gap-3 flex-nowrap">
+                                <span class="inline-flex items-center gap-1.5 whitespace-nowrap">
+                                    <span class="w-2.5 h-2.5 rounded-xs bg-emerald-500 shrink-0"></span>
                                     Hari Ini
                                 </span>
-                                <span class="inline-flex items-center gap-1.5">
-                                    <span class="w-2.5 h-2.5 rounded-xs bg-slate-200"></span>
+                                <span class="inline-flex items-center gap-1.5 whitespace-nowrap">
+                                    <span class="w-2.5 h-2.5 rounded-xs bg-slate-200 shrink-0"></span>
                                     Hari Sebelumnya
                                 </span>
                             </div>
-                            <span class="text-[10px] text-slate-400">Total akumulasi: {{ number_format($totalAllWeighedKg, 1, ',', '.') }} kg</span>
+                            <span class="text-[10px] text-slate-400 text-left sm:text-right">Total akumulasi: {{ number_format($totalAllWeighedKg, 1, ',', '.') }} kg</span>
                         </div>
                     </div>
 
@@ -652,9 +655,6 @@
                         <a href="{{ route($action['route']) }}" class="p-3.5 rounded-lg border border-slate-200 bg-slate-50/60 hover:bg-white {{ $tone['border'] }} hover:shadow-xs transition duration-150 block group">
                             <div class="flex items-center justify-between">
                                 <span class="font-semibold text-xs text-slate-800 {{ $tone['title'] }}">{{ $action['label'] }}</span>
-                                <span class="w-5 h-5 rounded-md {{ $tone['badge'] }} flex items-center justify-center text-[10px] font-bold">
-                                    &rarr;
-                                </span>
                             </div>
                             <p class="text-[11px] text-slate-500 mt-1 leading-snug">{{ $action['desc'] }}</p>
                         </a>

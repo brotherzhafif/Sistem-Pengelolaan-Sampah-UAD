@@ -21,6 +21,94 @@
 
     <div class="py-4 sm:py-6">
         <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 space-y-4 sm:space-y-5">
+            <!-- Tab Navigation, Actions & Filter Bar -->
+            <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm space-y-3">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-2.5 sm:gap-3">
+                    <div class="grid grid-cols-2 sm:inline-flex gap-1 p-1 bg-slate-100 rounded-lg w-full md:w-auto">
+                        <button wire:click="$set('activeTab', 'cashbook')" 
+                                type="button"
+                                class="inline-flex items-center justify-center text-center min-h-[38px] px-3 sm:px-4 py-1.5 rounded-md text-xs font-bold transition cursor-pointer {{ $activeTab === 'cashbook' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900' }}">
+                            <span>Buku Kas<span class="hidden sm:inline"> (Jurnal Mutasi)</span></span>
+                        </button>
+                        <button wire:click="$set('activeTab', 'general_ledger')" 
+                                type="button"
+                                class="inline-flex items-center justify-center text-center min-h-[38px] px-3 sm:px-4 py-1.5 rounded-md text-xs font-bold transition cursor-pointer {{ $activeTab === 'general_ledger' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900' }}">
+                            <span>Buku Besar<span class="hidden sm:inline"> (Saldo Harian)</span></span>
+                        </button>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-2 w-full md:w-auto">
+                        @if ($isSuperAdmin)
+                            <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-1.5 w-full sm:w-auto">
+                                <label class="text-[11px] sm:text-xs font-medium text-slate-500 shrink-0">Kampus:</label>
+                                <select wire:model.live="selectedCampusId" class="w-full sm:w-auto sm:min-w-[165px] text-xs font-medium border-slate-200 rounded-lg pl-3 pr-10 py-2 sm:py-1.5 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
+                                    <option value="">Semua Kampus</option>
+                                    @foreach ($campuses as $c)
+                                        <option value="{{ $c->id }}">{{ $c->name }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        @endif
+
+                        @if ($canManageBalance)
+                            <button @click="balanceModal = true; $wire.openBalanceModal()" 
+                                    type="button" 
+                                    class="w-full sm:w-auto min-h-[40px] inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold shadow-xs transition active:scale-95 cursor-pointer shrink-0">
+                                <svg class="w-3.5 h-3.5 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                                </svg>
+                                <span>Atur Saldo Awal</span>
+                            </button>
+                        @endif
+                    </div>
+                </div>
+
+                @if ($activeTab === 'cashbook')
+                    <div class="border-t border-slate-100 pt-3 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3">
+                        <div class="grid grid-cols-2 sm:flex items-center gap-2 w-full sm:flex-[1.4]">
+                            <select wire:model.live="filterJenis" aria-label="Filter Jenis Mutasi" class="w-full sm:flex-1 sm:min-w-[155px] text-xs font-medium border-slate-200 rounded-lg pl-3 pr-10 py-2 sm:py-1.5 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
+                                <option value="">Semua (K &amp; D)</option>
+                                <option value="K">Kredit (Masuk)</option>
+                                <option value="D">Debet (Keluar)</option>
+                            </select>
+
+                            <select wire:model.live="filterSumber" aria-label="Filter Sumber" class="w-full sm:flex-1 sm:min-w-[155px] text-xs font-medium border-slate-200 rounded-lg pl-3 pr-10 py-2 sm:py-1.5 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
+                                <option value="">Semua Sumber</option>
+                                <option value="penjualan">Penjualan Anorganik</option>
+                                <option value="pengangkutan">Biaya Angkut Residu</option>
+                                <option value="operasional">Operasional TPS</option>
+                                <option value="saldo_awal">Saldo Kas Awal</option>
+                            </select>
+                        </div>
+
+                        <div class="w-full sm:flex-[1.5]">
+                            <span class="block sm:hidden text-[11px] font-medium text-slate-500 mb-1">Rentang Tanggal:</span>
+                            <div class="grid grid-cols-2 sm:flex sm:items-center gap-2 w-full">
+                                <label class="hidden sm:inline text-xs font-medium text-slate-500 shrink-0">Rentang:</label>
+                                <input type="date" wire:model.live="filterDateFrom" aria-label="Tanggal Dari" class="w-full sm:flex-1 sm:min-w-[125px] text-xs border-slate-200 rounded-lg px-2.5 py-2 sm:py-1.5 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
+                                <span class="hidden sm:inline text-xs text-slate-400">s/d</span>
+                                <input type="date" wire:model.live="filterDateTo" aria-label="Tanggal Sampai" class="w-full sm:flex-1 sm:min-w-[125px] text-xs border-slate-200 rounded-lg px-2.5 py-2 sm:py-1.5 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
+                            </div>
+                        </div>
+                    </div>
+                @elseif ($activeTab === 'general_ledger')
+                    <div class="border-t border-slate-100 pt-3 flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-2.5 sm:gap-3">
+                        <div class="w-full sm:flex-1">
+                            <span class="block sm:hidden text-[11px] font-medium text-slate-500 mb-1">Rentang Saldo:</span>
+                            <div class="grid grid-cols-2 sm:flex sm:items-center gap-2 w-full">
+                                <label class="hidden sm:inline text-xs font-medium text-slate-500 shrink-0">Rentang Saldo:</label>
+                                <input type="date" wire:model.live="filterDateFrom" aria-label="Tanggal Dari" class="w-full sm:flex-1 sm:min-w-[130px] text-xs border-slate-200 rounded-lg px-2.5 py-2 sm:py-1.5 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
+                                <span class="hidden sm:inline text-xs text-slate-400">s/d</span>
+                                <input type="date" wire:model.live="filterDateTo" aria-label="Tanggal Sampai" class="w-full sm:flex-1 sm:min-w-[130px] text-xs border-slate-200 rounded-lg px-2.5 py-2 sm:py-1.5 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
+                            </div>
+                        </div>
+                        <div class="hidden sm:block text-[11px] text-slate-500">
+                            * Rumus Akuntansi: <span class="font-mono font-bold text-slate-700">Saldo Akhir = Saldo Awal + Total Kredit - Total Debet</span>
+                        </div>
+                    </div>
+                @endif
+            </div>
+
             <!-- KPI Metric Cards Keuangan -->
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
                 <!-- Saldo Kas Sirkular Bersih -->
@@ -95,78 +183,8 @@
                 </div>
             </div>
 
-            <!-- Tab Navigation & Actions Bar -->
-            <div class="bg-white rounded-xl border border-slate-200 p-2.5 sm:p-2 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-2.5 sm:gap-3">
-                <div class="grid grid-cols-2 sm:inline-flex gap-1 p-1 bg-slate-100 rounded-lg w-full md:w-auto">
-                    <button wire:click="$set('activeTab', 'cashbook')" 
-                            type="button"
-                            class="inline-flex items-center justify-center text-center min-h-[38px] px-3 sm:px-4 py-1.5 rounded-md text-xs font-bold transition cursor-pointer {{ $activeTab === 'cashbook' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900' }}">
-                        <span>Buku Kas<span class="hidden sm:inline"> (Jurnal Mutasi)</span></span>
-                    </button>
-                    <button wire:click="$set('activeTab', 'general_ledger')" 
-                            type="button"
-                            class="inline-flex items-center justify-center text-center min-h-[38px] px-3 sm:px-4 py-1.5 rounded-md text-xs font-bold transition cursor-pointer {{ $activeTab === 'general_ledger' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900' }}">
-                        <span>Buku Besar<span class="hidden sm:inline"> (Saldo Harian)</span></span>
-                    </button>
-                </div>
-
-                <div class="flex flex-col sm:flex-row sm:items-center gap-2 md:px-2 w-full md:w-auto">
-                    @if ($isSuperAdmin)
-                        <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-1.5 w-full sm:w-auto">
-                            <label class="text-[11px] sm:text-xs font-medium text-slate-500 shrink-0">Kampus:</label>
-                            <select wire:model.live="selectedCampusId" class="w-full sm:w-auto text-xs font-medium border-slate-200 rounded-lg px-2.5 py-2 sm:py-1.5 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
-                                <option value="">Semua Kampus</option>
-                                @foreach ($campuses as $c)
-                                    <option value="{{ $c->id }}">{{ $c->name }}</option>
-                                @endforeach
-                            </select>
-                        </div>
-                    @endif
-
-                    @if ($canManageBalance)
-                        <button @click="balanceModal = true; $wire.openBalanceModal()" 
-                                type="button" 
-                                class="w-full sm:w-auto min-h-[40px] inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold shadow-xs transition active:scale-95 cursor-pointer shrink-0">
-                            <svg class="w-3.5 h-3.5 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
-                            </svg>
-                            <span>Atur Saldo Awal</span>
-                        </button>
-                    @endif
-                </div>
-            </div>
-
             <!-- TAB 1: BUKU KAS (JURNAL MUTASI) -->
             @if ($activeTab === 'cashbook')
-                <!-- Filter Bar Jurnal -->
-                <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3">
-                    <div class="grid grid-cols-2 sm:flex items-center gap-2 w-full sm:w-auto">
-                        <select wire:model.live="filterJenis" aria-label="Filter Jenis Mutasi" class="w-full sm:w-auto text-xs font-medium border-slate-200 rounded-lg px-2.5 py-2 sm:py-1.5 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
-                            <option value="">Semua (K &amp; D)</option>
-                            <option value="K">Kredit (Masuk)</option>
-                            <option value="D">Debet (Keluar)</option>
-                        </select>
-
-                        <select wire:model.live="filterSumber" aria-label="Filter Sumber" class="w-full sm:w-auto text-xs font-medium border-slate-200 rounded-lg px-2.5 py-2 sm:py-1.5 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
-                            <option value="">Semua Sumber</option>
-                            <option value="penjualan">Penjualan Anorganik</option>
-                            <option value="pengangkutan">Biaya Angkut Residu</option>
-                            <option value="operasional">Operasional TPS</option>
-                            <option value="saldo_awal">Saldo Kas Awal</option>
-                        </select>
-                    </div>
-
-                    <div class="w-full sm:w-auto">
-                        <span class="block sm:hidden text-[11px] font-medium text-slate-500 mb-1">Rentang Tanggal:</span>
-                        <div class="grid grid-cols-2 sm:flex sm:items-center gap-2">
-                            <label class="hidden sm:inline text-xs font-medium text-slate-500 shrink-0">Rentang:</label>
-                            <input type="date" wire:model.live="filterDateFrom" aria-label="Tanggal Dari" class="w-full sm:w-auto text-xs border-slate-200 rounded-lg px-2.5 py-2 sm:py-1.5 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
-                            <span class="hidden sm:inline text-xs text-slate-400">s/d</span>
-                            <input type="date" wire:model.live="filterDateTo" aria-label="Tanggal Sampai" class="w-full sm:w-auto text-xs border-slate-200 rounded-lg px-2.5 py-2 sm:py-1.5 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
-                        </div>
-                    </div>
-                </div>
-
                 <!-- Table Jurnal Buku Kas -->
                 <div class="relative bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden" id="cashbook-table-container">
                     <!-- Independent Loading Overlay -->
@@ -186,9 +204,9 @@
                             <h3 class="font-bold text-sm text-slate-900">Jurnal Buku Kas</h3>
                             <span class="text-xs text-slate-400">({{ $cashbookEntries->total() }} Mutasi)</span>
                         </div>
-                        <div class="flex items-center gap-2">
+                        <div class="flex items-center gap-2 ml-auto shrink-0">
                             <label class="text-[11px] font-medium text-slate-500">Tampilkan:</label>
-                            <select wire:model.live="perPage" class="text-xs font-semibold border-slate-200 rounded-lg px-2 py-1 bg-slate-50 text-slate-700 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500 cursor-pointer">
+                            <select wire:model.live="perPage" class="min-w-[96px] text-xs font-semibold border-slate-200 rounded-lg pl-2.5 pr-9 py-1 bg-slate-50 text-slate-700 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500 cursor-pointer">
                                 <option value="10">10 data</option>
                                 <option value="25">25 data</option>
                                 <option value="50">50 data</option>
@@ -343,21 +361,6 @@
 
             <!-- TAB 2: BUKU BESAR (SALDO HARIAN PER KAMPUS) -->
             @if ($activeTab === 'general_ledger')
-                <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-2.5 sm:gap-3">
-                    <div class="w-full sm:w-auto">
-                        <span class="block sm:hidden text-[11px] font-medium text-slate-500 mb-1">Rentang Saldo:</span>
-                        <div class="grid grid-cols-2 sm:flex sm:items-center gap-2">
-                            <label class="hidden sm:inline text-xs font-medium text-slate-500 shrink-0">Rentang Saldo:</label>
-                            <input type="date" wire:model.live="filterDateFrom" aria-label="Tanggal Dari" class="w-full sm:w-auto text-xs border-slate-200 rounded-lg px-2.5 py-2 sm:py-1.5 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
-                            <span class="hidden sm:inline text-xs text-slate-400">s/d</span>
-                            <input type="date" wire:model.live="filterDateTo" aria-label="Tanggal Sampai" class="w-full sm:w-auto text-xs border-slate-200 rounded-lg px-2.5 py-2 sm:py-1.5 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
-                        </div>
-                    </div>
-                    <div class="hidden sm:block text-[11px] text-slate-500">
-                        * Rumus Akuntansi: <span class="font-mono font-bold text-slate-700">Saldo Akhir = Saldo Awal + Total Kredit - Total Debet</span>
-                    </div>
-                </div>
-
                 <div class="relative bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden" id="ledger-table-container">
                     <!-- Independent Loading Overlay -->
                     <div wire:loading wire:target="previousPage, nextPage, gotoPage, setPage, filterDateFrom, filterDateTo, selectedCampusId, perPage" 
@@ -376,9 +379,9 @@
                             <h3 class="font-bold text-sm text-slate-900">Neraca Saldo Harian</h3>
                             <span class="text-xs text-slate-400">({{ $ledgerEntries->total() }} Hari)</span>
                         </div>
-                        <div class="flex items-center gap-2">
+                        <div class="flex items-center gap-2 ml-auto shrink-0">
                             <label class="text-[11px] font-medium text-slate-500">Tampilkan:</label>
-                            <select wire:model.live="perPage" class="text-xs font-semibold border-slate-200 rounded-lg px-2 py-1 bg-slate-50 text-slate-700 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500 cursor-pointer">
+                            <select wire:model.live="perPage" class="min-w-[96px] text-xs font-semibold border-slate-200 rounded-lg pl-2.5 pr-9 py-1 bg-slate-50 text-slate-700 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500 cursor-pointer">
                                 <option value="10">10 data</option>
                                 <option value="25">25 data</option>
                                 <option value="50">50 data</option>
@@ -504,7 +507,7 @@
                         <div class="px-5 sm:px-6 py-4 border-b border-slate-100 flex items-center justify-between gap-2 shrink-0">
                             <div class="min-w-0">
                                 <h3 class="text-base font-bold text-slate-900 truncate">Atur Saldo Kas Awal</h3>
-                                <p class="text-xs text-slate-500">Inisialisasi kas awal periode pembukuan kampus</p>
+                                <p class="hidden sm:block text-xs text-slate-500">Inisialisasi kas awal periode pembukuan kampus</p>
                             </div>
                             <button @click="balanceModal = false; $wire.closeBalanceModal()" type="button" aria-label="Tutup" class="min-w-[36px] min-h-[36px] inline-flex items-center justify-center text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-100 transition cursor-pointer shrink-0">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -514,7 +517,7 @@
                         <form wire:submit="saveInitialBalance" class="p-4 sm:p-6 space-y-4 overflow-y-auto flex-1">
                             <div>
                                 <label class="block text-xs font-bold text-slate-700 mb-1">Unit Kampus <span class="text-rose-500">*</span></label>
-                                <select wire:model="initialCampusId" class="w-full text-xs border-slate-200 rounded-lg px-3 py-2 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
+                                <select wire:model="initialCampusId" class="w-full text-xs border-slate-200 rounded-lg pl-3 pr-10 py-2 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
                                     @foreach ($campuses as $campus)
                                         <option value="{{ $campus->id }}">{{ $campus->name }}</option>
                                     @endforeach
@@ -726,7 +729,7 @@
                                         <span class="text-xs font-mono font-normal text-slate-500">#TRX-{{ str_pad($editTransactionId, 5, '0', STR_PAD_LEFT) }}</span>
                                     @endif
                                 </h3>
-                                <p class="text-xs text-slate-500">Perbarui mutasi kas dan sinkronkan Buku Besar</p>
+                                <p class="hidden sm:block text-xs text-slate-500">Perbarui mutasi kas dan sinkronkan Buku Besar</p>
                             </div>
                             <button @click="showEditModal = false; $wire.closeEditModal()" type="button" class="p-1.5 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-100 transition cursor-pointer">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -764,7 +767,7 @@
                                 <div>
                                     <label class="block text-xs font-bold text-slate-700 mb-1">Unit Kampus <span class="text-rose-500">*</span></label>
                                     @if ($isSuperAdmin)
-                                        <select wire:model="editCampusId" class="w-full text-xs border-slate-200 rounded-lg px-3 py-2 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
+                                        <select wire:model="editCampusId" class="w-full text-xs border-slate-200 rounded-lg pl-3 pr-10 py-2 bg-slate-50 text-slate-800 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500">
                                             @foreach ($campuses as $campus)
                                                 <option value="{{ $campus->id }}">{{ $campus->name }}</option>
                                             @endforeach

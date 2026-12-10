@@ -15,8 +15,8 @@
                 </p>
             </div>
 
-            <!-- Action Button: Copy Survey Link & Open Public Form -->
-            <div class="grid grid-cols-2 sm:flex sm:items-center gap-2 w-full sm:w-auto">
+            <!-- Action Button: Copy Survey Link & Open Public Form (Desktop) -->
+            <div class="hidden sm:flex sm:items-center gap-2 shrink-0">
                 <button type="button" 
                         x-data="{ copied: false }"
                         @click.stop="window.copyToClipboard ? window.copyToClipboard('{{ url('/survei-kap') }}', 'Tautan survei KAP berhasil disalin ke clipboard!') : navigator.clipboard.writeText('{{ url('/survei-kap') }}'); copied = true; setTimeout(() => copied = false, 2500);"
@@ -39,6 +39,26 @@
 
     <div class="py-5 sm:py-6">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5 sm:space-y-6">
+
+            <!-- Action Buttons (Mobile) -->
+            <div class="grid grid-cols-2 gap-2 sm:hidden">
+                <button type="button" 
+                        x-data="{ copied: false }"
+                        @click.stop="window.copyToClipboard ? window.copyToClipboard('{{ url('/survei-kap') }}', 'Tautan survei KAP berhasil disalin ke clipboard!') : navigator.clipboard.writeText('{{ url('/survei-kap') }}'); copied = true; setTimeout(() => copied = false, 2500);"
+                        class="px-3 py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold shadow-2xs transition inline-flex items-center justify-center gap-1.5 active:scale-95 cursor-pointer min-h-[40px]">
+                    <svg class="w-3.5 h-3.5 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                    </svg>
+                    <span x-text="copied ? 'Tautan Disalin!' : 'Salin Link'">Salin Link</span>
+                </button>
+
+                <a href="{{ url('/survei-kap') }}" target="_blank" class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-2xs transition inline-flex items-center justify-center gap-1.5 min-h-[40px]">
+                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                    </svg>
+                    <span>Form Publik</span>
+                </a>
+            </div>
 
             <!-- 1. KPI Cards Analitik KAP (5 Cards Clean Dribbble Style) -->
             <div class="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-3.5">
@@ -263,11 +283,11 @@
             <div id="kap-table-container" class="bg-white border border-slate-200 rounded-xl shadow-2xs overflow-hidden">
                 
                 <!-- Filter Toolbar -->
-                <div class="p-4 border-b border-slate-100 bg-slate-50/50 flex flex-wrap items-center justify-between gap-3">
-                    <div class="flex flex-wrap items-center gap-2.5">
+                <div class="p-3.5 sm:p-4 border-b border-slate-100 bg-slate-50/50 flex flex-col lg:flex-row lg:items-center gap-2.5 sm:gap-3">
+                    <div class="grid grid-cols-1 sm:flex sm:flex-wrap sm:items-center gap-2 sm:gap-2.5 w-full lg:flex-[1.6]">
                         <!-- Filter Kampus -->
                         @if($isSuperAdmin)
-                            <select wire:model.live="selectedCampusId" class="text-xs rounded-lg border-slate-200 focus:border-emerald-500 focus:ring-emerald-500 bg-white">
+                            <select wire:model.live="selectedCampusId" class="w-full sm:flex-1 sm:min-w-[155px] pl-3 pr-10 py-2 sm:py-1.5 text-xs rounded-lg border-slate-200 focus:border-emerald-500 focus:ring-emerald-500 bg-white">
                                 <option value="">Semua Kampus</option>
                                 @foreach($campuses as $campus)
                                     <option value="{{ $campus->id }}">{{ $campus->name }}</option>
@@ -276,7 +296,7 @@
                         @endif
 
                         <!-- Filter Role -->
-                        <select wire:model.live="filterRole" class="text-xs rounded-lg border-slate-200 focus:border-emerald-500 focus:ring-emerald-500 bg-white">
+                        <select wire:model.live="filterRole" class="w-full sm:flex-1 sm:min-w-[155px] pl-3 pr-10 py-2 sm:py-1.5 text-xs rounded-lg border-slate-200 focus:border-emerald-500 focus:ring-emerald-500 bg-white">
                             <option value="">Semua Status Responden</option>
                             <option value="mahasiswa">Mahasiswa</option>
                             <option value="dosen">Dosen</option>
@@ -284,7 +304,7 @@
                         </select>
 
                         <!-- Filter Kategori -->
-                        <select wire:model.live="filterCategory" class="text-xs rounded-lg border-slate-200 focus:border-emerald-500 focus:ring-emerald-500 bg-white">
+                        <select wire:model.live="filterCategory" class="w-full sm:flex-1 sm:min-w-[155px] pl-3 pr-10 py-2 sm:py-1.5 text-xs rounded-lg border-slate-200 focus:border-emerald-500 focus:ring-emerald-500 bg-white">
                             <option value="">Semua Kategori</option>
                             <option value="sangat_baik">Sangat Baik</option>
                             <option value="sedang">Cukup / Sedang</option>
@@ -293,10 +313,10 @@
                     </div>
 
                     <!-- Filter Tanggal -->
-                    <div class="grid grid-cols-2 sm:flex sm:items-center gap-2 w-full lg:w-auto">
-                        <input type="date" wire:model.live="filterDateFrom" class="w-full sm:w-auto text-xs rounded-lg border-slate-200 focus:border-emerald-500 focus:ring-emerald-500 bg-white" placeholder="Dari">
+                    <div class="grid grid-cols-2 sm:flex sm:items-center gap-2 w-full lg:flex-1">
+                        <input type="date" wire:model.live="filterDateFrom" class="w-full sm:flex-1 sm:min-w-[125px] py-2 sm:py-1.5 text-xs rounded-lg border-slate-200 focus:border-emerald-500 focus:ring-emerald-500 bg-white" placeholder="Dari">
                         <span class="hidden sm:inline text-xs text-slate-400">s/d</span>
-                        <input type="date" wire:model.live="filterDateTo" class="w-full sm:w-auto text-xs rounded-lg border-slate-200 focus:border-emerald-500 focus:ring-emerald-500 bg-white" placeholder="Sampai">
+                        <input type="date" wire:model.live="filterDateTo" class="w-full sm:flex-1 sm:min-w-[125px] py-2 sm:py-1.5 text-xs rounded-lg border-slate-200 focus:border-emerald-500 focus:ring-emerald-500 bg-white" placeholder="Sampai">
                     </div>
                 </div>
 
@@ -450,7 +470,7 @@
                 <div class="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-50">
                     <div>
                         <h3 class="font-bold text-sm text-slate-900">Rincian Survei Responden</h3>
-                        <p class="text-[11px] text-slate-400">Detail jawaban kuesioner evaluasi perilaku pemilahan</p>
+                        <p class="hidden sm:block text-[11px] text-slate-400">Detail jawaban kuesioner evaluasi perilaku pemilahan</p>
                     </div>
                     <button type="button" @click="detailModal = null; $wire.closeDetailModal()" class="w-7 h-7 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200 flex items-center justify-center text-sm font-bold">
                         &times;

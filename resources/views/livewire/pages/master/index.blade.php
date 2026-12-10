@@ -203,7 +203,7 @@
                             <div>
                                 <label class="block text-xs font-semibold text-slate-700 mb-1">Kampus Penugasan</label>
                                 @if ($isSuperAdmin)
-                                    <select wire:model.live="selectedCampusId" class="w-full text-xs border border-slate-200 rounded-lg px-3 py-2 bg-white focus:outline-none focus:border-emerald-500">
+                                    <select wire:model.live="selectedCampusId" class="w-full text-xs border border-slate-200 rounded-lg pl-3 pr-10 py-2 bg-white focus:outline-none focus:border-emerald-500">
                                         @foreach($campuses as $campus)
                                             <option value="{{ $campus->id }}">{{ $campus->name }}</option>
                                         @endforeach
@@ -325,7 +325,7 @@
                                 </div>
                                 <div>
                                     <label class="block text-xs font-semibold text-slate-700 mb-1">Kategori Induk</label>
-                                    <select wire:model="typeCategory" class="w-full text-xs border border-slate-200 rounded-lg px-3 py-2 bg-white focus:outline-none focus:border-emerald-500">
+                                    <select wire:model="typeCategory" class="w-full text-xs border border-slate-200 rounded-lg pl-3 pr-10 py-2 bg-white focus:outline-none focus:border-emerald-500">
                                         <option value="Organik">Organik</option>
                                         <option value="Anorganik">Anorganik</option>
                                         <option value="Residu">Residu</option>
